@@ -31,7 +31,6 @@ INSS_NOVEDAD_CODES = {
     '9': 'Subsidio',
 }
 
-# Tabla progresiva IR Rentas del Trabajo - Art. 23 Ley 822 (Renta Neta Anual en C$)
 TABLA_IR_LEY_822 = [
     (0.00, 100000.00, 0.00, 0.00, 0.00),
     (100000.01, 200000.00, 0.00, 0.15, 100000.00),
@@ -49,14 +48,14 @@ def db_connect():
     conn = psycopg.connect(url, connect_timeout=10)
     if not _DB_INITIALIZED:
         try:
-            conn.execute('''
+            conn.execute("""
                 CREATE TABLE IF NOT EXISTS contaberp_state (
                     id SMALLINT PRIMARY KEY CHECK (id = 1),
                     state JSONB NOT NULL,
                     revision BIGINT NOT NULL DEFAULT 1,
                     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
                 )
-            ''')
+            """)
             conn.execute('ALTER TABLE contaberp_state ADD COLUMN IF NOT EXISTS revision BIGINT NOT NULL DEFAULT 1')
             conn.commit()
             _DB_INITIALIZED = True
@@ -78,18 +77,6 @@ def login_required(fn):
             return jsonify(ok=False, error='Sesión vencida. Inicie sesión nuevamente.'), 401
         return fn(*args, **kwargs)
     return wrapped
-
-
-def _pct(numerador: float, denominador: float) -> float:
-    if not denominador:
-        return 0.0
-    return round((numerador / denominador) * 100.0, 2)
-
-
-def _ratio(numerador: float, denominador: float, dec: int = 2) -> float | None:
-    if not denominador:
-        return None
-    return round(numerador / denominador, dec)
 
 
 def calcular_ir_anual_ley_822(renta_neta_anual: float) -> float:
@@ -139,8 +126,8 @@ def calcular_linea_planilla(worker: dict, nov: dict | None = None, inss_laboral_
         'tipoCargo': worker.get('tipoCargo', 'Administrativo'),
         'cargo': worker.get('cargo', 'General'),
         'area': worker.get('area', 'Administración'),
-        'cuentaGastoSalario': worker.get('cuentaGastoSalario') or f"5101-SAL-{str(worker.get('area') or 'GEN').upper()[:4]}",
-        'cuentaGastoInss': worker.get('cuentaGastoInss') or '5102-INSS-PAT',
+        'cuentaGastoSalario': worker.get('cuentaGastoSalario') or '6101-01',
+        'cuentaGastoInss': worker.get('cuentaGastoInss') or '6101-02',
         'codigoNovedad': codigo,
         'descripcionNovedad': INSS_NOVEDAD_CODES.get(codigo, 'Otro'),
         'dias': dias_trabajados,
@@ -154,137 +141,6 @@ def calcular_linea_planilla(worker: dict, nov: dict | None = None, inss_laboral_
         'rentaNetaAnualProyectada': renta_neta_anual_proyectada,
         'irMensual': ir_mensual,
         'netoPagar': neto_pagar,
-    }
-
-
-def calcular_analisis_financiero(actual: dict, anterior: dict) -> dict:
-    act_corr_act = float(actual.get('efectivo', 0)) + float(actual.get('cuentasPorCobrar', 0)) + float(actual.get('inventarios', 0)) + float(actual.get('otrosActivosCorrientes', 0))
-    act_nocorr_act = float(actual.get('propiedadPlantaEquipoNeto', 0)) + float(actual.get('otrosActivosNoCorrientes', 0))
-    total_activos_act = round(act_corr_act + act_nocorr_act, 2)
-
-    act_corr_ant = float(anterior.get('efectivo', 0)) + float(anterior.get('cuentasPorCobrar', 0)) + float(anterior.get('inventarios', 0)) + float(anterior.get('otrosActivosCorrientes', 0))
-    act_nocorr_ant = float(anterior.get('propiedadPlantaEquipoNeto', 0)) + float(anterior.get('otrosActivosNoCorrientes', 0))
-    total_activos_ant = round(act_corr_ant + act_nocorr_ant, 2)
-
-    pas_corr_act = float(actual.get('cuentasPorPagar', 0)) + float(actual.get('impuestosPorPagar', 0)) + float(actual.get('obligacionesLaborales', 0)) + float(actual.get('otrosPasivosCorrientes', 0))
-    pas_nocorr_act = float(actual.get('deudaLargoPlazo', 0))
-    total_pasivos_act = round(pas_corr_act + pas_nocorr_act, 2)
-
-    pas_corr_ant = float(anterior.get('cuentasPorPagar', 0)) + float(anterior.get('impuestosPorPagar', 0)) + float(anterior.get('obligacionesLaborales', 0)) + float(anterior.get('otrosPasivosCorrientes', 0))
-    pas_nocorr_ant = float(anterior.get('deudaLargoPlazo', 0))
-    total_pasivos_ant = round(pas_corr_ant + pas_nocorr_ant, 2)
-
-    patrimonio_act = round(float(actual.get('capitalSocial', 0)) + float(actual.get('utilidadesAcumuladas', 0)) + float(actual.get('utilidadEjercicio', 0)), 2)
-    patrimonio_ant = round(float(anterior.get('capitalSocial', 0)) + float(anterior.get('utilidadesAcumuladas', 0)) + float(anterior.get('utilidadEjercicio', 0)), 2)
-
-    ventas_act = float(actual.get('ventasNetas', 0))
-    costo_ventas_act = float(actual.get('costoVentas', 0))
-    util_bruta_act = round(ventas_act - costo_ventas_act, 2)
-    gastos_op_act = float(actual.get('gastosAdministracion', 0)) + float(actual.get('gastosVentas', 0))
-    util_operativa_act = round(util_bruta_act - gastos_op_act, 2)
-    gastos_fin_act = float(actual.get('gastosFinancieros', 0))
-    util_antes_ir_act = round(util_operativa_act - gastos_fin_act, 2)
-    ir_gasto_act = float(actual.get('irGasto', 0))
-    util_neta_act = round(util_antes_ir_act - ir_gasto_act, 2)
-
-    ventas_ant = float(anterior.get('ventasNetas', 0))
-    costo_ventas_ant = float(anterior.get('costoVentas', 0))
-    util_bruta_ant = round(ventas_ant - costo_ventas_ant, 2)
-    gastos_op_ant = float(anterior.get('gastosAdministracion', 0)) + float(anterior.get('gastosVentas', 0))
-    util_operativa_ant = round(util_bruta_ant - gastos_op_ant, 2)
-    gastos_fin_ant = float(anterior.get('gastosFinancieros', 0))
-    util_antes_ir_ant = round(util_operativa_ant - gastos_fin_ant, 2)
-    ir_gasto_ant = float(anterior.get('irGasto', 0))
-    util_neta_ant = round(util_antes_ir_ant - ir_gasto_ant, 2)
-
-    def linea(rubro: str, seccion: str, v_act: float, v_ant: float, base_act: float, base_ant: float, es_subtotal: bool = False) -> dict:
-        var_abs = round(v_act - v_ant, 2)
-        var_rel = _pct(var_abs, abs(v_ant)) if v_ant else (100.0 if v_act else 0.0)
-        return {
-            'rubro': rubro,
-            'seccion': seccion,
-            'esSubtotal': es_subtotal,
-            'actual': round(v_act, 2),
-            'verticalActualPct': _pct(v_act, base_act),
-            'anterior': round(v_ant, 2),
-            'verticalAnteriorPct': _pct(v_ant, base_ant),
-            'variacionAbs': var_abs,
-            'variacionRelPct': var_rel,
-        }
-
-    balance_vertical = [
-        linea('Efectivo y equivalentes', 'Activo Corriente', float(actual.get('efectivo', 0)), float(anterior.get('efectivo', 0)), total_activos_act, total_activos_ant),
-        linea('Cuentas por cobrar clientes', 'Activo Corriente', float(actual.get('cuentasPorCobrar', 0)), float(anterior.get('cuentasPorCobrar', 0)), total_activos_act, total_activos_ant),
-        linea('Inventarios', 'Activo Corriente', float(actual.get('inventarios', 0)), float(anterior.get('inventarios', 0)), total_activos_act, total_activos_ant),
-        linea('Otros activos corrientes', 'Activo Corriente', float(actual.get('otrosActivosCorrientes', 0)), float(anterior.get('otrosActivosCorrientes', 0)), total_activos_act, total_activos_ant),
-        linea('TOTAL ACTIVO CORRIENTE', 'Activo Corriente', act_corr_act, act_corr_ant, total_activos_act, total_activos_ant, True),
-        linea('Propiedad, planta y equipo (neto)', 'Activo No Corriente', float(actual.get('propiedadPlantaEquipoNeto', 0)), float(anterior.get('propiedadPlantaEquipoNeto', 0)), total_activos_act, total_activos_ant),
-        linea('Otros activos no corrientes', 'Activo No Corriente', float(actual.get('otrosActivosNoCorrientes', 0)), float(anterior.get('otrosActivosNoCorrientes', 0)), total_activos_act, total_activos_ant),
-        linea('TOTAL ACTIVO NO CORRIENTE', 'Activo No Corriente', act_nocorr_act, act_nocorr_ant, total_activos_act, total_activos_ant, True),
-        linea('TOTAL ACTIVOS', 'Total Activos', total_activos_act, total_activos_ant, total_activos_act, total_activos_ant, True),
-        linea('Cuentas por pagar proveedores', 'Pasivo Corriente', float(actual.get('cuentasPorPagar', 0)), float(anterior.get('cuentasPorPagar', 0)), total_activos_act, total_activos_ant),
-        linea('Impuestos y retenciones por pagar', 'Pasivo Corriente', float(actual.get('impuestosPorPagar', 0)), float(anterior.get('impuestosPorPagar', 0)), total_activos_act, total_activos_ant),
-        linea('Obligaciones laborales e INSS por pagar', 'Pasivo Corriente', float(actual.get('obligacionesLaborales', 0)), float(anterior.get('obligacionesLaborales', 0)), total_activos_act, total_activos_ant),
-        linea('Otros pasivos corrientes', 'Pasivo Corriente', float(actual.get('otrosPasivosCorrientes', 0)), float(anterior.get('otrosPasivosCorrientes', 0)), total_activos_act, total_activos_ant),
-        linea('TOTAL PASIVO CORRIENTE', 'Pasivo Corriente', pas_corr_act, pas_corr_ant, total_activos_act, total_activos_ant, True),
-        linea('Deuda financiera a largo plazo', 'Pasivo No Corriente', pas_nocorr_act, pas_nocorr_ant, total_activos_act, total_activos_ant),
-        linea('TOTAL PASIVOS', 'Total Pasivos', total_pasivos_act, total_pasivos_ant, total_activos_act, total_activos_ant, True),
-        linea('Capital social', 'Patrimonio', float(actual.get('capitalSocial', 0)), float(anterior.get('capitalSocial', 0)), total_activos_act, total_activos_ant),
-        linea('Utilidades acumuladas', 'Patrimonio', float(actual.get('utilidadesAcumuladas', 0)), float(anterior.get('utilidadesAcumuladas', 0)), total_activos_act, total_activos_ant),
-        linea('Utilidad del ejercicio', 'Patrimonio', float(actual.get('utilidadEjercicio', 0)), float(anterior.get('utilidadEjercicio', 0)), total_activos_act, total_activos_ant),
-        linea('TOTAL PATRIMONIO', 'Patrimonio', patrimonio_act, patrimonio_ant, total_activos_act, total_activos_ant, True),
-        linea('TOTAL PASIVO Y PATRIMONIO', 'Ecuación Contable', round(total_pasivos_act + patrimonio_act, 2), round(total_pasivos_ant + patrimonio_ant, 2), total_activos_act, total_activos_ant, True),
-    ]
-
-    resultados_vertical = [
-        linea('Ventas Netas / Ingresos Operativos', 'Ingresos', ventas_act, ventas_ant, ventas_act, ventas_ant, True),
-        linea('(-) Costo de Ventas', 'Costos', costo_ventas_act, costo_ventas_ant, ventas_act, ventas_ant),
-        linea('UTILIDAD BRUTA', 'Utilidad Bruta', util_bruta_act, util_bruta_ant, ventas_act, ventas_ant, True),
-        linea('(-) Gastos de Administración', 'Gastos Operativos', float(actual.get('gastosAdministracion', 0)), float(anterior.get('gastosAdministracion', 0)), ventas_act, ventas_ant),
-        linea('(-) Gastos de Ventas', 'Gastos Operativos', float(actual.get('gastosVentas', 0)), float(anterior.get('gastosVentas', 0)), ventas_act, ventas_ant),
-        linea('UTILIDAD OPERATIVA (EBIT)', 'Utilidad Operativa', util_operativa_act, util_operativa_ant, ventas_act, ventas_ant, True),
-        linea('(-) Gastos Financieros', 'Financiero', gastos_fin_act, gastos_fin_ant, ventas_act, ventas_ant),
-        linea('UTILIDAD ANTES DE IR', 'Antes de Impuestos', util_antes_ir_act, util_antes_ir_ant, ventas_act, ventas_ant, True),
-        linea('(-) Impuesto sobre la Renta (IR)', 'Impuestos', ir_gasto_act, ir_gasto_ant, ventas_act, ventas_ant),
-        linea('UTILIDAD NETA DEL EJERCICIO', 'Resultado Neto', util_neta_act, util_neta_ant, ventas_act, ventas_ant, True),
-    ]
-
-    inv_act = float(actual.get('inventarios', 0))
-    cxc_act = float(actual.get('cuentasPorCobrar', 0))
-    cxp_act = float(actual.get('cuentasPorPagar', 0))
-
-    razones = {
-        'liquidez': [
-            {'nombre': 'Razón Circulante (Liquidez Corriente)', 'formula': 'Activo Corriente / Pasivo Corriente', 'valor': _ratio(act_corr_act, pas_corr_act), 'unidad': 'veces', 'referencia': '1.50 - 2.00 veces'},
-            {'nombre': 'Prueba Ácida', 'formula': '(Activo Corriente - Inventarios) / Pasivo Corriente', 'valor': _ratio(act_corr_act - inv_act, pas_corr_act), 'unidad': 'veces', 'referencia': '>= 1.00 vez'},
-            {'nombre': 'Capital de Trabajo Neto', 'formula': 'Activo Corriente - Pasivo Corriente', 'valor': round(act_corr_act - pas_corr_act, 2), 'unidad': 'C$', 'referencia': '> 0'},
-        ],
-        'actividad': [
-            {'nombre': 'Rotación de Inventarios', 'formula': 'Costo de Ventas / Inventarios', 'valor': _ratio(costo_ventas_act, inv_act), 'unidad': 'veces', 'referencia': 'Mayor = mayor rotación'},
-            {'nombre': 'Días de Inventario', 'formula': '(Inventarios / Costo de Ventas) * 360', 'valor': _ratio(360.0 * inv_act, costo_ventas_act, 1), 'unidad': 'días', 'referencia': 'Menor = mejor conversión'},
-            {'nombre': 'Rotación de Cuentas por Cobrar', 'formula': 'Ventas Netas / Cuentas por Cobrar', 'valor': _ratio(ventas_act, cxc_act), 'unidad': 'veces', 'referencia': 'Según política crédito'},
-            {'nombre': 'Período Medio de Cobro', 'formula': '(Cuentas por Cobrar / Ventas Netas) * 360', 'valor': _ratio(cxc_act * 360.0, ventas_act, 1), 'unidad': 'días', 'referencia': '30 - 45 días'},
-            {'nombre': 'Período Medio de Pago', 'formula': '(Cuentas por Pagar / Costo de Ventas) * 360', 'valor': _ratio(cxp_act * 360.0, costo_ventas_act, 1), 'unidad': 'días', 'referencia': 'Equilibrio vs. cobro'},
-        ],
-        'endeudamiento': [
-            {'nombre': 'Endeudamiento Total', 'formula': 'Total Pasivos / Total Activos', 'valor': _pct(total_pasivos_act, total_activos_act), 'unidad': '%', 'referencia': '<= 50% - 60%'},
-            {'nombre': 'Apalancamiento (Deuda / Patrimonio)', 'formula': 'Total Pasivos / Total Patrimonio', 'valor': _ratio(total_pasivos_act, patrimonio_act), 'unidad': 'veces', 'referencia': '<= 1.50 veces'},
-            {'nombre': 'Cobertura de Intereses', 'formula': 'Utilidad Operativa / Gastos Financieros', 'valor': _ratio(util_operativa_act, gastos_fin_act), 'unidad': 'veces', 'referencia': '>= 2.50 veces'},
-        ],
-        'rentabilidad': [
-            {'nombre': 'Margen Bruto', 'formula': '(Utilidad Bruta / Ventas Netas) * 100', 'valor': _pct(util_bruta_act, ventas_act), 'unidad': '%', 'referencia': 'Según sector'},
-            {'nombre': 'Margen Operativo', 'formula': '(Utilidad Operativa / Ventas Netas) * 100', 'valor': _pct(util_operativa_act, ventas_act), 'unidad': '%', 'referencia': 'Eficiencia operativa'},
-            {'nombre': 'Margen Neto', 'formula': '(Utilidad Neta / Ventas Netas) * 100', 'valor': _pct(util_neta_act, ventas_act), 'unidad': '%', 'referencia': 'Rentabilidad neta'},
-            {'nombre': 'ROA (Rentabilidad sobre Activos)', 'formula': '(Utilidad Neta / Total Activos) * 100', 'valor': _pct(util_neta_act, total_activos_act), 'unidad': '%', 'referencia': 'Rendimiento activos'},
-            {'nombre': 'ROE (Rentabilidad sobre Patrimonio)', 'formula': '(Utilidad Neta / Total Patrimonio) * 100', 'valor': _pct(util_neta_act, patrimonio_act), 'unidad': '%', 'referencia': 'Rendimiento capital'},
-        ],
-    }
-
-    return {
-        'balanceGeneralVertical': balance_vertical,
-        'estadoResultadosVertical': resultados_vertical,
-        'razonesFinancieras': razones,
-        'cuadreBalanceActual': round(total_activos_act - (total_pasivos_act + patrimonio_act), 2),
     }
 
 
@@ -311,11 +167,27 @@ def login():
         return jsonify(ok=False, error='El administrador debe configurar ADMIN_PASSWORD en el servidor.'), 503
     username = str(body.get('username') or '').strip()
     password = str(body.get('password') or '')
-    if username != ADMIN_USER or password != ADMIN_PASSWORD:
-        return jsonify(ok=False, error='Usuario o contraseña incorrectos.'), 401
-    session.clear()
-    session['contaberp_user'] = username
-    return jsonify(ok=True, user=username)
+
+    if username == ADMIN_USER and password == ADMIN_PASSWORD:
+        session.clear()
+        session['contaberp_user'] = username
+        session['contaberp_role'] = 'admin'
+        return jsonify(ok=True, user=username, role='admin')
+
+    try:
+        with db_connect() as conn:
+            row = conn.execute('SELECT state FROM contaberp_state WHERE id=1').fetchone()
+        st = row[0] if row and isinstance(row[0], dict) else {}
+        for u in st.get('usuarios', []):
+            if u.get('activo', True) and str(u.get('username') or '').strip() == username and str(u.get('password') or '') == password:
+                session.clear()
+                session['contaberp_user'] = username
+                session['contaberp_role'] = u.get('rol', 'registrador')
+                return jsonify(ok=True, user=username, role=u.get('rol', 'registrador'))
+    except Exception:
+        app.logger.exception('Error verificando usuarios secundarios')
+
+    return jsonify(ok=False, error='Usuario o contraseña incorrectos.'), 401
 
 
 @app.post('/api/logout')
@@ -330,7 +202,13 @@ def get_state():
     try:
         with db_connect() as conn:
             row = conn.execute('SELECT state, revision FROM contaberp_state WHERE id=1').fetchone()
-        return jsonify(ok=True, state=row[0] if row else None, revision=int(row[1]) if row else 0)
+        return jsonify(
+            ok=True,
+            state=row[0] if row else None,
+            revision=int(row[1]) if row else 0,
+            currentUser=session.get('contaberp_user'),
+            currentRole=session.get('contaberp_role', 'admin'),
+        )
     except Exception as exc:
         app.logger.exception('Could not load ERP state')
         return jsonify(ok=False, error=f'No se pudo leer PostgreSQL: {exc}'), 503
@@ -347,14 +225,14 @@ def save_state():
     try:
         expected = int(body.get('expectedRevision') or 0)
         with db_connect() as conn:
-            row = conn.execute('''
+            row = conn.execute("""
                 INSERT INTO contaberp_state (id, state, revision, updated_at)
                 VALUES (1, %s, 1, NOW())
                 ON CONFLICT (id) DO UPDATE
                   SET state=EXCLUDED.state, revision=contaberp_state.revision + 1, updated_at=NOW()
                   WHERE contaberp_state.revision = %s
                 RETURNING revision
-            ''', (Jsonb(state), expected)).fetchone()
+            """, (Jsonb(state), expected)).fetchone()
             if not row:
                 current = conn.execute('SELECT revision FROM contaberp_state WHERE id=1').fetchone()
                 return jsonify(ok=False, error='Otro usuario guardó cambios primero. La pantalla se actualizará con la información central; revise su último cambio antes de volver a guardarlo.', revision=int(current[0]) if current else 0), 409
@@ -432,15 +310,6 @@ def export_novedades_csv():
         mimetype='text/csv; charset=utf-8',
         headers={'Content-Disposition': 'attachment; filename="novedades_inss.csv"'},
     )
-
-
-@app.post('/api/estados-financieros/analisis')
-@login_required
-def api_analisis_financiero():
-    body = request.get_json(silent=True) or {}
-    actual = body.get('periodoActual') or {}
-    anterior = body.get('periodoAnterior') or {}
-    return jsonify(ok=True, **calcular_analisis_financiero(actual, anterior))
 
 
 with app.app_context():
