@@ -3,62 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ContabERP Nicaragua — NIIF, Planilla INSS/IR Ley 822, Conciliación y Análisis Financiero</title>
+<title>ContabERP — Sistema Contable, Fiscal y Financiero</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
   :root {
-    --bg: #f4f6f9;
+    --bg: #f1f5f9;
     --card: #ffffff;
-    --primary: #1e3a5f;
-    --primary-2: #2b547e;
-    --accent: #0f766e;
-    --border: #dce3ec;
-    --text: #1e293b;
-    --muted: #64748b;
+    --primary: #0f2942;
+    --primary-2: #1e4976;
+    --accent: #0d7377;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
     --ok: #15803d;
     --warn: #b45309;
     --err: #b91c1c;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-  header { background: var(--primary); color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  header h1 { margin: 0; font-size: 1.2rem; }
-  header .sub { font-size: 0.82rem; opacity: 0.85; }
-  .toolbar { display: flex; gap: 8px; align-items: center; }
-  .btn { background: var(--primary-2); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.86rem; font-weight: 600; }
-  .btn:hover { opacity: 0.92; }
+  header { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  header h1 { margin: 0; font-size: 1.2rem; letter-spacing: .2px; }
+  header .sub { font-size: 0.8rem; opacity: 0.88; margin-top: 2px; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn { background: var(--primary-2); color: #fff; border: none; padding: 8px 13px; border-radius: 6px; cursor: pointer; font-size: 0.84rem; font-weight: 600; transition: .15s; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
   .btn.accent { background: var(--accent); }
-  .btn.outline { background: transparent; border: 1px solid #cbd5e1; color: var(--text); }
+  .btn.outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
   .btn.danger { background: var(--err); }
-  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 20px; display: flex; gap: 4px; overflow-x: auto; }
-  nav button { background: none; border: none; border-bottom: 3px solid transparent; padding: 12px 14px; cursor: pointer; font-weight: 600; color: var(--muted); white-space: nowrap; }
-  nav button.active { color: var(--primary); border-bottom-color: var(--primary); }
-  main { max-width: 1380px; margin: 20px auto; padding: 0 18px 40px; }
+  .btn.sm { padding: 4px 9px; font-size: 0.78rem; }
+  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 0 16px; display: flex; gap: 2px; overflow-x: auto; position: sticky; top: 0; z-index: 20; }
+  nav button { background: none; border: none; border-bottom: 3px solid transparent; padding: 11px 12px; cursor: pointer; font-weight: 600; font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+  nav button.active { color: var(--primary); border-bottom-color: var(--primary); background: #f8fafc; }
+  main { max-width: 1460px; margin: 18px auto; padding: 0 16px 50px; }
   .tab { display: none; }
   .tab.active { display: block; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
-  .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--primary); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
-  label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-  input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; background: #fff; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+  .card h2 { margin: 0 0 12px; font-size: 1.04rem; color: var(--primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 11px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 16px; }
+  label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.86rem; background: #fff; color: var(--text); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid #e2e8f0; text-align: left; }
   th { background: #f8fafc; color: var(--primary); font-weight: 700; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   tr.subtotal { background: #eef2f7; font-weight: 700; }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  tr.grandtotal { background: #dbeafe; font-weight: 800; color: var(--primary); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
   .b-ok { background: #dcfce7; color: var(--ok); }
   .b-warn { background: #fef3c7; color: var(--warn); }
   .b-err { background: #fee2e2; color: var(--err); }
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px; }
   .kpi { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: #fafbfd; }
-  .kpi .title { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
-  .kpi .val { font-size: 1.35rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
-  .kpi .meta { font-size: 0.76rem; color: var(--muted); }
-  #loginOverlay { position: fixed; inset: 0; background: rgba(15,23,42,.7); display: none; align-items: center; justify-content: center; z-index: 50; }
+  .kpi .title { font-size: 0.79rem; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-size: 1.3rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
+  .kpi .meta { font-size: 0.75rem; color: var(--muted); }
+  .status-bar { font-size: 0.8rem; padding: 5px 11px; border-radius: 6px; background: rgba(255,255,255,.16); }
+  #loginOverlay { position: fixed; inset: 0; background: rgba(15,23,42,.78); display: none; align-items: center; justify-content: center; z-index: 60; }
   #loginOverlay.show { display: flex; }
-  .login-box { background: #fff; padding: 26px; border-radius: 12px; width: 360px; max-width: 92vw; }
-  .status-bar { font-size: 0.82rem; padding: 6px 12px; border-radius: 6px; background: rgba(255,255,255,.14); }
+  .login-box { background: #fff; padding: 26px; border-radius: 12px; width: 360px; max-width: 92vw; box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+  #printModal { position: fixed; inset: 0; background: rgba(15,23,42,.7); display: none; align-items: center; justify-content: center; z-index: 70; padding: 16px; }
+  #printModal.show { display: flex; }
+  .voucher-sheet { background: #fff; width: 880px; max-width: 96vw; max-height: 92vh; overflow-y: auto; border-radius: 10px; padding: 28px 34px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .v-header { border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .v-signs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; text-align: center; font-size: 0.82rem; }
+  .v-signs div { border-top: 1px solid #334155; padding-top: 6px; }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { position: fixed; inset: 0; width: 100%; background: #fff; padding: 20px; box-shadow: none; }
+    .no-print { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -73,35 +89,478 @@
   </div>
 </div>
 
+<!-- MODAL IMPRESIÓN COMPROBANTE DE DIARIO Y REPORTES -->
+<div id="printModal">
+  <div class="voucher-sheet" id="printArea">
+    <div class="no-print" style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px">
+      <button class="btn accent" onclick="window.print()">Imprimir / Guardar PDF</button>
+      <button class="btn outline" onclick="document.getElementById('printModal').classList.remove('show')">Cerrar</button>
+    </div>
+    <div id="voucherPrintBody"></div>
+  </div>
+</div>
+
 <header>
   <div>
-    <h1>ContabERP — Gestión Contable, Fiscal y Financiera (Nicaragua)</h1>
-    <div class="sub">NIIF para PYMES · Conciliación Bancaria · Depuración Fiscal · Análisis Vertical/Horizontal y Razones</div>
+    <h1 id="hdrEmpresa">ContabERP — Sistema Contable y Financiero</h1>
+    <div class="sub">NIIF para PYMES · Contabilidad Integral, Conciliación Bancaria, Depuración Fiscal y Análisis Financiero</div>
   </div>
   <div class="toolbar">
+    <span id="userBadge" class="status-bar">Usuario: admin</span>
     <span id="syncStatus" class="status-bar">Listo</span>
     <button class="btn accent" onclick="saveServerState()">Guardar en PostgreSQL</button>
-    <button class="btn outline" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="doLogout()">Salir</button>
+    <button class="btn outline" onclick="doLogout()">Salir</button>
   </div>
 </header>
 
 <nav>
-  <button class="active" onclick="openTab('tab-trabajadores', this)">1. Trabajadores</button>
-  <button onclick="openTab('tab-novedades', this)">2. Novedades INSS</button>
-  <button onclick="openTab('tab-planilla', this)">3. Planilla &amp; Contabilización</button>
-  <button onclick="openTab('tab-conciliacion', this)">4. Conciliación Bancaria</button>
-  <button onclick="openTab('tab-depuracion', this)">5. Depuración Contable vs. Declarado</button>
-  <button onclick="openTab('tab-eeff', this)">6. EE.FF. Vertical &amp; Análisis H/V</button>
-  <button onclick="openTab('tab-razones', this)">7. Razones Financieras</button>
+  <button class="active" onclick="openTab('tab-cd', this)">1. Comprobante Diario</button>
+  <button onclick="openTab('tab-catalogo', this)">2. Catálogo de Cuentas</button>
+  <button onclick="openTab('tab-libros', this)">3. Libro Diario, Mayor &amp; Balanza</button>
+  <button onclick="openTab('tab-eeff', this)">4. Estados Financieros (NIIF)</button>
+  <button onclick="openTab('tab-razones', this)">5. Razones Financieras</button>
+  <button onclick="openTab('tab-conciliacion', this)">6. Conciliación Bancaria</button>
+  <button onclick="openTab('tab-depuracion', this)">7. Depuración Fiscal</button>
+  <button onclick="openTab('tab-trabajadores', this)">8. Trabajadores</button>
+  <button onclick="openTab('tab-novedades', this)">9. Novedades INSS</button>
+  <button onclick="openTab('tab-planilla', this)">10. Planilla &amp; Contabilización</button>
+  <button onclick="openTab('tab-admin', this)">11. Usuarios &amp; Empresa</button>
 </nav>
 
 <main>
-  <!-- 1. TRABAJADORES -->
-  <section id="tab-trabajadores" class="tab active">
+  <!-- 1. COMPROBANTE DE DIARIO -->
+  <section id="tab-cd" class="tab active">
     <div class="card">
-      <h2>Registro Maestro de Trabajadores</h2>
+      <h2>
+        <span>Registro de Comprobante de Diario (Consecutivo por Mes: <code>cd01-001</code>, <code>cf02-001</code>...)</span>
+        <span class="badge b-ok" id="cd_previewNum">cd01-001</span>
+      </h2>
       <div class="grid">
-        <div><label>N° INSS</label><input id="w_inss" placeholder="Ej. 1234567-8"></div>
+        <div>
+          <label>Fecha del Comprobante</label>
+          <input id="cd_fecha" type="date" value="2026-01-15" onchange="actualizarConsecutivoCD()">
+        </div>
+        <div>
+          <label>Prefijo / Número de Comprobante</label>
+          <input id="cd_numero" readonly style="font-weight:700;background:#f8fafc;color:var(--primary)">
+        </div>
+        <div>
+          <label>Tipo de Operación</label>
+          <select id="cd_tipo">
+            <option value="Diario">Diario General</option>
+            <option value="Ingreso">Ingreso / Cobro</option>
+            <option value="Egreso">Egreso / Pago</option>
+            <option value="Ajuste">Ajuste Contable</option>
+            <option value="Planilla">Planilla / Nómina</option>
+          </select>
+        </div>
+        <div>
+          <label>Referencia / Documento Soporte</label>
+          <input id="cd_ref" placeholder="Factura, Recibo, Cheque, Transferencia">
+        </div>
+        <div style="grid-column: span 2;">
+          <label>Concepto / Glosa General</label>
+          <input id="cd_concepto" placeholder="Descripción detallada de la operación contable">
+        </div>
+      </div>
+
+      <h3 style="font-size:.92rem;color:var(--primary);margin:16px 0 8px">Líneas del Asiento Contable</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34%">Cuenta Contable</th>
+            <th style="width:30%">Descripción / Auxiliar</th>
+            <th class="num" style="width:15%">Debe (C$)</th>
+            <th class="num" style="width:15%">Haber (C$)</th>
+            <th style="width:6%"></th>
+          </tr>
+        </thead>
+        <tbody id="cd_lineasBody"></tbody>
+        <tfoot>
+          <tr class="subtotal">
+            <td colspan="2">
+              <button class="btn outline sm" onclick="addLineaCD()">+ Agregar Línea</button>
+              <span id="cd_cuadreBadge" class="badge b-ok" style="margin-left:10px">Cuadrado: C$ 0.00</span>
+            </td>
+            <td class="num" id="cd_totDebe">0.00</td>
+            <td class="num" id="cd_totHaber">0.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn accent" id="btnGuardarCD" onclick="guardarComprobanteDiario()">Contabilizar Comprobante</button>
+        <button class="btn outline" onclick="resetFormCD()">Limpiar Formulario</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Comprobantes de Diario Registrados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Comprobante</th><th>Fecha</th><th>Tipo</th><th>Referencia</th><th>Concepto</th>
+            <th class="num">Total Debe</th><th class="num">Total Haber</th><th>Usuario</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tblComprobantes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. CATÁLOGO DE CUENTAS -->
+  <section id="tab-catalogo" class="tab">
+    <div class="card">
+      <h2>
+        <span>Catálogo de Cuentas Contables (NIIF para PYMES)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn outline sm" onclick="exportarCatalogoExcel()">Exportar Catálogo (Excel)</button>
+          <label class="btn outline sm" style="margin:0;cursor:pointer">
+            Importar Catálogo (Excel / CSV)
+            <input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="importarCatalogoFile(event)">
+          </label>
+        </div>
+      </h2>
+      <div class="grid">
+        <div><label>Código de Cuenta</label><input id="cat_codigo" placeholder="Ej. 1102-01"></div>
+        <div><label>Nombre de la Cuenta</label><input id="cat_nombre" placeholder="Ej. Banpro Cuenta Corriente C$"></div>
+        <div>
+          <label>Nivel</label>
+          <select id="cat_nivel">
+            <option value="Mayor">Cuenta de Mayor</option>
+            <option value="Subcuenta">Subcuenta (Movimiento)</option>
+          </select>
+        </div>
+        <div><label>Cuenta Mayor Padre</label><input id="cat_padre" placeholder="Ej. 1102"></div>
+        <div>
+          <label>Tipo / Rubro Financiero</label>
+          <select id="cat_tipo">
+            <option value="Activo Corriente">Activo Corriente</option>
+            <option value="Activo No Corriente">Activo No Corriente</option>
+            <option value="Pasivo Corriente">Pasivo Corriente</option>
+            <option value="Pasivo No Corriente">Pasivo No Corriente</option>
+            <option value="Patrimonio">Patrimonio</option>
+            <option value="Ingresos">Ingresos</option>
+            <option value="Costo de Ventas">Costo de Ventas</option>
+            <option value="Gastos Operativos">Gastos Operativos</option>
+            <option value="Gastos Financieros">Gastos Financieros</option>
+            <option value="Impuestos">Impuestos (IR)</option>
+          </select>
+        </div>
+        <div>
+          <label>Naturaleza</label>
+          <select id="cat_nat">
+            <option value="Deudora">Deudora</option>
+            <option value="Acreedora">Acreedora</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn" id="btnGuardarCuenta" onclick="guardarCuentaCatalogo()">Guardar / Actualizar Cuenta</button>
+        <button class="btn outline" onclick="limpiarFormCatalogo()">Cancelar Edición</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Estructura del Catálogo de Cuentas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th><th>Nombre de Cuenta</th><th>Nivel</th><th>Cuenta Padre</th><th>Tipo / Rubro</th><th>Naturaleza</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tblCatalogo"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. LIBRO DIARIO, LIBRO MAYOR Y BALANZA DE COMPROBACIÓN -->
+  <section id="tab-libros" class="tab">
+    <div class="card">
+      <h2>Filtros de Libros Contables y Balanza de Comprobación</h2>
+      <div class="grid">
+        <div><label>Desde Fecha</label><input id="lib_desde" type="date" value="2026-01-01" onchange="renderLibros()"></div>
+        <div><label>Hasta Fecha</label><input id="lib_hasta" type="date" value="2026-12-31" onchange="renderLibros()"></div>
+        <div>
+          <label>Nivel de Visualización</label>
+          <select id="lib_nivel" onchange="renderLibros()">
+            <option value="Subcuenta">Subcuentas (Detalle)</option>
+            <option value="Mayor">Cuentas de Mayor (Agrupado)</option>
+          </select>
+        </div>
+        <div>
+          <label>Mostrar Cuentas</label>
+          <select id="lib_saldos" onchange="renderLibros()">
+            <option value="con_saldo">Solo cuentas con saldo / movimiento</option>
+            <option value="todas">Todas (con saldo y sin saldo)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn accent sm" onclick="exportarLibroDiarioExcel()">Exportar Libro Diario (Excel)</button>
+        <button class="btn accent sm" onclick="exportarLibroMayorExcel()">Exportar Libro Mayor y Balanza (Excel)</button>
+        <button class="btn outline sm" onclick="imprimirReporteFormal('Balanza de Comprobación', document.getElementById('cardBalanza').innerHTML)">Imprimir Balanza</button>
+      </div>
+    </div>
+
+    <div class="card" id="cardBalanza">
+      <h2>Balanza de Comprobación</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th><th>Cuenta</th><th>Nivel</th><th>Naturaleza</th>
+            <th class="num">Mov. Debe (C$)</th><th class="num">Mov. Haber (C$)</th>
+            <th class="num">Saldo Deudor (C$)</th><th class="num">Saldo Acreedor (C$)</th>
+          </tr>
+        </thead>
+        <tbody id="tblBalanza"></tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Libro Diario Cronológico</h2>
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Comp.</th><th>Cuenta</th><th>Detalle</th><th class="num">Debe</th><th class="num">Haber</th></tr>
+          </thead>
+          <tbody id="tblLibroDiario"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Libro Mayor por Cuenta</h2>
+        <div style="margin-bottom:10px">
+          <label>Seleccionar Cuenta</label>
+          <select id="mayor_cuenta" onchange="renderLibroMayorCuenta()"></select>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Fecha</th><th>Comp.</th><th>Concepto</th><th class="num">Debe</th><th class="num">Haber</th><th class="num">Saldo</th></tr>
+          </thead>
+          <tbody id="tblLibroMayor"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ESTADOS FINANCIEROS NIIF (VERTICAL, COMPARATIVO, FLUJO EFECTIVO, CAMBIOS PATRIMONIO) -->
+  <section id="tab-eeff" class="tab">
+    <div class="card">
+      <h2>
+        <span>Estados Financieros NIIF para PYMES (Balance Vertical, Resultados Comparativo, Flujo de Efectivo y Patrimonio)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn accent sm" onclick="exportarEstadosFinancierosExcel()">Exportar Todos los EE.FF. a Excel</button>
+          <button class="btn outline sm" onclick="imprimirEstadosFinancieros()">Imprimir EE.FF. Formato Formal</button>
+        </div>
+      </h2>
+      <div class="grid">
+        <div><label>Ejercicio Fiscal (Año)</label><input id="ef_anio" type="number" value="2026" onchange="generarEstadosFinancieros()"></div>
+        <div>
+          <label>Periodicidad</label>
+          <select id="ef_periodicidad" onchange="actualizarOpcionesPeriodoEF()">
+            <option value="mes">Mensual</option>
+            <option value="trimestre">Trimestral</option>
+            <option value="semestre">Semestral</option>
+            <option value="anual">Anual</option>
+          </select>
+        </div>
+        <div>
+          <label>Período Seleccionado</label>
+          <select id="ef_periodoSel" onchange="generarEstadosFinancieros()"></select>
+        </div>
+        <div>
+          <label>Nivel de Cuentas</label>
+          <select id="ef_nivel" onchange="generarEstadosFinancieros()">
+            <option value="Subcuenta">Subcuentas (Detalle)</option>
+            <option value="Mayor">Cuentas de Mayor</option>
+          </select>
+        </div>
+        <div>
+          <label>Filtro de Saldos</label>
+          <select id="ef_saldos" onchange="generarEstadosFinancieros()">
+            <option value="con_saldo">Solo cuentas con saldo</option>
+            <option value="todas">Cuentas con saldo y sin saldo</option>
+          </select>
+        </div>
+      </div>
+      <p id="ef_rangoInfo" style="font-size:.82rem;color:var(--muted);margin:10px 0 0"></p>
+    </div>
+
+    <div id="zonaImpresionEEFF">
+      <div class="card">
+        <h2>1. Balance General en Presentación Vertical (Comparativo — Análisis Vertical y Horizontal)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Sección</th><th>Código</th><th>Cuenta / Rubro</th>
+              <th class="num" id="th_ef_act">Período Actual (C$)</th><th class="num">% Vert. Act.</th>
+              <th class="num" id="th_ef_ant">Período Anterior (C$)</th><th class="num">% Vert. Ant.</th>
+              <th class="num">Var. Horiz. (C$)</th><th class="num">Var. Horiz. (%)</th>
+            </tr>
+          </thead>
+          <tbody id="tblEF_Balance"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>2. Estado de Resultados Comparativo Vertical (Análisis Vertical y Horizontal)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Sección</th><th>Código</th><th>Cuenta / Rubro</th>
+              <th class="num" id="th_er_act">Período Actual (C$)</th><th class="num">% Vert. Act.</th>
+              <th class="num" id="th_er_ant">Período Anterior (C$)</th><th class="num">% Vert. Ant.</th>
+              <th class="num">Var. Horiz. (C$)</th><th class="num">Var. Horiz. (%)</th>
+            </tr>
+          </thead>
+          <tbody id="tblEF_Resultados"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>3. Estado de Flujos de Efectivo (Método Indirecto — NIIF PYMES Sec. 7)</h2>
+          <table>
+            <thead><tr><th>Actividad / Concepto</th><th class="num">Monto (C$)</th></tr></thead>
+            <tbody id="tblEF_Flujo"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>4. Estado de Cambios en el Patrimonio (NIIF PYMES Sec. 6)</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Concepto</th><th class="num">Capital Social</th><th class="num">Utilidades Acum.</th>
+                <th class="num">Resultado Período</th><th class="num">Total Patrimonio</th>
+              </tr>
+            </thead>
+            <tbody id="tblEF_Patrimonio"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. RAZONES FINANCIERAS -->
+  <section id="tab-razones" class="tab">
+    <div class="card">
+      <h2>Razones e Indicadores Financieros (Calculados desde tus Estados Financieros)</h2>
+      <h3 style="color:var(--primary)">Liquidez</h3>
+      <div id="rz_liquidez" class="kpi-grid"></div>
+      <h3 style="color:var(--primary)">Actividad y Rotación</h3>
+      <div id="rz_actividad" class="kpi-grid"></div>
+      <h3 style="color:var(--primary)">Endeudamiento y Cobertura</h3>
+      <div id="rz_endeudamiento" class="kpi-grid"></div>
+      <h3 style="color:var(--primary)">Rentabilidad</h3>
+      <div id="rz_rentabilidad" class="kpi-grid"></div>
+    </div>
+  </section>
+
+  <!-- 6. CONCILIACIÓN BANCARIA -->
+  <section id="tab-conciliacion" class="tab">
+    <div class="card">
+      <h2>Conciliación Bancaria (Extracto Bancario vs. Registros en Cuenta Contable)</h2>
+      <div class="grid">
+        <div>
+          <label>Cuenta Contable Bancaria (del Catálogo)</label>
+          <select id="cb_cuenta" onchange="ejecutarConciliacion()"></select>
+        </div>
+        <div><label>Desde Fecha</label><input id="cb_desde" type="date" value="2026-01-01" onchange="ejecutarConciliacion()"></div>
+        <div><label>Hasta Fecha</label><input id="cb_hasta" type="date" value="2026-01-31" onchange="ejecutarConciliacion()"></div>
+        <div><label>Saldo Final Según Estado de Cuenta (C$)</label><input id="cb_saldoFinalBanco" type="number" step="0.01" value="0" onchange="ejecutarConciliacion()"></div>
+      </div>
+      <div style="margin-top:12px">
+        <label>Cargar Estado de Cuenta Bancario (CSV/Excel o pegar líneas: <code>Fecha;Referencia;Descripción;Monto</code>)</label>
+        <textarea id="cb_rawExtracto" rows="5" placeholder="2026-01-05;ACH-102;Depósito cliente;15000.00&#10;2026-01-12;ND-09;Comisión bancaria;-250.00"></textarea>
+      </div>
+      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+        <label class="btn outline sm" style="margin:0;cursor:pointer">
+          Subir Archivo Estado de Cuenta (.csv / .xlsx)
+          <input type="file" accept=".csv,.txt,.xlsx,.xls" style="display:none" onchange="cargarArchivoExtracto(event)">
+        </label>
+        <button class="btn" onclick="importarExtracto()">Procesar y Comparar con Contabilidad</button>
+        <button class="btn danger sm" onclick="limpiarExtractoCuenta()">Limpiar Extracto del Período</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Resumen y Detalle de Conciliación Bancaria</h2>
+      <div id="cb_resumen" class="kpi-grid" style="margin-bottom:14px"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Origen</th><th>Fecha</th><th>Referencia / Comp.</th><th>Descripción</th><th class="num">Monto (C$)</th><th>Estado Conciliación</th>
+          </tr>
+        </thead>
+        <tbody id="tblConciliacion"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. DEPURACIÓN CONTABLE VS DECLARADO -->
+  <section id="tab-depuracion" class="tab">
+    <div class="card">
+      <h2>Módulo de Depuración: Lo Contable vs. Lo Declarado (DGI / ALMA / INSS)</h2>
+      <div class="grid">
+        <div><label>Período Fiscal</label><input id="dep_periodo" type="month" value="2026-01"></div>
+        <div>
+          <label>Rubro / Impuesto</label>
+          <select id="dep_impuesto">
+            <option value="IVA Débito Fiscal (15%)">IVA Débito Fiscal (15%)</option>
+            <option value="IVA Crédito Fiscal Acreditable">IVA Crédito Fiscal Acreditable</option>
+            <option value="Retenciones IR en la Fuente">Retenciones IR en la Fuente</option>
+            <option value="IR Rentas del Trabajo (Ley 822)">IR Rentas del Trabajo (Ley 822)</option>
+            <option value="IMI (Impuesto Municipal s/Ingresos)">IMI (Impuesto Municipal s/Ingresos)</option>
+            <option value="Aportes INSS Laboral + Patronal">Aportes INSS Laboral + Patronal</option>
+          </select>
+        </div>
+        <div><label>Cuenta Contable Asociada</label><select id="dep_cuenta" onchange="autocompletarSaldoContableDep()"></select></div>
+        <div><label>Monto Según Contabilidad (C$)</label><input id="dep_contable" type="number" step="0.01"></div>
+        <div><label>Monto Declarado (C$)</label><input id="dep_declarado" type="number" step="0.01"></div>
+        <div>
+          <label>Causa / Observación</label>
+          <select id="dep_causa">
+            <option value="Diferencia temporal / corte">Diferencia temporal / corte</option>
+            <option value="Documento omitido en declaración">Documento omitido en declaración</option>
+            <option value="Error de registro contable">Error de registro contable</option>
+            <option value="Partida exenta / no gravable">Partida exenta / no gravable</option>
+          </select>
+        </div>
+        <div>
+          <label>Acción Correctiva</label>
+          <select id="dep_accion">
+            <option value="Pendiente">Pendiente</option>
+            <option value="Comprobante de ajuste contabilizado">Comprobante de ajuste contabilizado</option>
+            <option value="Declaración sustitutiva / complementaria">Declaración sustitutiva / complementaria</option>
+            <option value="Conciliado (diferencia temporal)">Conciliado (diferencia temporal)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px"><button class="btn" onclick="addDepuracion()">+ Registrar Depuración</button></div>
+    </div>
+
+    <div class="card">
+      <h2>Papel de Trabajo — Depuración Contable vs. Declarado</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Período</th><th>Impuesto</th><th>Cuenta</th><th class="num">Contable (C$)</th><th class="num">Declarado (C$)</th>
+            <th class="num">Diferencia (C$)</th><th>Causa</th><th>Acción</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tblDepuracion"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 8. TRABAJADORES -->
+  <section id="tab-trabajadores" class="tab">
+    <div class="card">
+      <h2>Registro de Trabajadores</h2>
+      <div class="grid">
+        <div><label>N° INSS</label><input id="w_inss" placeholder="1234567-8"></div>
         <div><label>Cédula</label><input id="w_cedula" placeholder="001-280792-0001A"></div>
         <div><label>Nombre Completo</label><input id="w_nombre" placeholder="Nombre y apellidos"></div>
         <div><label>Fecha Ingreso</label><input id="w_ingreso" type="date"></div>
@@ -110,35 +569,34 @@
           <select id="w_tipoCargo">
             <option value="Operativo">Operativo</option>
             <option value="Administrativo">Administrativo</option>
-            <option value="Ventas">Ventas / Comercial</option>
+            <option value="Ventas">Ventas</option>
             <option value="Gerencial">Gerencial</option>
           </select>
         </div>
-        <div><label>Cargo Específico</label><input id="w_cargo" placeholder="Ej. Contador General / Cajero"></div>
+        <div><label>Cargo</label><input id="w_cargo" placeholder="Ej. Contador / Auxiliar"></div>
         <div>
-          <label>Área / Centro de Costo</label>
+          <label>Área</label>
           <select id="w_area">
             <option value="Administración">Administración</option>
             <option value="Operaciones">Operaciones</option>
             <option value="Comercial">Comercial</option>
             <option value="Finanzas">Finanzas</option>
-            <option value="Bodega">Bodega / Logística</option>
           </select>
         </div>
-        <div><label>Salario Mensual (C$)</label><input id="w_salario" type="number" step="0.01" placeholder="18000.00"></div>
-        <div><label>Cuenta Gasto Salario</label><input id="w_ctaSal" placeholder="5101-01 Sueldos Admón"></div>
-        <div><label>Cuenta Gasto INSS Patronal</label><input id="w_ctaInss" placeholder="5102-01 INSS Patronal"></div>
+        <div><label>Salario Mensual (C$)</label><input id="w_salario" type="number" step="0.01" placeholder="18000"></div>
+        <div><label>Cuenta Gasto Salario</label><select id="w_ctaSal"></select></div>
+        <div><label>Cuenta Gasto INSS Pat.</label><select id="w_ctaInss"></select></div>
       </div>
       <div style="margin-top:12px"><button class="btn" onclick="addWorker()">+ Registrar Trabajador</button></div>
     </div>
 
     <div class="card">
-      <h2>Nómina de Trabajadores Registrados</h2>
+      <h2>Listado de Trabajadores</h2>
       <table>
         <thead>
           <tr>
             <th>N° INSS</th><th>Cédula</th><th>Nombre</th><th>Tipo Cargo</th><th>Cargo</th><th>Área</th>
-            <th class="num">Salario Base (C$)</th><th>Cta. Salario</th><th>Estado</th><th>Acciones</th>
+            <th class="num">Salario</th><th>Cta. Salario</th><th>Estado</th><th></th>
           </tr>
         </thead>
         <tbody id="tblWorkers"></tbody>
@@ -146,36 +604,36 @@
     </div>
   </section>
 
-  <!-- 2. NOVEDADES INSS -->
+  <!-- 9. NOVEDADES INSS -->
   <section id="tab-novedades" class="tab">
     <div class="card">
-      <h2>Registro de Novedades INSS Nicaragua (Códigos 2, 3, 4 y 9)</h2>
+      <h2>Reporte de Novedades INSS Nicaragua (Códigos 2, 3, 4 y 9)</h2>
       <div class="grid">
-        <div><label>Período (AAAA-MM)</label><input id="nov_periodo" type="month" value="2026-12"></div>
+        <div><label>Período (AAAA-MM)</label><input id="nov_periodo" type="month" value="2026-01"></div>
         <div><label>Trabajador</label><select id="nov_worker"></select></div>
         <div>
-          <label>Código de Novedad INSS</label>
+          <label>Código Novedad</label>
           <select id="nov_codigo" onchange="toggleNovFields()">
             <option value="2">2 — Baja</option>
             <option value="3">3 — Cambio de salario</option>
-            <option value="4">4 — Incompleto (días parciales)</option>
-            <option value="9">9 — Subsidio (ENF / MAT / RL)</option>
+            <option value="4">4 — Incompleto</option>
+            <option value="9">9 — Subsidio</option>
           </select>
         </div>
         <div><label>Fecha Efectiva</label><input id="nov_fecha" type="date"></div>
-        <div id="box_dias"><label>Días Trabajados en el Mes</label><input id="nov_dias" type="number" min="0" max="30" value="30"></div>
-        <div id="box_subsidio" style="display:none"><label>Días de Subsidio INSS</label><input id="nov_diasSub" type="number" min="1" max="30" value="5"></div>
-        <div id="box_nuevoSal" style="display:none"><label>Nuevo Salario Mensual (C$)</label><input id="nov_nuevoSal" type="number" step="0.01"></div>
-        <div><label>Observación / N° Colilla</label><input id="nov_obs" placeholder="Detalle para planilla INSS"></div>
+        <div id="box_dias"><label>Días Trabajados</label><input id="nov_dias" type="number" min="0" max="30" value="30"></div>
+        <div id="box_subsidio" style="display:none"><label>Días Subsidio</label><input id="nov_diasSub" type="number" min="1" max="30" value="5"></div>
+        <div id="box_nuevoSal" style="display:none"><label>Nuevo Salario (C$)</label><input id="nov_nuevoSal" type="number" step="0.01"></div>
+        <div><label>Observación</label><input id="nov_obs"></div>
       </div>
-      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <div style="margin-top:12px;display:flex;gap:8px">
         <button class="btn" onclick="addNovedad()">+ Agregar Novedad</button>
-        <button class="btn accent" onclick="exportNovedadesCSV()">Exportar Reporte Novedades INSS (CSV)</button>
+        <button class="btn accent" onclick="exportNovedadesCSV()">Exportar CSV Novedades INSS</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>Reporte Mensual de Novedades INSS</h2>
+      <h2>Novedades INSS Registradas</h2>
       <table>
         <thead>
           <tr>
@@ -188,29 +646,32 @@
     </div>
   </section>
 
-  <!-- 3. PLANILLA IR LEY 822 & CONTABILIZACIÓN -->
+  <!-- 10. PLANILLA LEY 822 & CONTABILIZACIÓN -->
   <section id="tab-planilla" class="tab">
     <div class="card">
-      <h2>Cálculo de Planilla — IR Rentas del Trabajo (Art. 23 Ley 822)</h2>
+      <h2>Planilla Mensual (Ley 822) y Contabilización Automática por Cargo y Área</h2>
       <div class="grid">
-        <div><label>Período Planilla</label><input id="pl_periodo" type="month" value="2026-12"></div>
+        <div><label>Período Planilla</label><input id="pl_periodo" type="month" value="2026-01"></div>
         <div><label>INSS Laboral (%)</label><input id="pl_inssLab" type="number" step="0.01" value="7.00"></div>
         <div><label>INSS Patronal (%)</label><input id="pl_inssPat" type="number" step="0.01" value="21.50"></div>
-        <div style="display:flex;align-items:end;gap:8px">
-          <button class="btn" onclick="calcularPlanilla()">Calcular Planilla e IR Ley 822</button>
-          <button class="btn accent" onclick="contabilizarPlanilla()">Contabilizar Asiento</button>
-        </div>
+        <div><label>Cuenta Pasivo INSS x Pagar</label><select id="pl_ctaPasInss"></select></div>
+        <div><label>Cuenta Pasivo IR x Pagar</label><select id="pl_ctaPasIr"></select></div>
+        <div><label>Cuenta Pasivo Nómina x Pagar</label><select id="pl_ctaPasNom"></select></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="calcularPlanilla()">Calcular Planilla</button>
+        <button class="btn accent" onclick="contabilizarPlanillaEnCD()">Generar Comprobante de Diario (CD)</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>Detalle por Trabajador (Proyección Anual Ley 822)</h2>
+      <h2>Cálculo Detallado por Trabajador</h2>
       <table>
         <thead>
           <tr>
-            <th>Trabajador</th><th>Área / Tipo Cargo</th><th>Nov.</th><th class="num">Días</th>
+            <th>Trabajador</th><th>Área / Tipo Cargo</th><th>Novedad</th><th class="num">Días</th>
             <th class="num">Devengado</th><th class="num">INSS Lab.</th><th class="num">Renta Neta Anual</th>
-            <th class="num">IR Mensual (L.822)</th><th class="num">INSS Pat.</th><th class="num">Neto a Pagar</th>
+            <th class="num">IR Mensual</th><th class="num">INSS Pat.</th><th class="num">Neto Pagar</th>
           </tr>
         </thead>
         <tbody id="tblPlanilla"></tbody>
@@ -218,13 +679,13 @@
     </div>
 
     <div class="card">
-      <h2>Distribución Contable por Área y Tipo de Cargo</h2>
+      <h2>Resumen Contable por Área y Tipo de Cargo</h2>
       <table>
         <thead>
           <tr>
-            <th>Área</th><th>Tipo Cargo</th><th>Cargo</th><th>Cuenta Salario</th><th>Cuenta INSS Pat.</th>
-            <th class="num">Débito Salarios</th><th class="num">Débito INSS Pat.</th>
-            <th class="num">Créd. INSS x Pagar</th><th class="num">Créd. IR x Pagar</th><th class="num">Créd. Nómina x Pagar</th>
+            <th>Área</th><th>Tipo Cargo</th><th>Cargo</th><th>Cta. Salario</th><th>Cta. INSS Pat.</th>
+            <th class="num">Salarios</th><th class="num">INSS Patronal</th><th class="num">INSS Total</th>
+            <th class="num">IR Ley 822</th><th class="num">Neto Pagar</th>
           </tr>
         </thead>
         <tbody id="tblContabPlanilla"></tbody>
@@ -232,244 +693,120 @@
     </div>
   </section>
 
-  <!-- 4. CONCILIACIÓN BANCARIA -->
-  <section id="tab-conciliacion" class="tab">
+  <!-- 11. ADMINISTRACIÓN DE USUARIOS, PERMISOS Y FORMATEO DE EMPRESA -->
+  <section id="tab-admin" class="tab">
     <div class="grid-2">
       <div class="card">
-        <h2>1. Cargar Extracto Bancario</h2>
+        <h2>Datos de la Empresa</h2>
         <div class="grid">
+          <div><label>Razón Social</label><input id="emp_nombre" value="MI EMPRESA, S.A."></div>
+          <div><label>RUC</label><input id="emp_ruc" value="J0310000000000"></div>
+          <div><label>Dirección</label><input id="emp_dir" value="Managua, Nicaragua"></div>
+          <div><label>Moneda Funcional</label><input id="emp_moneda" value="Córdobas (C$)"></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="guardarDatosEmpresa()">Actualizar Datos Empresa</button>
+          <button class="btn danger" id="btnFormatearEmpresa" onclick="formatearEmpresa()">Formatear Empresa (Reiniciar Datos)</button>
+        </div>
+      </div>
+
+      <div class="card" id="cardUsuariosAdmin">
+        <h2>Gestión de Usuarios y Permisos</h2>
+        <div class="grid">
+          <div><label>Usuario</label><input id="usr_name" placeholder="ej. auxiliar1" autocomplete="off"></div>
+          <div><label>Contraseña</label><input id="usr_pass" type="password" autocomplete="new-password"></div>
           <div>
-            <label>Cuenta Contable Bancaria</label>
-            <select id="cb_cuenta">
-              <option value="1102-01">1102-01 · Banpro Córdobas C$</option>
-              <option value="1102-02">1102-02 · Banco LAFISE Córdobas C$</option>
-              <option value="1102-03">1102-03 · Banco LAFISE Dólares US$</option>
+            <label>Rol / Nivel de Acceso</label>
+            <select id="usr_rol">
+              <option value="registrador">Solo Registrar (Sin eliminar, sin formatear ni editar catálogo)</option>
+              <option value="contador">Contador (Registrar y editar, sin formatear empresa)</option>
+              <option value="admin">Administrador Total</option>
             </select>
           </div>
-          <div><label>Período</label><input id="cb_periodo" type="month" value="2026-12"></div>
         </div>
-        <div style="margin-top:10px">
-          <label>Pegar líneas del extracto (Fecha;Referencia;Descripción;Monto [+=Depósito, -=Débito]) o subir CSV</label>
-          <textarea id="cb_rawExtracto" rows="6" placeholder="2026-12-02;ACH-991;Pago cliente factura 104;25000.00&#10;2026-12-05;ND-120;Comisión bancaria mensual;-350.00&#10;2026-12-10;CK-401;Pago proveedor insumos;-12400.00"></textarea>
-        </div>
-        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-          <input type="file" id="cb_csvFile" accept=".csv,.txt" onchange="loadBankCSV(event)" style="max-width:250px">
-          <button class="btn" onclick="importarExtracto()">Importar Extracto</button>
-        </div>
+        <div style="margin-top:12px"><button class="btn" onclick="crearUsuario()">+ Crear Usuario</button></div>
+        <table style="margin-top:14px">
+          <thead><tr><th>Usuario</th><th>Rol</th><th>Limitaciones</th><th></th></tr></thead>
+          <tbody id="tblUsuarios"></tbody>
+        </table>
       </div>
-
-      <div class="card">
-        <h2>2. Registrar Movimiento en Libros (Auxiliar Cuenta)</h2>
-        <div class="grid">
-          <div><label>Fecha Libro</label><input id="lb_fecha" type="date" value="2026-12-02"></div>
-          <div><label>Referencia / Cheque / ACH</label><input id="lb_ref" placeholder="ACH-991"></div>
-          <div><label>Concepto Contable</label><input id="lb_desc" placeholder="Cobro cliente / Pago proveedor"></div>
-          <div><label>Monto (+ Entrada / - Salida)</label><input id="lb_monto" type="number" step="0.01" placeholder="25000.00"></div>
-        </div>
-        <div style="margin-top:12px;display:flex;gap:8px">
-          <button class="btn" onclick="addLibroBanco()">+ Registrar en Libros</button>
-          <button class="btn accent" onclick="ejecutarConciliacion()">Ejecutar Conciliación</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Resultado de Conciliación Bancaria</h2>
-      <div id="cb_resumen" class="kpi-grid" style="margin-bottom:14px"></div>
-      <table>
-        <thead>
-          <tr>
-            <th>Origen</th><th>Fecha</th><th>Referencia</th><th>Descripción</th><th class="num">Monto (C$)</th><th>Estado Conciliación</th>
-          </tr>
-        </thead>
-        <tbody id="tblConciliacion"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 5. DEPURACIÓN CONTABLE VS DECLARADO -->
-  <section id="tab-depuracion" class="tab">
-    <div class="card">
-      <h2>Módulo de Depuración: Contabilidad vs. Declaraciones Fiscales (DGI / ALMA / INSS)</h2>
-      <div class="grid">
-        <div><label>Período Fiscal</label><input id="dep_periodo" type="month" value="2026-11"></div>
-        <div>
-          <label>Impuesto / Obligación</label>
-          <select id="dep_impuesto">
-            <option value="IVA Débito Fiscal (15%)">IVA Débito Fiscal (15%)</option>
-            <option value="IVA Crédito Fiscal Acreditable">IVA Crédito Fiscal Acreditable</option>
-            <option value="Retenciones IR en la Fuente">Retenciones IR en la Fuente</option>
-            <option value="IR Rentas del Trabajo (Ley 822)">IR Rentas del Trabajo (Ley 822)</option>
-            <option value="IMI (Impuesto Municipal s/Ingresos)">IMI (Impuesto Municipal s/Ingresos)</option>
-            <option value="Aportes INSS Laboral + Patronal">Aportes INSS Laboral + Patronal</option>
-          </select>
-        </div>
-        <div><label>Saldo Según Contabilidad (C$)</label><input id="dep_contable" type="number" step="0.01" placeholder="45200.00"></div>
-        <div><label>Monto Declarado en Formulario (C$)</label><input id="dep_declarado" type="number" step="0.01" placeholder="44850.00"></div>
-        <div>
-          <label>Causa de la Diferencia</label>
-          <select id="dep_causa">
-            <option value="Diferencia temporal / corte de fecha">Diferencia temporal / corte de fecha</option>
-            <option value="Factura omitida en declaración">Factura omitida en declaración</option>
-            <option value="Error de registro contable">Error de registro contable</option>
-            <option value="Partida exenta / no sujeta">Partida exenta / no sujeta</option>
-          </select>
-        </div>
-        <div>
-          <label>Acción de Depuración</label>
-          <select id="dep_accion">
-            <option value="Pendiente de revisión">Pendiente de revisión</option>
-            <option value="Ajuste contable aplicado">Ajuste contable aplicado</option>
-            <option value="Declaración sustitutiva / complementaria">Declaración sustitutiva / complementaria</option>
-            <option value="Conciliado sin ajuste (temporal)">Conciliado sin ajuste (temporal)</option>
-          </select>
-        </div>
-      </div>
-      <div style="margin-top:12px"><button class="btn" onclick="addDepuracion()">+ Registrar Partida de Depuración</button></div>
-    </div>
-
-    <div class="card">
-      <h2>Papel de Trabajo — Depuración Contable vs. Declarado</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Período</th><th>Tributo / Rubro</th><th class="num">Contable (C$)</th><th class="num">Declarado (C$)</th>
-            <th class="num">Diferencia (C$)</th><th>Causa</th><th>Acción / Estatus</th><th></th>
-          </tr>
-        </thead>
-        <tbody id="tblDepuracion"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 6. ESTADOS FINANCIEROS VERTICALES & ANÁLISIS VERTICAL / HORIZONTAL -->
-  <section id="tab-eeff" class="tab">
-    <div class="card">
-      <h2>Carga de Saldos Comparativos para Estados Financieros (NIIF para PYMES)</h2>
-      <p style="font-size:.83rem;color:var(--muted);margin-top:0">Ingresa los saldos del Período Actual y del Período Anterior para generar el Balance General Vertical, Estado de Resultados Vertical y el Análisis Vertical (%) y Horizontal (Δ C$ y Δ %).</p>
-      <div class="grid">
-        <div><label>Etiqueta Período Actual</label><input id="ef_lblAct" value="Dic 2026"></div>
-        <div><label>Etiqueta Período Anterior</label><input id="ef_lblAnt" value="Dic 2025"></div>
-      </div>
-      <div class="grid-2" style="margin-top:12px">
-        <div class="card" style="margin:0;background:#fafbfd">
-          <h3 style="margin-top:0;font-size:.95rem">Rubros del Balance General (Actual / Anterior)</h3>
-          <div class="grid">
-            <div><label>Efectivo Actual</label><input id="act_efectivo" type="number" value="320000"></div>
-            <div><label>Efectivo Anterior</label><input id="ant_efectivo" type="number" value="250000"></div>
-            <div><label>Cuentas x Cobrar Actual</label><input id="act_cxc" type="number" value="410000"></div>
-            <div><label>Cuentas x Cobrar Anterior</label><input id="ant_cxc" type="number" value="360000"></div>
-            <div><label>Inventarios Actual</label><input id="act_inv" type="number" value="540000"></div>
-            <div><label>Inventarios Anterior</label><input id="ant_inv" type="number" value="490000"></div>
-            <div><label>Otros Act. Corr. Actual</label><input id="act_oac" type="number" value="45000"></div>
-            <div><label>Otros Act. Corr. Anterior</label><input id="ant_oac" type="number" value="40000"></div>
-            <div><label>PPE Neto Actual</label><input id="act_ppe" type="number" value="880000"></div>
-            <div><label>PPE Neto Anterior</label><input id="ant_ppe" type="number" value="920000"></div>
-            <div><label>Otros Act. No Corr. Actual</label><input id="act_oanc" type="number" value="55000"></div>
-            <div><label>Otros Act. No Corr. Anterior</label><input id="ant_oanc" type="number" value="60000"></div>
-            <div><label>Cuentas x Pagar Actual</label><input id="act_cxp" type="number" value="310000"></div>
-            <div><label>Cuentas x Pagar Anterior</label><input id="ant_cxp" type="number" value="295000"></div>
-            <div><label>Impuestos x Pagar Actual</label><input id="act_imp" type="number" value="85000"></div>
-            <div><label>Impuestos x Pagar Anterior</label><input id="ant_imp" type="number" value="75000"></div>
-            <div><label>Oblig. Laborales/INSS Act.</label><input id="act_lab" type="number" value="65000"></div>
-            <div><label>Oblig. Laborales/INSS Ant.</label><input id="ant_lab" type="number" value="58000"></div>
-            <div><label>Otros Pas. Corr. Actual</label><input id="act_opc" type="number" value="30000"></div>
-            <div><label>Otros Pas. Corr. Anterior</label><input id="ant_opc" type="number" value="32000"></div>
-            <div><label>Deuda Largo Plazo Actual</label><input id="act_dlp" type="number" value="460000"></div>
-            <div><label>Deuda Largo Plazo Anterior</label><input id="ant_dlp" type="number" value="520000"></div>
-            <div><label>Capital Social Actual</label><input id="act_cap" type="number" value="800000"></div>
-            <div><label>Capital Social Anterior</label><input id="ant_cap" type="number" value="800000"></div>
-            <div><label>Utilidades Acum. Actual</label><input id="act_uac" type="number" value="256000"></div>
-            <div><label>Utilidades Acum. Anterior</label><input id="ant_uac" type="number" value="158000"></div>
-            <div><label>Utilidad Ejercicio Actual</label><input id="act_uej" type="number" value="244000"></div>
-            <div><label>Utilidad Ejercicio Anterior</label><input id="ant_uej" type="number" value="182000"></div>
-          </div>
-        </div>
-
-        <div class="card" style="margin:0;background:#fafbfd">
-          <h3 style="margin-top:0;font-size:.95rem">Rubros del Estado de Resultados (Actual / Anterior)</h3>
-          <div class="grid">
-            <div><label>Ventas Netas Actual</label><input id="act_ventas" type="number" value="3450000"></div>
-            <div><label>Ventas Netas Anterior</label><input id="ant_ventas" type="number" value="2980000"></div>
-            <div><label>Costo de Ventas Actual</label><input id="act_costo" type="number" value="2140000"></div>
-            <div><label>Costo de Ventas Anterior</label><input id="ant_costo" type="number" value="1890000"></div>
-            <div><label>Gastos Admón. Actual</label><input id="act_gadm" type="number" value="520000"></div>
-            <div><label>Gastos Admón. Anterior</label><input id="ant_gadm" type="number" value="465000"></div>
-            <div><label>Gastos Ventas Actual</label><input id="act_gven" type="number" value="380000"></div>
-            <div><label>Gastos Ventas Anterior</label><input id="ant_gven" type="number" value="315000"></div>
-            <div><label>Gastos Financieros Actual</label><input id="act_gfin" type="number" value="61428"></div>
-            <div><label>Gastos Financieros Anterior</label><input id="ant_gfin" type="number" value="50000"></div>
-            <div><label>Gasto IR (30%) Actual</label><input id="act_ir" type="number" value="104572"></div>
-            <div><label>Gasto IR (30%) Anterior</label><input id="ant_ir" type="number" value="78000"></div>
-          </div>
-          <div style="margin-top:16px">
-            <button class="btn accent" onclick="generarAnalisisFinanciero()">Generar EE.FF. Verticales, Análisis H/V y Razones</button>
-          </div>
-          <p id="cuadreMsg" style="font-weight:700;margin-top:12px"></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Balance General Vertical — Análisis Vertical y Horizontal</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Sección</th><th>Cuenta / Rubro</th>
-            <th class="num" id="th_bg_act">Actual (C$)</th><th class="num">% Vert. Act.</th>
-            <th class="num" id="th_bg_ant">Anterior (C$)</th><th class="num">% Vert. Ant.</th>
-            <th class="num">Var. Horiz. (C$)</th><th class="num">Var. Horiz. (%)</th>
-          </tr>
-        </thead>
-        <tbody id="tblBalanceVertical"></tbody>
-      </table>
-    </div>
-
-    <div class="card">
-      <h2>Estado de Resultados Vertical — Análisis Vertical y Horizontal</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Sección</th><th>Rubro</th>
-            <th class="num" id="th_er_act">Actual (C$)</th><th class="num">% Vert. Act.</th>
-            <th class="num" id="th_er_ant">Anterior (C$)</th><th class="num">% Vert. Ant.</th>
-            <th class="num">Var. Horiz. (C$)</th><th class="num">Var. Horiz. (%)</th>
-          </tr>
-        </thead>
-        <tbody id="tblResultadosVertical"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 7. RAZONES FINANCIERAS -->
-  <section id="tab-razones" class="tab">
-    <div class="card">
-      <h2>Indicadores y Razones Financieras</h2>
-      <p style="font-size:.83rem;color:var(--muted);margin-top:0">Calculadas automáticamente a partir del Balance General y Estado de Resultados del período actual.</p>
-      <h3 style="color:var(--primary)">1. Razones de Liquidez</h3>
-      <div id="rz_liquidez" class="kpi-grid"></div>
-      <h3 style="color:var(--primary)">2. Razones de Actividad / Rotación</h3>
-      <div id="rz_actividad" class="kpi-grid"></div>
-      <h3 style="color:var(--primary)">3. Razones de Endeudamiento y Cobertura</h3>
-      <div id="rz_endeudamiento" class="kpi-grid"></div>
-      <h3 style="color:var(--primary)">4. Razones de Rentabilidad</h3>
-      <div id="rz_rentabilidad" class="kpi-grid"></div>
     </div>
   </section>
 </main>
 
 <script>
+const DEFAULT_CATALOGO = [
+  { codigo: '1101', nombre: 'Efectivo en Caja', nivel: 'Mayor', padre: '', tipo: 'Activo Corriente', naturaleza: 'Deudora' },
+  { codigo: '1101-01', nombre: 'Caja General', nivel: 'Subcuenta', padre: '1101', tipo: 'Activo Corriente', naturaleza: 'Deudora' },
+  { codigo: '1102', nombre: 'Bancos', nivel: 'Mayor', padre: '', tipo: 'Activo Corriente', naturaleza: 'Deudora' },
+  { codigo: '1102-01', nombre: 'Banpro Córdobas C$', nivel: 'Subcuenta', padre: '1102', tipo: 'Activo Corriente', naturaleza: 'Deudora' },
+  { codigo: '1102-02', nombre: 'Banco LAFISE Córdobas C$', nivel: 'Subcuenta', padre: '1102', tipo: 'Activo Corriente', naturaleza: 'Deudora' },
+  { codigo: '1103', nombre: 'Cuentas por Cobrar', nivel: 'Mayor', padre: '', tipo: 'Activo Corriente', naturaleza: 'Deudora' },
+  { codigo: '1103-01', nombre: 'Clientes Nacionales', nivel: 'Subcuenta', padre: '1103', tipo: 'Activo Corriente', naturaleza: 'Deudora' },
+  { codigo: '1104', nombre: 'Inventarios', nivel: 'Mayor', padre: '', tipo: 'Activo Corriente', naturaleza: 'Deudora' },
+  { codigo: '1104-01', nombre: 'Inventario de Mercaderías', nivel: 'Subcuenta', padre: '1104', tipo: 'Activo Corriente', naturaleza: 'Deudora' },
+  { codigo: '1201', nombre: 'Propiedad, Planta y Equipo', nivel: 'Mayor', padre: '', tipo: 'Activo No Corriente', naturaleza: 'Deudora' },
+  { codigo: '1201-01', nombre: 'Mobiliario y Equipo de Oficina', nivel: 'Subcuenta', padre: '1201', tipo: 'Activo No Corriente', naturaleza: 'Deudora' },
+  { codigo: '2101', nombre: 'Cuentas por Pagar', nivel: 'Mayor', padre: '', tipo: 'Pasivo Corriente', naturaleza: 'Acreedora' },
+  { codigo: '2101-01', nombre: 'Proveedores Locales', nivel: 'Subcuenta', padre: '2101', tipo: 'Pasivo Corriente', naturaleza: 'Acreedora' },
+  { codigo: '2102', nombre: 'Impuestos y Retenciones por Pagar', nivel: 'Mayor', padre: '', tipo: 'Pasivo Corriente', naturaleza: 'Acreedora' },
+  { codigo: '2102-01', nombre: 'IVA Débito Fiscal por Pagar', nivel: 'Subcuenta', padre: '2102', tipo: 'Pasivo Corriente', naturaleza: 'Acreedora' },
+  { codigo: '2102-02', nombre: 'IR Rentas del Trabajo por Pagar', nivel: 'Subcuenta', padre: '2102', tipo: 'Pasivo Corriente', naturaleza: 'Acreedora' },
+  { codigo: '2103', nombre: 'Obligaciones Laborales y Seguridad Social', nivel: 'Mayor', padre: '', tipo: 'Pasivo Corriente', naturaleza: 'Acreedora' },
+  { codigo: '2103-01', nombre: 'INSS Laboral y Patronal por Pagar', nivel: 'Subcuenta', padre: '2103', tipo: 'Pasivo Corriente', naturaleza: 'Acreedora' },
+  { codigo: '2103-02', nombre: 'Nómina por Pagar', nivel: 'Subcuenta', padre: '2103', tipo: 'Pasivo Corriente', naturaleza: 'Acreedora' },
+  { codigo: '2201', nombre: 'Préstamos Bancarios Largo Plazo', nivel: 'Mayor', padre: '', tipo: 'Pasivo No Corriente', naturaleza: 'Acreedora' },
+  { codigo: '2201-01', nombre: 'Préstamo Hipotecario / Largo Plazo', nivel: 'Subcuenta', padre: '2201', tipo: 'Pasivo No Corriente', naturaleza: 'Acreedora' },
+  { codigo: '3101', nombre: 'Capital Social', nivel: 'Mayor', padre: '', tipo: 'Patrimonio', naturaleza: 'Acreedora' },
+  { codigo: '3101-01', nombre: 'Capital Social Suscrito y Pagado', nivel: 'Subcuenta', padre: '3101', tipo: 'Patrimonio', naturaleza: 'Acreedora' },
+  { codigo: '3201', nombre: 'Resultados Acumulados', nivel: 'Mayor', padre: '', tipo: 'Patrimonio', naturaleza: 'Acreedora' },
+  { codigo: '3201-01', nombre: 'Utilidades Acumuladas', nivel: 'Subcuenta', padre: '3201', tipo: 'Patrimonio', naturaleza: 'Acreedora' },
+  { codigo: '4101', nombre: 'Ingresos por Ventas', nivel: 'Mayor', padre: '', tipo: 'Ingresos', naturaleza: 'Acreedora' },
+  { codigo: '4101-01', nombre: 'Ventas Gravadas', nivel: 'Subcuenta', padre: '4101', tipo: 'Ingresos', naturaleza: 'Acreedora' },
+  { codigo: '5101', nombre: 'Costo de Ventas', nivel: 'Mayor', padre: '', tipo: 'Costo de Ventas', naturaleza: 'Deudora' },
+  { codigo: '5101-01', nombre: 'Costo de Mercadería Vendida', nivel: 'Subcuenta', padre: '5101', tipo: 'Costo de Ventas', naturaleza: 'Deudora' },
+  { codigo: '6101', nombre: 'Gastos de Administración', nivel: 'Mayor', padre: '', tipo: 'Gastos Operativos', naturaleza: 'Deudora' },
+  { codigo: '6101-01', nombre: 'Sueldos y Salarios Administración', nivel: 'Subcuenta', padre: '6101', tipo: 'Gastos Operativos', naturaleza: 'Deudora' },
+  { codigo: '6101-02', nombre: 'INSS Patronal Administración', nivel: 'Subcuenta', padre: '6101', tipo: 'Gastos Operativos', naturaleza: 'Deudora' },
+  { codigo: '6201', nombre: 'Gastos de Ventas', nivel: 'Mayor', padre: '', tipo: 'Gastos Operativos', naturaleza: 'Deudora' },
+  { codigo: '6201-01', nombre: 'Sueldos y Comisiones Ventas', nivel: 'Subcuenta', padre: '6201', tipo: 'Gastos Operativos', naturaleza: 'Deudora' },
+  { codigo: '7101', nombre: 'Gastos Financieros', nivel: 'Mayor', padre: '', tipo: 'Gastos Financieros', naturaleza: 'Deudora' },
+  { codigo: '7101-01', nombre: 'Comisiones e Intereses Bancarios', nivel: 'Subcuenta', padre: '7101', tipo: 'Gastos Financieros', naturaleza: 'Deudora' },
+  { codigo: '8101', nombre: 'Impuesto sobre la Renta', nivel: 'Mayor', padre: '', tipo: 'Impuestos', naturaleza: 'Deudora' },
+  { codigo: '8101-01', nombre: 'Gasto IR Anual (30%)', nivel: 'Subcuenta', padre: '8101', tipo: 'Impuestos', naturaleza: 'Deudora' }
+];
+
+const PREFIJOS_MES = {
+  '01': 'cd01',
+  '02': 'cf02',
+  '03': 'cm03',
+  '04': 'ca04',
+  '05': 'cm05',
+  '06': 'cj06',
+  '07': 'cj07',
+  '08': 'ca08',
+  '09': 'cs09',
+  '10': 'co10',
+  '11': 'cn11',
+  '12': 'cd12'
+};
+
 let serverRevision = 0;
+let currentUser = 'admin';
+let currentRole = 'admin';
+let editingCuentaCodigo = null;
+
 let state = {
+  empresa: { nombre: 'MI EMPRESA, S.A.', ruc: 'J0310000000000', direccion: 'Managua, Nicaragua', moneda: 'Córdobas (C$)' },
+  usuarios: [],
+  catalogo: JSON.parse(JSON.stringify(DEFAULT_CATALOGO)),
+  comprobantes: [],
   trabajadores: [],
   novedadesINSS: [],
   planillaCalculada: [],
   contabilizacionPlanilla: [],
-  asientos: [],
   extractoBancario: [],
-  librosBanco: [],
-  depuracionFiscal: [],
-  estadosFinancieros: { periodoActual: {}, periodoAnterior: {} }
+  depuracionFiscal: []
 };
 
 const fmt = (n) => Number(n || 0).toLocaleString('es-NI', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -482,13 +819,10 @@ function openTab(id, btn) {
 }
 
 async function api(url, opts = {}) {
-  const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json' },
-    ...opts
-  });
+  const res = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...opts });
   if (res.status === 401) {
     document.getElementById('loginOverlay').classList.add('show');
-    throw new Error('Sesión requerida');
+    throw new Error('Sesión vencida');
   }
   return res;
 }
@@ -506,6 +840,7 @@ async function doLogin() {
     document.getElementById('loginErr').textContent = data.error || 'Error de acceso';
     return;
   }
+  document.getElementById('loginPass').value = '';
   document.getElementById('loginOverlay').classList.remove('show');
   await loadServerState();
 }
@@ -515,16 +850,32 @@ async function doLogout() {
   document.getElementById('loginOverlay').classList.add('show');
 }
 
+function aplicarPermisosRol() {
+  document.getElementById('userBadge').textContent = `Usuario: ${currentUser} (${currentRole})`;
+  const esSoloRegistro = currentRole === 'registrador';
+  const esAdmin = currentRole === 'admin';
+  document.getElementById('btnFormatearEmpresa').disabled = !esAdmin;
+  document.getElementById('cardUsuariosAdmin').style.display = esAdmin ? 'block' : 'none';
+  document.getElementById('btnGuardarCuenta').disabled = esSoloRegistro;
+}
+
 async function loadServerState() {
   try {
     const res = await api('/api/state');
     const data = await res.json();
     if (data.ok) {
       serverRevision = data.revision || 0;
+      currentUser = data.currentUser || 'admin';
+      currentRole = data.currentRole || 'admin';
       if (data.state) {
-        state = { ...state, ...data.state };
+        state = {
+          ...state,
+          ...data.state,
+          catalogo: (data.state.catalogo && data.state.catalogo.length) ? data.state.catalogo : JSON.parse(JSON.stringify(DEFAULT_CATALOGO))
+        };
       }
       document.getElementById('syncStatus').textContent = `Sincronizado (Rev. ${serverRevision})`;
+      aplicarPermisosRol();
       renderAll();
     }
   } catch (e) {
@@ -555,7 +906,930 @@ async function saveServerState() {
   }
 }
 
-// --- 1. TRABAJADORES ---
+function generarNumeroCD(fechaStr) {
+  const f = fechaStr || '2026-01-01';
+  const [anio, mes] = f.split('-');
+  const prefijo = PREFIJOS_MES[mes] || `cd${mes}`;
+  const existentes = state.comprobantes.filter(c => (c.fecha || '').startsWith(`${anio}-${mes}`) && (c.numero || '').startsWith(prefijo + '-'));
+  let maxSeq = 0;
+  existentes.forEach(c => {
+    const n = parseInt((c.numero.split('-')[1] || '0'), 10);
+    if (n > maxSeq) maxSeq = n;
+  });
+  return `${prefijo}-${String(maxSeq + 1).padStart(3, '0')}`;
+}
+
+function actualizarConsecutivoCD() {
+  const num = generarNumeroCD(document.getElementById('cd_fecha').value);
+  document.getElementById('cd_numero').value = num;
+  document.getElementById('cd_previewNum').textContent = num;
+}
+
+function optionsSubcuentasHTML(selected = '') {
+  const subs = state.catalogo.filter(c => c.nivel === 'Subcuenta');
+  return `<option value="">-- Seleccione subcuenta --</option>` +
+    subs.map(c => `<option value="${c.codigo}" ${c.codigo === selected ? 'selected' : ''}>${c.codigo} · ${c.nombre}</option>`).join('');
+}
+
+function addLineaCD(cuenta = '', detalle = '', debe = '', haber = '') {
+  const tbody = document.getElementById('cd_lineasBody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><select class="cd-cta">${optionsSubcuentasHTML(cuenta)}</select></td>
+    <td><input class="cd-det" value="${detalle}" placeholder="Detalle de línea"></td>
+    <td><input class="cd-debe" type="number" step="0.01" value="${debe}" oninput="recalcularTotalesCD()"></td>
+    <td><input class="cd-haber" type="number" step="0.01" value="${haber}" oninput="recalcularTotalesCD()"></td>
+    <td><button class="btn danger sm" onclick="this.closest('tr').remove();recalcularTotalesCD()">X</button></td>
+  `;
+  tbody.appendChild(tr);
+  recalcularTotalesCD();
+}
+
+function recalcularTotalesCD() {
+  let debe = 0, haber = 0;
+  document.querySelectorAll('#cd_lineasBody tr').forEach(tr => {
+    debe += parseFloat(tr.querySelector('.cd-debe').value || 0);
+    haber += parseFloat(tr.querySelector('.cd-haber').value || 0);
+  });
+  document.getElementById('cd_totDebe').textContent = fmt(debe);
+  document.getElementById('cd_totHaber').textContent = fmt(haber);
+  const diff = +(debe - haber).toFixed(2);
+  const badge = document.getElementById('cd_cuadreBadge');
+  if (Math.abs(diff) < 0.01 && debe > 0) {
+    badge.className = 'badge b-ok';
+    badge.textContent = 'Partida Doble Cuadrada';
+  } else {
+    badge.className = 'badge b-err';
+    badge.textContent = `Diferencia: C$ ${fmt(diff)}`;
+  }
+}
+
+function resetFormCD() {
+  document.getElementById('cd_ref').value = '';
+  document.getElementById('cd_concepto').value = '';
+  document.getElementById('cd_lineasBody').innerHTML = '';
+  addLineaCD();
+  addLineaCD();
+  actualizarConsecutivoCD();
+}
+
+function guardarComprobanteDiario() {
+  const fecha = document.getElementById('cd_fecha').value;
+  const numero = generarNumeroCD(fecha);
+  const tipo = document.getElementById('cd_tipo').value;
+  const referencia = document.getElementById('cd_ref').value.trim();
+  const concepto = document.getElementById('cd_concepto').value.trim();
+  if (!fecha || !concepto) return alert('Ingrese fecha y concepto del comprobante.');
+
+  const lineas = [];
+  let totDebe = 0, totHaber = 0;
+  document.querySelectorAll('#cd_lineasBody tr').forEach(tr => {
+    const codigo = tr.querySelector('.cd-cta').value;
+    const detalle = tr.querySelector('.cd-det').value.trim();
+    const debe = +(parseFloat(tr.querySelector('.cd-debe').value || 0)).toFixed(2);
+    const haber = +(parseFloat(tr.querySelector('.cd-haber').value || 0)).toFixed(2);
+    if (codigo && (debe > 0 || haber > 0)) {
+      const ctaObj = state.catalogo.find(x => x.codigo === codigo);
+      lineas.push({ codigo, nombreCuenta: ctaObj ? ctaObj.nombre : codigo, detalle, debe, haber });
+      totDebe = +(totDebe + debe).toFixed(2);
+      totHaber = +(totHaber + haber).toFixed(2);
+    }
+  });
+
+  if (lineas.length < 2) return alert('El comprobante debe tener al menos 2 líneas con cuenta y monto.');
+  if (Math.abs(totDebe - totHaber) >= 0.01) return alert('El comprobante no está cuadrado (Debe debe ser igual a Haber).');
+
+  state.comprobantes.push({
+    id: 'CD-' + Date.now(),
+    numero,
+    fecha,
+    tipo,
+    referencia,
+    concepto,
+    lineas,
+    totalDebe: totDebe,
+    totalHaber: totHaber,
+    usuario: currentUser
+  });
+
+  resetFormCD();
+  renderAll();
+}
+
+function eliminarComprobante(id) {
+  if (currentRole === 'registrador') return alert('Su usuario solo tiene permisos de registro.');
+  if (!confirm('¿Eliminar este comprobante de diario?')) return;
+  state.comprobantes = state.comprobantes.filter(c => c.id !== id);
+  renderAll();
+}
+
+function imprimirComprobante(id) {
+  const cd = state.comprobantes.find(c => c.id === id);
+  if (!cd) return;
+  const filas = cd.lineas.map(l => `
+    <tr>
+      <td>${l.codigo}</td>
+      <td>${l.nombreCuenta}</td>
+      <td>${l.detalle || cd.concepto}</td>
+      <td class="num">${l.debe ? fmt(l.debe) : '-'}</td>
+      <td class="num">${l.haber ? fmt(l.haber) : '-'}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('voucherPrintBody').innerHTML = `
+    <div class="v-header">
+      <div>
+        <h2 style="margin:0;color:var(--primary)">${state.empresa.nombre}</h2>
+        <div style="font-size:.82rem;color:var(--muted)">RUC: ${state.empresa.ruc} · ${state.empresa.direccion}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:1.15rem;font-weight:800;color:var(--primary)">COMPROBANTE DE DIARIO</div>
+        <div style="font-size:1rem;font-weight:700;color:var(--accent)">N° ${cd.numero}</div>
+        <div style="font-size:.82rem">Fecha: <strong>${cd.fecha}</strong> · Tipo: ${cd.tipo}</div>
+      </div>
+    </div>
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:.86rem">
+      <div><strong>Referencia:</strong> ${cd.referencia || 'N/A'}</div>
+      <div style="margin-top:4px"><strong>Concepto:</strong> ${cd.concepto}</div>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Cuenta Contable</th><th>Detalle</th><th class="num">Debe (C$)</th><th class="num">Haber (C$)</th></tr>
+      </thead>
+      <tbody>${filas}</tbody>
+      <tfoot>
+        <tr class="grandtotal">
+          <td colspan="3">SUMAS IGUALES (${state.empresa.moneda})</td>
+          <td class="num">${fmt(cd.totalDebe)}</td>
+          <td class="num">${fmt(cd.totalHaber)}</td>
+        </tr>
+      </tfoot>
+    </table>
+    <div style="font-size:.78rem;color:var(--muted);margin-top:10px">Elaborado por: <strong>${cd.usuario || 'admin'}</strong></div>
+    <div class="v-signs">
+      <div>Elaborado por</div>
+      <div>Revisado / Contador</div>
+      <div>Autorizado / Gerencia</div>
+    </div>
+  `;
+  document.getElementById('printModal').classList.add('show');
+}
+
+function imprimirReporteFormal(titulo, htmlContenido) {
+  document.getElementById('voucherPrintBody').innerHTML = `
+    <div class="v-header">
+      <div>
+        <h2 style="margin:0;color:var(--primary)">${state.empresa.nombre}</h2>
+        <div style="font-size:.82rem;color:var(--muted)">RUC: ${state.empresa.ruc} · ${state.empresa.direccion}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:1.05rem;font-weight:800;color:var(--primary)">${titulo}</div>
+        <div style="font-size:.8rem;color:var(--muted)">NIIF para PYMES · Moneda: ${state.empresa.moneda}</div>
+      </div>
+    </div>
+    ${htmlContenido}
+    <div class="v-signs">
+      <div>Contador General</div>
+      <div>Revisor Fiscal</div>
+      <div>Representante Legal</div>
+    </div>
+  `;
+  document.getElementById('printModal').classList.add('show');
+}
+
+function imprimirEstadosFinancieros() {
+  imprimirReporteFormal('ESTADOS FINANCIEROS NIIF PARA PYMES', document.getElementById('zonaImpresionEEFF').innerHTML);
+}
+
+function renderComprobantes() {
+  const tbody = document.getElementById('tblComprobantes');
+  tbody.innerHTML = '';
+  const ordenados = [...state.comprobantes].sort((a, b) => (b.fecha + b.numero).localeCompare(a.fecha + a.numero));
+  ordenados.forEach(cd => {
+    const delBtn = currentRole === 'registrador' ? '' : `<button class="btn danger sm" onclick="eliminarComprobante('${cd.id}')">X</button>`;
+    tbody.innerHTML += `<tr>
+      <td><strong>${cd.numero}</strong></td>
+      <td>${cd.fecha}</td>
+      <td>${cd.tipo}</td>
+      <td>${cd.referencia || '-'}</td>
+      <td>${cd.concepto}</td>
+      <td class="num">${fmt(cd.totalDebe)}</td>
+      <td class="num">${fmt(cd.totalHaber)}</td>
+      <td>${cd.usuario || 'admin'}</td>
+      <td style="white-space:nowrap">
+        <button class="btn outline sm" onclick="imprimirComprobante('${cd.id}')">Imprimir CD</button>
+        ${delBtn}
+      </td>
+    </tr>`;
+  });
+}
+
+function guardarCuentaCatalogo() {
+  if (currentRole === 'registrador') return alert('Su usuario solo tiene permisos de registro.');
+  const cuenta = {
+    codigo: document.getElementById('cat_codigo').value.trim(),
+    nombre: document.getElementById('cat_nombre').value.trim(),
+    nivel: document.getElementById('cat_nivel').value,
+    padre: document.getElementById('cat_padre').value.trim(),
+    tipo: document.getElementById('cat_tipo').value,
+    naturaleza: document.getElementById('cat_nat').value
+  };
+  if (!cuenta.codigo || !cuenta.nombre) return alert('Ingrese código y nombre de la cuenta.');
+  const idx = state.catalogo.findIndex(c => c.codigo === (editingCuentaCodigo || cuenta.codigo));
+  if (idx >= 0) state.catalogo[idx] = cuenta;
+  else state.catalogo.push(cuenta);
+  state.catalogo.sort((a, b) => a.codigo.localeCompare(b.codigo));
+  limpiarFormCatalogo();
+  renderAll();
+}
+
+function editarCuentaCatalogo(codigo) {
+  if (currentRole === 'registrador') return alert('Su usuario solo tiene permisos de registro.');
+  const c = state.catalogo.find(x => x.codigo === codigo);
+  if (!c) return;
+  editingCuentaCodigo = c.codigo;
+  document.getElementById('cat_codigo').value = c.codigo;
+  document.getElementById('cat_nombre').value = c.nombre;
+  document.getElementById('cat_nivel').value = c.nivel;
+  document.getElementById('cat_padre').value = c.padre || '';
+  document.getElementById('cat_tipo').value = c.tipo;
+  document.getElementById('cat_nat').value = c.naturaleza;
+}
+
+function limpiarFormCatalogo() {
+  editingCuentaCodigo = null;
+  document.getElementById('cat_codigo').value = '';
+  document.getElementById('cat_nombre').value = '';
+  document.getElementById('cat_padre').value = '';
+}
+
+function exportarCatalogoExcel() {
+  const rows = state.catalogo.map(c => ({
+    Codigo: c.codigo,
+    Nombre: c.nombre,
+    Nivel: c.nivel,
+    CuentaPadre: c.padre || '',
+    TipoRubro: c.tipo,
+    Naturaleza: c.naturaleza
+  }));
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'CatalogoCuentas');
+  XLSX.writeFile(wb, 'Catalogo_Cuentas_ContabERP.xlsx');
+}
+
+function importarCatalogoFile(ev) {
+  if (currentRole === 'registrador') return alert('Su usuario solo tiene permisos de registro.');
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const wb = XLSX.read(e.target.result, { type: 'array' });
+    const sheet = wb.Sheets[wb.SheetNames[0]];
+    const data = XLSX.utils.sheet_to_json(sheet);
+    let count = 0;
+    data.forEach(r => {
+      const codigo = String(r.Codigo || r.codigo || '').trim();
+      const nombre = String(r.Nombre || r.nombre || '').trim();
+      if (codigo && nombre) {
+        const obj = {
+          codigo,
+          nombre,
+          nivel: String(r.Nivel || r.nivel || (codigo.includes('-') ? 'Subcuenta' : 'Mayor')).trim(),
+          padre: String(r.CuentaPadre || r.padre || '').trim(),
+          tipo: String(r.TipoRubro || r.tipo || 'Activo Corriente').trim(),
+          naturaleza: String(r.Naturaleza || r.naturaleza || 'Deudora').trim()
+        };
+        const idx = state.catalogo.findIndex(x => x.codigo === codigo);
+        if (idx >= 0) state.catalogo[idx] = obj;
+        else state.catalogo.push(obj);
+        count++;
+      }
+    });
+    state.catalogo.sort((a, b) => a.codigo.localeCompare(b.codigo));
+    alert(`Se importaron/actualizaron ${count} cuentas del catálogo.`);
+    renderAll();
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function renderCatalogo() {
+  const tbody = document.getElementById('tblCatalogo');
+  tbody.innerHTML = '';
+  state.catalogo.forEach(c => {
+    const editBtn = currentRole === 'registrador' ? '-' : `<button class="btn outline sm" onclick="editarCuentaCatalogo('${c.codigo}')">Modificar</button>`;
+    tbody.innerHTML += `<tr class="${c.nivel === 'Mayor' ? 'subtotal' : ''}">
+      <td><strong>${c.codigo}</strong></td>
+      <td>${c.nivel === 'Subcuenta' ? '&nbsp;&nbsp;&nbsp;' + c.nombre : c.nombre}</td>
+      <td>${c.nivel}</td>
+      <td>${c.padre || '-'}</td>
+      <td>${c.tipo}</td>
+      <td>${c.naturaleza}</td>
+      <td>${editBtn}</td>
+    </tr>`;
+  });
+
+  const subs = state.catalogo.filter(c => c.nivel === 'Subcuenta');
+  const subOpts = subs.map(c => `<option value="${c.codigo}">${c.codigo} · ${c.nombre}</option>`).join('');
+  document.getElementById('mayor_cuenta').innerHTML = subOpts;
+  document.getElementById('dep_cuenta').innerHTML = `<option value="">-- Manual --</option>` + subOpts;
+  document.getElementById('w_ctaSal').innerHTML = subOpts;
+  document.getElementById('w_ctaInss').innerHTML = subOpts;
+  document.getElementById('pl_ctaPasInss').innerHTML = subOpts;
+  document.getElementById('pl_ctaPasIr').innerHTML = subOpts;
+  document.getElementById('pl_ctaPasNom').innerHTML = subOpts;
+
+  const bancos = subs.filter(c => c.codigo.startsWith('1102') || c.nombre.toLowerCase().includes('banco') || c.nombre.toLowerCase().includes('banpro') || c.nombre.toLowerCase().includes('lafise'));
+  document.getElementById('cb_cuenta').innerHTML = (bancos.length ? bancos : subs).map(c => `<option value="${c.codigo}">${c.codigo} · ${c.nombre}</option>`).join('');
+}
+
+function obtenerMovimientosFiltrados(desde, hasta) {
+  const res = [];
+  const ordenados = [...state.comprobantes].sort((a, b) => (a.fecha + a.numero).localeCompare(b.fecha + b.numero));
+  ordenados.forEach(cd => {
+    if ((!desde || cd.fecha >= desde) && (!hasta || cd.fecha <= hasta)) {
+      cd.lineas.forEach(l => {
+        res.push({
+          fecha: cd.fecha,
+          numero: cd.numero,
+          tipo: cd.tipo,
+          referencia: cd.referencia,
+          concepto: l.detalle || cd.concepto,
+          codigo: l.codigo,
+          nombreCuenta: l.nombreCuenta,
+          debe: Number(l.debe || 0),
+          haber: Number(l.haber || 0)
+        });
+      });
+    }
+  });
+  return res;
+}
+
+function calcularSaldosCuentas(desde, hasta, nivel = 'Subcuenta', filtroSaldos = 'con_saldo') {
+  const movs = obtenerMovimientosFiltrados(desde, hasta);
+  const mapSub = {};
+  state.catalogo.forEach(c => {
+    mapSub[c.codigo] = { ...c, debe: 0, haber: 0, saldo: 0 };
+  });
+
+  movs.forEach(m => {
+    if (!mapSub[m.codigo]) {
+      mapSub[m.codigo] = { codigo: m.codigo, nombre: m.nombreCuenta, nivel: 'Subcuenta', padre: m.codigo.split('-')[0], tipo: 'Activo Corriente', naturaleza: 'Deudora', debe: 0, haber: 0, saldo: 0 };
+    }
+    mapSub[m.codigo].debe += m.debe;
+    mapSub[m.codigo].haber += m.haber;
+  });
+
+  Object.values(mapSub).forEach(c => {
+    if (c.nivel === 'Subcuenta') {
+      c.saldo = c.naturaleza === 'Deudora' ? +(c.debe - c.haber).toFixed(2) : +(c.haber - c.debe).toFixed(2);
+    }
+  });
+
+  Object.values(mapSub).forEach(c => {
+    if (c.nivel === 'Mayor') {
+      const hijas = Object.values(mapSub).filter(h => h.nivel === 'Subcuenta' && (h.padre === c.codigo || h.codigo.startsWith(c.codigo + '-')));
+      c.debe = +hijas.reduce((s, x) => s + x.debe, 0).toFixed(2);
+      c.haber = +hijas.reduce((s, x) => s + x.haber, 0).toFixed(2);
+      c.saldo = c.naturaleza === 'Deudora' ? +(c.debe - c.haber).toFixed(2) : +(c.haber - c.debe).toFixed(2);
+    }
+  });
+
+  let lista = Object.values(mapSub).filter(c => c.nivel === nivel);
+  if (filtroSaldos === 'con_saldo') {
+    lista = lista.filter(c => Math.abs(c.debe) > 0.001 || Math.abs(c.haber) > 0.001 || Math.abs(c.saldo) > 0.001);
+  }
+  return lista.sort((a, b) => a.codigo.localeCompare(b.codigo));
+}
+
+function renderLibros() {
+  const desde = document.getElementById('lib_desde').value;
+  const hasta = document.getElementById('lib_hasta').value;
+  const nivel = document.getElementById('lib_nivel').value;
+  const filtro = document.getElementById('lib_saldos').value;
+
+  const balanza = calcularSaldosCuentas(desde, hasta, nivel, filtro);
+  const tbBal = document.getElementById('tblBalanza');
+  tbBal.innerHTML = '';
+  let sumDebe = 0, sumHaber = 0, sumDeudor = 0, sumAcreedor = 0;
+
+  balanza.forEach(c => {
+    const deudor = c.naturaleza === 'Deudora' && c.saldo > 0 ? c.saldo : (c.naturaleza === 'Acreedora' && c.saldo < 0 ? Math.abs(c.saldo) : 0);
+    const acreedor = c.naturaleza === 'Acreedora' && c.saldo > 0 ? c.saldo : (c.naturaleza === 'Deudora' && c.saldo < 0 ? Math.abs(c.saldo) : 0);
+    sumDebe += c.debe; sumHaber += c.haber; sumDeudor += deudor; sumAcreedor += acreedor;
+    tbBal.innerHTML += `<tr>
+      <td><strong>${c.codigo}</strong></td><td>${c.nombre}</td><td>${c.nivel}</td><td>${c.naturaleza}</td>
+      <td class="num">${fmt(c.debe)}</td><td class="num">${fmt(c.haber)}</td>
+      <td class="num">${fmt(deudor)}</td><td class="num">${fmt(acreedor)}</td>
+    </tr>`;
+  });
+  tbBal.innerHTML += `<tr class="grandtotal">
+    <td colspan="4">TOTALES BALANZA DE COMPROBACIÓN</td>
+    <td class="num">${fmt(sumDebe)}</td><td class="num">${fmt(sumHaber)}</td>
+    <td class="num">${fmt(sumDeudor)}</td><td class="num">${fmt(sumAcreedor)}</td>
+  </tr>`;
+
+  const movs = obtenerMovimientosFiltrados(desde, hasta);
+  const tbDiario = document.getElementById('tblLibroDiario');
+  tbDiario.innerHTML = '';
+  movs.forEach(m => {
+    tbDiario.innerHTML += `<tr>
+      <td>${m.fecha}</td><td><strong>${m.numero}</strong></td><td>${m.codigo} · ${m.nombreCuenta}</td>
+      <td>${m.concepto}</td><td class="num">${m.debe ? fmt(m.debe) : '-'}</td><td class="num">${m.haber ? fmt(m.haber) : '-'}</td>
+    </tr>`;
+  });
+
+  renderLibroMayorCuenta();
+}
+
+function renderLibroMayorCuenta() {
+  const cta = document.getElementById('mayor_cuenta').value;
+  const desde = document.getElementById('lib_desde').value;
+  const hasta = document.getElementById('lib_hasta').value;
+  const ctaObj = state.catalogo.find(c => c.codigo === cta);
+  const nat = ctaObj ? ctaObj.naturaleza : 'Deudora';
+  const movs = obtenerMovimientosFiltrados(desde, hasta).filter(m => m.codigo === cta);
+  const tbody = document.getElementById('tblLibroMayor');
+  tbody.innerHTML = '';
+  let saldo = 0;
+  movs.forEach(m => {
+    saldo += nat === 'Deudora' ? (m.debe - m.haber) : (m.haber - m.debe);
+    tbody.innerHTML += `<tr>
+      <td>${m.fecha}</td><td><strong>${m.numero}</strong></td><td>${m.concepto}</td>
+      <td class="num">${m.debe ? fmt(m.debe) : '-'}</td><td class="num">${m.haber ? fmt(m.haber) : '-'}</td>
+      <td class="num"><strong>${fmt(saldo)}</strong></td>
+    </tr>`;
+  });
+}
+
+function exportarLibroDiarioExcel() {
+  const desde = document.getElementById('lib_desde').value;
+  const hasta = document.getElementById('lib_hasta').value;
+  const movs = obtenerMovimientosFiltrados(desde, hasta).map(m => ({
+    Fecha: m.fecha, Comprobante: m.numero, Tipo: m.tipo, CodigoCuenta: m.codigo,
+    Cuenta: m.nombreCuenta, Concepto: m.concepto, Debe: m.debe, Haber: m.haber
+  }));
+  const ws = XLSX.utils.json_to_sheet(movs);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'LibroDiario');
+  XLSX.writeFile(wb, `Libro_Diario_${desde}_${hasta}.xlsx`);
+}
+
+function exportarLibroMayorExcel() {
+  const desde = document.getElementById('lib_desde').value;
+  const hasta = document.getElementById('lib_hasta').value;
+  const nivel = document.getElementById('lib_nivel').value;
+  const filtro = document.getElementById('lib_saldos').value;
+  const bal = calcularSaldosCuentas(desde, hasta, nivel, filtro).map(c => ({
+    Codigo: c.codigo, Cuenta: c.nombre, Nivel: c.nivel, Naturaleza: c.naturaleza,
+    MovDebe: c.debe, MovHaber: c.haber, SaldoFinal: c.saldo
+  }));
+  const ws = XLSX.utils.json_to_sheet(bal);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'LibroMayor_Balanza');
+  XLSX.writeFile(wb, `Libro_Mayor_Balanza_${desde}_${hasta}.xlsx`);
+}
+
+function actualizarOpcionesPeriodoEF() {
+  const per = document.getElementById('ef_periodicidad').value;
+  const sel = document.getElementById('ef_periodoSel');
+  sel.innerHTML = '';
+  if (per === 'mes') {
+    ['01 Enero','02 Febrero','03 Marzo','04 Abril','05 Mayo','06 Junio','07 Julio','08 Agosto','09 Septiembre','10 Octubre','11 Noviembre','12 Diciembre']
+      .forEach(m => { const [v, lbl] = m.split(' '); sel.innerHTML += `<option value="${v}">${lbl}</option>`; });
+  } else if (per === 'trimestre') {
+    sel.innerHTML = `<option value="T1">1er Trimestre (Ene - Mar)</option><option value="T2">2do Trimestre (Abr - Jun)</option><option value="T3">3er Trimestre (Jul - Sep)</option><option value="T4">4to Trimestre (Oct - Dic)</option>`;
+  } else if (per === 'semestre') {
+    sel.innerHTML = `<option value="S1">1er Semestre (Ene - Jun)</option><option value="S2">2do Semestre (Jul - Dic)</option>`;
+  } else {
+    sel.innerHTML = `<option value="ANUAL">Ejercicio Completo (Ene - Dic)</option>`;
+  }
+  generarEstadosFinancieros();
+}
+
+function obtenerRangosComparativosEF() {
+  const anio = parseInt(document.getElementById('ef_anio').value || '2026', 10);
+  const per = document.getElementById('ef_periodicidad').value;
+  const val = document.getElementById('ef_periodoSel').value;
+
+  if (per === 'mes') {
+    const m = parseInt(val || '1', 10);
+    const antAnio = m === 1 ? anio - 1 : anio;
+    const antMes = m === 1 ? 12 : m - 1;
+    const mStr = String(m).padStart(2, '0');
+    const amStr = String(antMes).padStart(2, '0');
+    return {
+      lblAct: `${mStr}/${anio}`, lblAnt: `${amStr}/${antAnio}`,
+      iniAct: `${anio}-${mStr}-01`, finAct: `${anio}-${mStr}-31`,
+      iniAnt: `${antAnio}-${amStr}-01`, finAnt: `${antAnio}-${amStr}-31`
+    };
+  }
+  if (per === 'trimestre') {
+    const mapT = {
+      T1: { act: ['01-01', '03-31', `T1 ${anio}`], ant: ['10-01', '12-31', `T4 ${anio - 1}`, anio - 1] },
+      T2: { act: ['04-01', '06-30', `T2 ${anio}`], ant: ['01-01', '03-31', `T1 ${anio}`, anio] },
+      T3: { act: ['07-01', '09-30', `T3 ${anio}`], ant: ['04-01', '06-30', `T2 ${anio}`, anio] },
+      T4: { act: ['10-01', '12-31', `T4 ${anio}`], ant: ['07-01', '09-30', `T3 ${anio}`, anio] }
+    }[val || 'T1'];
+    return {
+      lblAct: mapT.act[2], lblAnt: mapT.ant[2],
+      iniAct: `${anio}-${mapT.act[0]}`, finAct: `${anio}-${mapT.act[1]}`,
+      iniAnt: `${mapT.ant[3]}-${mapT.ant[0]}`, finAnt: `${mapT.ant[3]}-${mapT.ant[1]}`
+    };
+  }
+  if (per === 'semestre') {
+    if (val === 'S2') {
+      return { lblAct: `S2 ${anio}`, lblAnt: `S1 ${anio}`, iniAct: `${anio}-07-01`, finAct: `${anio}-12-31`, iniAnt: `${anio}-01-01`, finAnt: `${anio}-06-30` };
+    }
+    return { lblAct: `S1 ${anio}`, lblAnt: `S2 ${anio - 1}`, iniAct: `${anio}-01-01`, finAct: `${anio}-06-30`, iniAnt: `${anio - 1}-07-01`, finAnt: `${anio - 1}-12-31` };
+  }
+  return { lblAct: `Año ${anio}`, lblAnt: `Año ${anio - 1}`, iniAct: `${anio}-01-01`, finAct: `${anio}-12-31`, iniAnt: `${anio - 1}-01-01`, finAnt: `${anio - 1}-12-31` };
+}
+
+let ultimoExportEF = { balance: [], resultados: [], flujo: [], patrimonio: [] };
+
+function generarEstadosFinancieros() {
+  const r = obtenerRangosComparativosEF();
+  const nivel = document.getElementById('ef_nivel').value;
+  const filtro = document.getElementById('ef_saldos').value;
+
+  document.getElementById('ef_rangoInfo').textContent = `Comparando ${r.lblAct} (${r.iniAct} al ${r.finAct}) vs. ${r.lblAnt} (${r.iniAnt} al ${r.finAnt}) · Nivel: ${nivel}`;
+  document.getElementById('th_ef_act').textContent = `${r.lblAct} (C$)`;
+  document.getElementById('th_ef_ant').textContent = `${r.lblAnt} (C$)`;
+  document.getElementById('th_er_act').textContent = `${r.lblAct} (C$)`;
+  document.getElementById('th_er_ant').textContent = `${r.lblAnt} (C$)`;
+
+  const balAct = calcularSaldosCuentas('', r.finAct, nivel, 'todas');
+  const balAnt = calcularSaldosCuentas('', r.finAnt, nivel, 'todas');
+  const resAct = calcularSaldosCuentas(r.iniAct, r.finAct, nivel, 'todas');
+  const resAnt = calcularSaldosCuentas(r.iniAnt, r.finAnt, nivel, 'todas');
+
+  const sumTipo = (arr, tipos) => +arr.filter(c => tipos.includes(c.tipo)).reduce((s, x) => s + x.saldo, 0).toFixed(2);
+
+  const ventasAct = sumTipo(resAct, ['Ingresos']);
+  const costoAct = sumTipo(resAct, ['Costo de Ventas']);
+  const gOpAct = sumTipo(resAct, ['Gastos Operativos']);
+  const gFinAct = sumTipo(resAct, ['Gastos Financieros']);
+  const irAct = sumTipo(resAct, ['Impuestos']);
+  const utilNetaAct = +(ventasAct - costoAct - gOpAct - gFinAct - irAct).toFixed(2);
+
+  const ventasAnt = sumTipo(resAnt, ['Ingresos']);
+  const costoAnt = sumTipo(resAnt, ['Costo de Ventas']);
+  const gOpAnt = sumTipo(resAnt, ['Gastos Operativos']);
+  const gFinAnt = sumTipo(resAnt, ['Gastos Financieros']);
+  const irAnt = sumTipo(resAnt, ['Impuestos']);
+  const utilNetaAnt = +(ventasAnt - costoAnt - gOpAnt - gFinAnt - irAnt).toFixed(2);
+
+  const resAcumAct = calcularSaldosCuentas('', r.finAct, nivel, 'todas');
+  const utilAcumAct = +(sumTipo(resAcumAct, ['Ingresos']) - sumTipo(resAcumAct, ['Costo de Ventas','Gastos Operativos','Gastos Financieros','Impuestos'])).toFixed(2);
+  const resAcumAnt = calcularSaldosCuentas('', r.finAnt, nivel, 'todas');
+  const utilAcumAnt = +(sumTipo(resAcumAnt, ['Ingresos']) - sumTipo(resAcumAnt, ['Costo de Ventas','Gastos Operativos','Gastos Financieros','Impuestos'])).toFixed(2);
+
+  const totActivosAct = sumTipo(balAct, ['Activo Corriente', 'Activo No Corriente']);
+  const totActivosAnt = sumTipo(balAnt, ['Activo Corriente', 'Activo No Corriente']);
+
+  const buildRowsByTipos = (tipos, baseAct, baseAnt) => {
+    const out = [];
+    balAct.filter(c => tipos.includes(c.tipo)).forEach(cAct => {
+      const cAnt = balAnt.find(x => x.codigo === cAct.codigo) || { saldo: 0 };
+      if (filtro === 'con_saldo' && Math.abs(cAct.saldo) < 0.01 && Math.abs(cAnt.saldo) < 0.01) return;
+      const vAct = cAct.saldo, vAnt = cAnt.saldo;
+      const varAbs = +(vAct - vAnt).toFixed(2);
+      const varRel = vAnt ? +((varAbs / Math.abs(vAnt)) * 100).toFixed(2) : (vAct ? 100 : 0);
+      out.push({
+        seccion: cAct.tipo, codigo: cAct.codigo, rubro: cAct.nombre, esSubtotal: false,
+        actual: vAct, vertAct: baseAct ? +((vAct / baseAct) * 100).toFixed(2) : 0,
+        anterior: vAnt, vertAnt: baseAnt ? +((vAnt / baseAnt) * 100).toFixed(2) : 0,
+        varAbs, varRel
+      });
+    });
+    return out;
+  };
+
+  const subRow = (seccion, rubro, vAct, vAnt, baseAct, baseAnt, grand = false) => {
+    const varAbs = +(vAct - vAnt).toFixed(2);
+    const varRel = vAnt ? +((varAbs / Math.abs(vAnt)) * 100).toFixed(2) : (vAct ? 100 : 0);
+    return {
+      seccion, codigo: '', rubro, esSubtotal: true, esGrand: grand,
+      actual: vAct, vertAct: baseAct ? +((vAct / baseAct) * 100).toFixed(2) : 0,
+      anterior: vAnt, vertAnt: baseAnt ? +((vAnt / baseAnt) * 100).toFixed(2) : 0,
+      varAbs, varRel
+    };
+  };
+
+  const actCorrAct = sumTipo(balAct, ['Activo Corriente']), actCorrAnt = sumTipo(balAnt, ['Activo Corriente']);
+  const actNoCorrAct = sumTipo(balAct, ['Activo No Corriente']), actNoCorrAnt = sumTipo(balAnt, ['Activo No Corriente']);
+  const pasCorrAct = sumTipo(balAct, ['Pasivo Corriente']), pasCorrAnt = sumTipo(balAnt, ['Pasivo Corriente']);
+  const pasNoCorrAct = sumTipo(balAct, ['Pasivo No Corriente']), pasNoCorrAnt = sumTipo(balAnt, ['Pasivo No Corriente']);
+  const totPasAct = +(pasCorrAct + pasNoCorrAct).toFixed(2), totPasAnt = +(pasCorrAnt + pasNoCorrAnt).toFixed(2);
+  const patBaseAct = sumTipo(balAct, ['Patrimonio']), patBaseAnt = sumTipo(balAnt, ['Patrimonio']);
+  const totPatAct = +(patBaseAct + utilAcumAct).toFixed(2), totPatAnt = +(patBaseAnt + utilAcumAnt).toFixed(2);
+
+  const rowsBalance = [
+    ...buildRowsByTipos(['Activo Corriente'], totActivosAct, totActivosAnt),
+    subRow('Activo Corriente', 'TOTAL ACTIVO CORRIENTE', actCorrAct, actCorrAnt, totActivosAct, totActivosAnt),
+    ...buildRowsByTipos(['Activo No Corriente'], totActivosAct, totActivosAnt),
+    subRow('Activo No Corriente', 'TOTAL ACTIVO NO CORRIENTE', actNoCorrAct, actNoCorrAnt, totActivosAct, totActivosAnt),
+    subRow('Activos', 'TOTAL ACTIVOS', totActivosAct, totActivosAnt, totActivosAct, totActivosAnt, true),
+    ...buildRowsByTipos(['Pasivo Corriente'], totActivosAct, totActivosAnt),
+    subRow('Pasivo Corriente', 'TOTAL PASIVO CORRIENTE', pasCorrAct, pasCorrAnt, totActivosAct, totActivosAnt),
+    ...buildRowsByTipos(['Pasivo No Corriente'], totActivosAct, totActivosAnt),
+    subRow('Pasivos', 'TOTAL PASIVOS', totPasAct, totPasAnt, totActivosAct, totActivosAnt),
+    ...buildRowsByTipos(['Patrimonio'], totActivosAct, totActivosAnt),
+    { seccion: 'Patrimonio', codigo: '3202', rubro: 'Resultado Acumulado / del Ejercicio', esSubtotal: false, actual: utilAcumAct, vertAct: totActivosAct ? +((utilAcumAct / totActivosAct) * 100).toFixed(2) : 0, anterior: utilAcumAnt, vertAnt: totActivosAnt ? +((utilAcumAnt / totActivosAnt) * 100).toFixed(2) : 0, varAbs: +(utilAcumAct - utilAcumAnt).toFixed(2), varRel: utilAcumAnt ? +(((utilAcumAct - utilAcumAnt) / Math.abs(utilAcumAnt)) * 100).toFixed(2) : 0 },
+    subRow('Patrimonio', 'TOTAL PATRIMONIO', totPatAct, totPatAnt, totActivosAct, totActivosAnt),
+    subRow('Ecuación Contable', 'TOTAL PASIVO + PATRIMONIO', +(totPasAct + totPatAct).toFixed(2), +(totPasAnt + totPatAnt).toFixed(2), totActivosAct, totActivosAnt, true)
+  ];
+
+  const buildERRows = (tipos) => {
+    const out = [];
+    resAct.filter(c => tipos.includes(c.tipo)).forEach(cAct => {
+      const cAnt = resAnt.find(x => x.codigo === cAct.codigo) || { saldo: 0 };
+      if (filtro === 'con_saldo' && Math.abs(cAct.saldo) < 0.01 && Math.abs(cAnt.saldo) < 0.01) return;
+      const vAct = cAct.saldo, vAnt = cAnt.saldo;
+      const varAbs = +(vAct - vAnt).toFixed(2);
+      const varRel = vAnt ? +((varAbs / Math.abs(vAnt)) * 100).toFixed(2) : (vAct ? 100 : 0);
+      out.push({
+        seccion: cAct.tipo, codigo: cAct.codigo, rubro: cAct.nombre, esSubtotal: false,
+        actual: vAct, vertAct: ventasAct ? +((vAct / ventasAct) * 100).toFixed(2) : 0,
+        anterior: vAnt, vertAnt: ventasAnt ? +((vAnt / ventasAnt) * 100).toFixed(2) : 0,
+        varAbs, varRel
+      });
+    });
+    return out;
+  };
+
+  const utilBrutaAct = +(ventasAct - costoAct).toFixed(2), utilBrutaAnt = +(ventasAnt - costoAnt).toFixed(2);
+  const utilOpAct = +(utilBrutaAct - gOpAct).toFixed(2), utilOpAnt = +(utilBrutaAnt - gOpAnt).toFixed(2);
+  const utilAntesIrAct = +(utilOpAct - gFinAct).toFixed(2), utilAntesIrAnt = +(utilOpAnt - gFinAnt).toFixed(2);
+
+  const rowsResultados = [
+    ...buildERRows(['Ingresos']),
+    subRow('Ingresos', 'TOTAL INGRESOS OPERATIVOS', ventasAct, ventasAnt, ventasAct, ventasAnt),
+    ...buildERRows(['Costo de Ventas']),
+    subRow('Utilidad Bruta', 'UTILIDAD BRUTA', utilBrutaAct, utilBrutaAnt, ventasAct, ventasAnt),
+    ...buildERRows(['Gastos Operativos']),
+    subRow('Utilidad Operativa', 'UTILIDAD OPERATIVA (EBIT)', utilOpAct, utilOpAnt, ventasAct, ventasAnt),
+    ...buildERRows(['Gastos Financieros']),
+    subRow('Antes de IR', 'UTILIDAD ANTES DE IMPUESTOS', utilAntesIrAct, utilAntesIrAnt, ventasAct, ventasAnt),
+    ...buildERRows(['Impuestos']),
+    subRow('Resultado Neto', 'UTILIDAD NETA DEL PERÍODO', utilNetaAct, utilNetaAnt, ventasAct, ventasAnt, true)
+  ];
+
+  renderTablaEF('tblEF_Balance', rowsBalance);
+  renderTablaEF('tblEF_Resultados', rowsResultados);
+
+  const efIni = +(balAnt.filter(c => c.codigo.startsWith('1101') || c.codigo.startsWith('1102')).reduce((s, x) => s + x.saldo, 0)).toFixed(2);
+  const efFin = +(balAct.filter(c => c.codigo.startsWith('1101') || c.codigo.startsWith('1102')).reduce((s, x) => s + x.saldo, 0)).toFixed(2);
+  const dCxc = +((balAct.find(c => c.codigo.startsWith('1103'))?.saldo || 0) - (balAnt.find(c => c.codigo.startsWith('1103'))?.saldo || 0)).toFixed(2);
+  const dInv = +((balAct.find(c => c.codigo.startsWith('1104'))?.saldo || 0) - (balAnt.find(c => c.codigo.startsWith('1104'))?.saldo || 0)).toFixed(2);
+  const dPasCorr = +(pasCorrAct - pasCorrAnt).toFixed(2);
+  const flujoOperacion = +(utilNetaAct - dCxc - dInv + dPasCorr).toFixed(2);
+  const flujoInversion = +(-(actNoCorrAct - actNoCorrAnt)).toFixed(2);
+  const flujoFinanciamiento = +((pasNoCorrAct - pasNoCorrAnt) + (patBaseAct - patBaseAnt)).toFixed(2);
+  const flujoNeto = +(efFin - efIni).toFixed(2);
+
+  const rowsFlujo = [
+    ['Utilidad Neta del Período', utilNetaAct],
+    ['(+/-) Variación en Cuentas por Cobrar', -dCxc],
+    ['(+/-) Variación en Inventarios', -dInv],
+    ['(+/-) Variación en Pasivos Corrientes', dPasCorr],
+    ['Flujo Neto de Actividades de Operación', flujoOperacion],
+    ['Flujo Neto de Actividades de Inversión (PPE)', flujoInversion],
+    ['Flujo Neto de Actividades de Financiamiento', flujoFinanciamiento],
+    ['Variación Neta del Efectivo en el Período', flujoNeto],
+    ['Efectivo y Equivalentes al Inicio', efIni],
+    ['EFECTIVO Y EQUIVALENTES AL CIERRE', efFin]
+  ];
+  document.getElementById('tblEF_Flujo').innerHTML = rowsFlujo.map(([lbl, val], i) =>
+    `<tr class="${[4,7,9].includes(i) ? 'subtotal' : ''}"><td>${lbl}</td><td class="num">${fmt(val)}</td></tr>`
+  ).join('');
+
+  const capAnt = +(balAnt.filter(c => c.codigo.startsWith('3101')).reduce((s, x) => s + x.saldo, 0)).toFixed(2);
+  const capAct = +(balAct.filter(c => c.codigo.startsWith('3101')).reduce((s, x) => s + x.saldo, 0)).toFixed(2);
+  const uAcAnt = +(utilAcumAnt - utilNetaAnt).toFixed(2);
+  const rowsPat = [
+    ['Saldo Inicial del Período', capAnt, uAcAnt, utilNetaAnt, +(capAnt + utilAcumAnt).toFixed(2)],
+    ['Aportes / Movimientos de Capital', +(capAct - capAnt).toFixed(2), 0, 0, +(capAct - capAnt).toFixed(2)],
+    ['Resultado Neto del Período', 0, 0, utilNetaAct, utilNetaAct],
+    ['SALDO FINAL DEL PATRIMONIO', capAct, +(utilAcumAct - utilNetaAct).toFixed(2), utilNetaAct, totPatAct]
+  ];
+  document.getElementById('tblEF_Patrimonio').innerHTML = rowsPat.map((r, i) =>
+    `<tr class="${i === 3 ? 'grandtotal' : ''}"><td>${r[0]}</td><td class="num">${fmt(r[1])}</td><td class="num">${fmt(r[2])}</td><td class="num">${fmt(r[3])}</td><td class="num">${fmt(r[4])}</td></tr>`
+  ).join('');
+
+  ultimoExportEF = { balance: rowsBalance, resultados: rowsResultados, flujo: rowsFlujo, patrimonio: rowsPat };
+
+  actualizarRazonesDesdeSaldos({
+    actCorr: actCorrAct, pasCorr: pasCorrAct, inv: balAct.find(c => c.codigo.startsWith('1104'))?.saldo || 0,
+    cxc: balAct.find(c => c.codigo.startsWith('1103'))?.saldo || 0, cxp: balAct.find(c => c.codigo.startsWith('2101'))?.saldo || 0,
+    totAct: totActivosAct, totPas: totPasAct, totPat: totPatAct,
+    ventas: ventasAct, costo: costoAct, utilBruta: utilBrutaAct, utilOp: utilOpAct, gFin: gFinAct, utilNeta: utilNetaAct
+  });
+}
+
+function renderTablaEF(tbodyId, rows) {
+  const tbody = document.getElementById(tbodyId);
+  tbody.innerHTML = rows.map(r => {
+    const cls = r.esGrand ? 'grandtotal' : (r.esSubtotal ? 'subtotal' : '');
+    const col = r.varAbs >= 0 ? 'var(--ok)' : 'var(--err)';
+    return `<tr class="${cls}">
+      <td>${r.seccion}</td><td>${r.codigo}</td><td>${r.rubro}</td>
+      <td class="num">${fmt(r.actual)}</td><td class="num">${r.vertAct.toFixed(2)}%</td>
+      <td class="num">${fmt(r.anterior)}</td><td class="num">${r.vertAnt.toFixed(2)}%</td>
+      <td class="num" style="color:${col}">${fmt(r.varAbs)}</td>
+      <td class="num" style="color:${col}">${r.varRel.toFixed(2)}%</td>
+    </tr>`;
+  }).join('');
+}
+
+function exportarEstadosFinancierosExcel() {
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimoExportEF.balance), 'BalanceGeneralVertical');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimoExportEF.resultados), 'EstadoResultados');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimoExportEF.flujo.map(x => ({ Concepto: x[0], Monto: x[1] }))), 'FlujoEfectivo');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimoExportEF.patrimonio.map(x => ({ Concepto: x[0], Capital: x[1], Acumulado: x[2], Resultado: x[3], Total: x[4] }))), 'CambiosPatrimonio');
+  XLSX.writeFile(wb, 'Estados_Financieros_NIIF_ContabERP.xlsx');
+}
+
+function actualizarRazonesDesdeSaldos(m) {
+  const div = (a, b, d = 2) => b ? +(a / b).toFixed(d) : null;
+  const pct = (a, b) => b ? +((a / b) * 100).toFixed(2) : 0;
+
+  const grupos = {
+    rz_liquidez: [
+      { nombre: 'Razón Circulante', valor: div(m.actCorr, m.pasCorr), unidad: 'veces', formula: 'Activo Corriente / Pasivo Corriente', ref: '1.50 - 2.00 veces' },
+      { nombre: 'Prueba Ácida', valor: div(m.actCorr - m.inv, m.pasCorr), unidad: 'veces', formula: '(Act. Corriente - Inventario) / Pas. Corriente', ref: '>= 1.00 vez' },
+      { nombre: 'Capital de Trabajo Neto', valor: +(m.actCorr - m.pasCorr).toFixed(2), unidad: 'C$', formula: 'Activo Corriente - Pasivo Corriente', ref: '> 0' }
+    ],
+    rz_actividad: [
+      { nombre: 'Rotación de Inventarios', valor: div(m.costo, m.inv), unidad: 'veces', formula: 'Costo de Ventas / Inventarios', ref: 'Mayor rotación = mejor' },
+      { nombre: 'Días de Inventario', valor: div(m.inv * 360, m.costo, 1), unidad: 'días', formula: '(Inventarios / Costo Ventas) * 360', ref: 'Menor = mejor conversión' },
+      { nombre: 'Período Medio de Cobro', valor: div(m.cxc * 360, m.ventas, 1), unidad: 'días', formula: '(Cuentas x Cobrar / Ventas) * 360', ref: '30 - 45 días' },
+      { nombre: 'Período Medio de Pago', valor: div(m.cxp * 360, m.costo, 1), unidad: 'días', formula: '(Cuentas x Pagar / Costo Ventas) * 360', ref: 'Equilibrio con cobro' }
+    ],
+    rz_endeudamiento: [
+      { nombre: 'Endeudamiento Total', valor: pct(m.totPas, m.totAct), unidad: '%', formula: 'Total Pasivos / Total Activos', ref: '<= 50% - 60%' },
+      { nombre: 'Apalancamiento Deuda/Patrimonio', valor: div(m.totPas, m.totPat), unidad: 'veces', formula: 'Total Pasivos / Patrimonio', ref: '<= 1.50 veces' },
+      { nombre: 'Cobertura de Intereses', valor: div(m.utilOp, m.gFin), unidad: 'veces', formula: 'Utilidad Operativa / Gastos Financieros', ref: '>= 2.50 veces' }
+    ],
+    rz_rentabilidad: [
+      { nombre: 'Margen Bruto', valor: pct(m.utilBruta, m.ventas), unidad: '%', formula: '(Utilidad Bruta / Ventas) * 100', ref: 'Rentabilidad comercial' },
+      { nombre: 'Margen Operativo', valor: pct(m.utilOp, m.ventas), unidad: '%', formula: '(Utilidad Operativa / Ventas) * 100', ref: 'Eficiencia operativa' },
+      { nombre: 'Margen Neto', valor: pct(m.utilNeta, m.ventas), unidad: '%', formula: '(Utilidad Neta / Ventas) * 100', ref: 'Utilidad final' },
+      { nombre: 'ROA', valor: pct(m.utilNeta, m.totAct), unidad: '%', formula: '(Utilidad Neta / Total Activos) * 100', ref: 'Rendimiento activos' },
+      { nombre: 'ROE', valor: pct(m.utilNeta, m.totPat), unidad: '%', formula: '(Utilidad Neta / Patrimonio) * 100', ref: 'Rendimiento capital' }
+    ]
+  };
+
+  Object.entries(grupos).forEach(([id, items]) => {
+    document.getElementById(id).innerHTML = items.map(it => `
+      <div class="kpi">
+        <div class="title">${it.nombre}</div>
+        <div class="val">${it.valor === null ? 'N/D' : fmt(it.valor) + ' ' + it.unidad}</div>
+        <div class="meta"><strong>Fórmula:</strong> ${it.formula}</div>
+        <div class="meta"><strong>Referencia:</strong> ${it.ref}</div>
+      </div>
+    `).join('');
+  });
+}
+
+function cargarArchivoExtracto(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    if (file.name.endsWith('.xlsx') || file.name.endsWith('.xls')) {
+      const wb = XLSX.read(e.target.result, { type: 'array' });
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+      document.getElementById('cb_rawExtracto').value = rows.map(r =>
+        `${r.Fecha || r.fecha || ''};${r.Referencia || r.referencia || ''};${r.Descripcion || r.descripcion || ''};${r.Monto || r.monto || 0}`
+      ).join('\n');
+    } else {
+      document.getElementById('cb_rawExtracto').value = new TextDecoder().decode(e.target.result);
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function importarExtracto() {
+  const cuenta = document.getElementById('cb_cuenta').value;
+  const lines = document.getElementById('cb_rawExtracto').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  lines.forEach(line => {
+    const p = line.includes(';') ? line.split(';') : line.split(',');
+    if (p.length >= 4 && !isNaN(parseFloat(p[3]))) {
+      state.extractoBancario.push({
+        id: 'EXT-' + Date.now() + Math.random(),
+        cuenta,
+        fecha: p[0].trim(),
+        referencia: p[1].trim(),
+        descripcion: p[2].trim(),
+        monto: +(parseFloat(p[3].trim())).toFixed(2)
+      });
+    }
+  });
+  ejecutarConciliacion();
+}
+
+function limpiarExtractoCuenta() {
+  const cuenta = document.getElementById('cb_cuenta').value;
+  const desde = document.getElementById('cb_desde').value;
+  const hasta = document.getElementById('cb_hasta').value;
+  state.extractoBancario = state.extractoBancario.filter(x => !(x.cuenta === cuenta && x.fecha >= desde && x.fecha <= hasta));
+  ejecutarConciliacion();
+}
+
+function ejecutarConciliacion() {
+  const cuenta = document.getElementById('cb_cuenta').value;
+  const desde = document.getElementById('cb_desde').value;
+  const hasta = document.getElementById('cb_hasta').value;
+  const saldoBancoReportado = parseFloat(document.getElementById('cb_saldoFinalBanco').value || 0);
+
+  const ext = state.extractoBancario.filter(x => x.cuenta === cuenta && (!desde || x.fecha >= desde) && (!hasta || x.fecha <= hasta));
+  const libMovs = obtenerMovimientosFiltrados(desde, hasta).filter(m => m.codigo === cuenta).map(m => ({
+    fecha: m.fecha,
+    referencia: m.referencia || m.numero,
+    descripcion: `${m.numero} · ${m.concepto}`,
+    monto: +(m.debe - m.haber).toFixed(2)
+  }));
+
+  const saldoLibroAcum = calcularSaldosCuentas('', hasta, 'Subcuenta', 'todas').find(c => c.codigo === cuenta)?.saldo || 0;
+
+  const usedLib = new Set();
+  const rows = [];
+  let conciliados = 0, pendientesBanco = 0, enTransitoLibro = 0;
+
+  ext.forEach(e => {
+    const idx = libMovs.findIndex((l, i) => !usedLib.has(i) && Math.abs(l.monto - e.monto) < 0.01 && (l.referencia === e.referencia || l.fecha === e.fecha));
+    if (idx >= 0) {
+      usedLib.add(idx);
+      conciliados++;
+      rows.push({ origen: 'Extracto + Libro', fecha: e.fecha, ref: e.referencia, desc: e.descripcion, monto: e.monto, estado: 'Conciliado', cls: 'b-ok' });
+    } else {
+      pendientesBanco += e.monto;
+      rows.push({ origen: 'Extracto Bancario', fecha: e.fecha, ref: e.referencia, desc: e.descripcion, monto: e.monto, estado: 'En banco / No registrado en libro', cls: 'b-warn' });
+    }
+  });
+
+  libMovs.forEach((l, i) => {
+    if (!usedLib.has(i)) {
+      enTransitoLibro += l.monto;
+      rows.push({ origen: 'Registro Contable', fecha: l.fecha, ref: l.referencia, desc: l.descripcion, monto: l.monto, estado: 'En tránsito (No en extracto)', cls: 'b-err' });
+    }
+  });
+
+  const saldoConciliado = +(saldoLibroAcum + pendientesBanco).toFixed(2);
+  document.getElementById('cb_resumen').innerHTML = `
+    <div class="kpi"><div class="title">Saldo Contable Cuenta ${cuenta}</div><div class="val">C$ ${fmt(saldoLibroAcum)}</div></div>
+    <div class="kpi"><div class="title">Partidas en Banco no en Libro</div><div class="val">C$ ${fmt(pendientesBanco)}</div></div>
+    <div class="kpi"><div class="title">Partidas en Tránsito (Libros)</div><div class="val">C$ ${fmt(enTransitoLibro)}</div></div>
+    <div class="kpi"><div class="title">Saldo Extracto vs. Conciliado</div><div class="val">C$ ${fmt(saldoBancoReportado)}</div><div class="meta">${conciliados} partidas conciliadas · Ajustado: C$ ${fmt(saldoConciliado)}</div></div>
+  `;
+
+  document.getElementById('tblConciliacion').innerHTML = rows.map(r => `<tr>
+    <td>${r.origen}</td><td>${r.fecha}</td><td>${r.ref}</td><td>${r.desc}</td>
+    <td class="num">${fmt(r.monto)}</td><td><span class="badge ${r.cls}">${r.estado}</span></td>
+  </tr>`).join('');
+}
+
+function autocompletarSaldoContableDep() {
+  const cta = document.getElementById('dep_cuenta').value;
+  const per = document.getElementById('dep_periodo').value;
+  if (!cta || !per) return;
+  const sal = calcularSaldosCuentas(`${per}-01`, `${per}-31`, 'Subcuenta', 'todas').find(c => c.codigo === cta);
+  if (sal) document.getElementById('dep_contable').value = Math.abs(sal.saldo).toFixed(2);
+}
+
+function addDepuracion() {
+  const contable = parseFloat(document.getElementById('dep_contable').value || 0);
+  const declarado = parseFloat(document.getElementById('dep_declarado').value || 0);
+  state.depuracionFiscal.push({
+    periodo: document.getElementById('dep_periodo').value,
+    impuesto: document.getElementById('dep_impuesto').value,
+    cuenta: document.getElementById('dep_cuenta').value || 'Manual',
+    contable,
+    declarado,
+    diferencia: +(contable - declarado).toFixed(2),
+    causa: document.getElementById('dep_causa').value,
+    accion: document.getElementById('dep_accion').value
+  });
+  renderDepuracion();
+}
+
+function renderDepuracion() {
+  document.getElementById('tblDepuracion').innerHTML = state.depuracionFiscal.map((d, idx) => {
+    const cls = Math.abs(d.diferencia) < 0.01 ? 'b-ok' : 'b-err';
+    const delBtn = currentRole === 'registrador' ? '' : `<button class="btn danger sm" onclick="state.depuracionFiscal.splice(${idx},1);renderDepuracion()">X</button>`;
+    return `<tr>
+      <td>${d.periodo}</td><td><strong>${d.impuesto}</strong></td><td>${d.cuenta}</td>
+      <td class="num">${fmt(d.contable)}</td><td class="num">${fmt(d.declarado)}</td>
+      <td class="num"><span class="badge ${cls}">${fmt(d.diferencia)}</span></td>
+      <td>${d.causa}</td><td>${d.accion}</td><td>${delBtn}</td>
+    </tr>`;
+  }).join('');
+}
+
 function addWorker() {
   const w = {
     id: 'W-' + Date.now(),
@@ -567,8 +1841,8 @@ function addWorker() {
     cargo: document.getElementById('w_cargo').value.trim() || 'General',
     area: document.getElementById('w_area').value,
     salarioMensual: parseFloat(document.getElementById('w_salario').value || 0),
-    cuentaGastoSalario: document.getElementById('w_ctaSal').value.trim() || '5101-SAL',
-    cuentaGastoInss: document.getElementById('w_ctaInss').value.trim() || '5102-INSS',
+    cuentaGastoSalario: document.getElementById('w_ctaSal').value || '6101-01',
+    cuentaGastoInss: document.getElementById('w_ctaInss').value || '6101-02',
     estado: 'Activo'
   };
   if (!w.nombre || !w.salarioMensual) return alert('Ingrese nombre y salario mensual.');
@@ -576,29 +1850,23 @@ function addWorker() {
   renderWorkers();
 }
 
-function removeWorker(id) {
-  state.trabajadores = state.trabajadores.filter(x => x.id !== id);
-  renderWorkers();
-}
-
 function renderWorkers() {
   const tbody = document.getElementById('tblWorkers');
   const sel = document.getElementById('nov_worker');
-  tbody.innerHTML = '';
-  sel.innerHTML = '';
-  state.trabajadores.forEach(w => {
+  tbody.innerHTML = ''; sel.innerHTML = '';
+  state.trabajadores.forEach((w, idx) => {
+    const delBtn = currentRole === 'registrador' ? '' : `<button class="btn danger sm" onclick="state.trabajadores.splice(${idx},1);renderWorkers()">X</button>`;
     tbody.innerHTML += `<tr>
       <td>${w.inssNumero}</td><td>${w.cedula}</td><td><strong>${w.nombre}</strong></td>
       <td>${w.tipoCargo}</td><td>${w.cargo}</td><td>${w.area}</td>
       <td class="num">${fmt(w.salarioMensual)}</td><td>${w.cuentaGastoSalario}</td>
       <td><span class="badge ${w.estado === 'Activo' ? 'b-ok' : 'b-err'}">${w.estado}</span></td>
-      <td><button class="btn danger" style="padding:4px 8px" onclick="removeWorker('${w.id}')">X</button></td>
+      <td>${delBtn}</td>
     </tr>`;
     sel.innerHTML += `<option value="${w.id}">${w.nombre} (${w.inssNumero || w.cedula})</option>`;
   });
 }
 
-// --- 2. NOVEDADES INSS ---
 function toggleNovFields() {
   const c = document.getElementById('nov_codigo').value;
   document.getElementById('box_dias').style.display = (c === '2' || c === '4') ? 'block' : 'none';
@@ -607,13 +1875,11 @@ function toggleNovFields() {
 }
 
 function addNovedad() {
-  const workerId = document.getElementById('nov_worker').value;
-  const w = state.trabajadores.find(x => x.id === workerId);
-  if (!w) return alert('Registre primero un trabajador.');
+  const w = state.trabajadores.find(x => x.id === document.getElementById('nov_worker').value);
+  if (!w) return alert('Seleccione un trabajador.');
   const codigo = document.getElementById('nov_codigo').value;
   const descMap = { '2': 'Baja', '3': 'Cambio de salario', '4': 'Incompleto', '9': 'Subsidio' };
   const nov = {
-    id: 'NOV-' + Date.now(),
     periodo: document.getElementById('nov_periodo').value,
     workerId: w.id,
     inssNumero: w.inssNumero,
@@ -639,24 +1905,17 @@ function addNovedad() {
 }
 
 function renderNovedades() {
-  const tbody = document.getElementById('tblNovedades');
-  tbody.innerHTML = '';
-  state.novedadesINSS.forEach((n, idx) => {
-    tbody.innerHTML += `<tr>
-      <td>${n.periodo}</td><td>${n.inssNumero}</td><td>${n.cedula}</td><td>${n.nombre}</td>
-      <td><span class="badge b-warn">Cód. ${n.codigoNovedad}</span></td><td>${n.descripcion}</td>
-      <td>${n.fecha || ''}</td><td class="num">${n.codigoNovedad === '9' ? n.diasSubsidio + ' (Sub)' : n.dias}</td>
-      <td class="num">${n.nuevoSalario ? fmt(n.nuevoSalario) : '-'}</td><td>${n.observacion}</td>
-      <td><button class="btn danger" style="padding:4px 8px" onclick="state.novedadesINSS.splice(${idx},1);renderNovedades()">X</button></td>
-    </tr>`;
-  });
+  document.getElementById('tblNovedades').innerHTML = state.novedadesINSS.map((n, idx) => `<tr>
+    <td>${n.periodo}</td><td>${n.inssNumero}</td><td>${n.cedula}</td><td>${n.nombre}</td>
+    <td><span class="badge b-warn">Cód. ${n.codigoNovedad}</span></td><td>${n.descripcion}</td>
+    <td>${n.fecha || ''}</td><td class="num">${n.codigoNovedad === '9' ? n.diasSubsidio + ' (Sub)' : n.dias}</td>
+    <td class="num">${n.nuevoSalario ? fmt(n.nuevoSalario) : '-'}</td><td>${n.observacion}</td>
+    <td><button class="btn danger sm" onclick="state.novedadesINSS.splice(${idx},1);renderNovedades()">X</button></td>
+  </tr>`).join('');
 }
 
 async function exportNovedadesCSV() {
-  const res = await api('/api/inss/novedades.csv', {
-    method: 'POST',
-    body: JSON.stringify({ filas: state.novedadesINSS })
-  });
+  const res = await api('/api/inss/novedades.csv', { method: 'POST', body: JSON.stringify({ filas: state.novedadesINSS }) });
   const blob = await res.blob();
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -664,7 +1923,6 @@ async function exportNovedadesCSV() {
   a.click();
 }
 
-// --- 3. PLANILLA LEY 822 & CONTABILIZACIÓN ---
 async function calcularPlanilla() {
   const periodo = document.getElementById('pl_periodo').value;
   const novedadesPeriodo = state.novedadesINSS.filter(n => n.periodo === periodo);
@@ -685,262 +1943,159 @@ async function calcularPlanilla() {
 }
 
 function renderPlanilla() {
-  const tb1 = document.getElementById('tblPlanilla');
-  tb1.innerHTML = '';
-  state.planillaCalculada.forEach(l => {
-    tb1.innerHTML += `<tr>
-      <td><strong>${l.nombre}</strong></td><td>${l.area} · ${l.tipoCargo} (${l.cargo})</td>
-      <td>${l.codigoNovedad} - ${l.descripcionNovedad}</td><td class="num">${l.dias}</td>
-      <td class="num">${fmt(l.salarioDevengado)}</td><td class="num">${fmt(l.inssLaboral)}</td>
-      <td class="num">${fmt(l.rentaNetaAnualProyectada)}</td><td class="num"><strong>${fmt(l.irMensual)}</strong></td>
-      <td class="num">${fmt(l.inssPatronal)}</td><td class="num"><strong>${fmt(l.netoPagar)}</strong></td>
-    </tr>`;
-  });
+  document.getElementById('tblPlanilla').innerHTML = state.planillaCalculada.map(l => `<tr>
+    <td><strong>${l.nombre}</strong></td><td>${l.area} · ${l.tipoCargo} (${l.cargo})</td>
+    <td>${l.codigoNovedad} - ${l.descripcionNovedad}</td><td class="num">${l.dias}</td>
+    <td class="num">${fmt(l.salarioDevengado)}</td><td class="num">${fmt(l.inssLaboral)}</td>
+    <td class="num">${fmt(l.rentaNetaAnualProyectada)}</td><td class="num"><strong>${fmt(l.irMensual)}</strong></td>
+    <td class="num">${fmt(l.inssPatronal)}</td><td class="num"><strong>${fmt(l.netoPagar)}</strong></td>
+  </tr>`).join('');
 
-  const tb2 = document.getElementById('tblContabPlanilla');
-  tb2.innerHTML = '';
-  state.contabilizacionPlanilla.forEach(g => {
-    tb2.innerHTML += `<tr>
-      <td>${g.area}</td><td>${g.tipoCargo}</td><td>${g.cargo}</td>
-      <td>${g.cuentaGastoSalario}</td><td>${g.cuentaGastoInss}</td>
-      <td class="num">${fmt(g.salarioDevengado)}</td><td class="num">${fmt(g.inssPatronal)}</td>
-      <td class="num">${fmt(g.inssLaboral + g.inssPatronal)}</td><td class="num">${fmt(g.irMensual)}</td>
-      <td class="num">${fmt(g.netoPagar)}</td>
-    </tr>`;
-  });
+  document.getElementById('tblContabPlanilla').innerHTML = state.contabilizacionPlanilla.map(g => `<tr>
+    <td>${g.area}</td><td>${g.tipoCargo}</td><td>${g.cargo}</td>
+    <td>${g.cuentaGastoSalario}</td><td>${g.cuentaGastoInss}</td>
+    <td class="num">${fmt(g.salarioDevengado)}</td><td class="num">${fmt(g.inssPatronal)}</td>
+    <td class="num">${fmt(g.inssLaboral + g.inssPatronal)}</td><td class="num">${fmt(g.irMensual)}</td>
+    <td class="num">${fmt(g.netoPagar)}</td>
+  </tr>`).join('');
 }
 
-function contabilizarPlanilla() {
-  if (!state.contabilizacionPlanilla.length) return alert('Calcule primero la planilla.');
+function contabilizarPlanillaEnCD() {
+  if (!state.contabilizacionPlanilla.length) return alert('Primero calcule la planilla.');
   const periodo = document.getElementById('pl_periodo').value;
-  state.asientos.push({
-    id: 'AS-PL-' + Date.now(),
-    fecha: periodo + '-28',
-    concepto: `Contabilización Planilla ${periodo} por Área y Cargo (IR Ley 822)`,
-    detalle: state.contabilizacionPlanilla
-  });
-  alert('Asiento de planilla por área y cargo generado y listo para guardar en PostgreSQL.');
-}
+  const fecha = `${periodo}-28`;
+  const numero = generarNumeroCD(fecha);
+  const ctaPasInss = document.getElementById('pl_ctaPasInss').value || '2103-01';
+  const ctaPasIr = document.getElementById('pl_ctaPasIr').value || '2102-02';
+  const ctaPasNom = document.getElementById('pl_ctaPasNom').value || '2103-02';
 
-// --- 4. CONCILIACIÓN BANCARIA ---
-function loadBankCSV(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => { document.getElementById('cb_rawExtracto').value = reader.result; };
-  reader.readAsText(file);
-}
+  const lineas = [];
+  let totInss = 0, totIr = 0, totNeto = 0;
 
-function importarExtracto() {
-  const cuenta = document.getElementById('cb_cuenta').value;
-  const periodo = document.getElementById('cb_periodo').value;
-  const lines = document.getElementById('cb_rawExtracto').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  lines.forEach(line => {
-    const parts = line.includes(';') ? line.split(';') : line.split(',');
-    if (parts.length >= 4 && !isNaN(parseFloat(parts[3]))) {
-      state.extractoBancario.push({
-        cuenta, periodo,
-        fecha: parts[0].trim(),
-        referencia: parts[1].trim(),
-        descripcion: parts[2].trim(),
-        monto: parseFloat(parts[3].trim())
-      });
+  state.contabilizacionPlanilla.forEach(g => {
+    const cSal = state.catalogo.find(c => c.codigo === g.cuentaGastoSalario);
+    const cInss = state.catalogo.find(c => c.codigo === g.cuentaGastoInss);
+    if (g.salarioDevengado > 0) {
+      lineas.push({ codigo: g.cuentaGastoSalario, nombreCuenta: cSal ? cSal.nombre : g.cuentaGastoSalario, detalle: `Salarios ${g.area} - ${g.cargo}`, debe: g.salarioDevengado, haber: 0 });
     }
-  });
-  ejecutarConciliacion();
-}
-
-function addLibroBanco() {
-  state.librosBanco.push({
-    cuenta: document.getElementById('cb_cuenta').value,
-    periodo: document.getElementById('cb_periodo').value,
-    fecha: document.getElementById('lb_fecha').value,
-    referencia: document.getElementById('lb_ref').value.trim(),
-    descripcion: document.getElementById('lb_desc').value.trim(),
-    monto: parseFloat(document.getElementById('lb_monto').value || 0)
-  });
-  ejecutarConciliacion();
-}
-
-function ejecutarConciliacion() {
-  const cuenta = document.getElementById('cb_cuenta').value;
-  const periodo = document.getElementById('cb_periodo').value;
-  const ext = state.extractoBancario.filter(x => x.cuenta === cuenta && x.periodo === periodo);
-  const lib = state.librosBanco.filter(x => x.cuenta === cuenta && x.periodo === periodo);
-
-  const usedLib = new Set();
-  const rows = [];
-  let saldoBanco = 0, saldoLibro = 0, conciliados = 0;
-
-  ext.forEach(e => {
-    saldoBanco += e.monto;
-    const matchIdx = lib.findIndex((l, idx) => !usedLib.has(idx) && Math.abs(l.monto - e.monto) < 0.01 && (l.referencia === e.referencia || l.fecha === e.fecha));
-    if (matchIdx >= 0) {
-      usedLib.add(matchIdx);
-      conciliados++;
-      rows.push({ origen: 'Banco + Libro', fecha: e.fecha, ref: e.referencia, desc: e.descripcion, monto: e.monto, estado: 'Conciliado', cls: 'b-ok' });
-    } else {
-      rows.push({ origen: 'Extracto Banco', fecha: e.fecha, ref: e.referencia, desc: e.descripcion, monto: e.monto, estado: 'En banco / Pendiente en libros', cls: 'b-warn' });
+    if (g.inssPatronal > 0) {
+      lineas.push({ codigo: g.cuentaGastoInss, nombreCuenta: cInss ? cInss.nombre : g.cuentaGastoInss, detalle: `INSS Patronal ${g.area} - ${g.cargo}`, debe: g.inssPatronal, haber: 0 });
     }
+    totInss = +(totInss + g.inssLaboral + g.inssPatronal).toFixed(2);
+    totIr = +(totIr + g.irMensual).toFixed(2);
+    totNeto = +(totNeto + g.netoPagar).toFixed(2);
   });
 
-  lib.forEach((l, idx) => {
-    saldoLibro += l.monto;
-    if (!usedLib.has(idx)) {
-      rows.push({ origen: 'Registro Contable', fecha: l.fecha, ref: l.referencia, desc: l.descripcion, monto: l.monto, estado: 'En tránsito (No en extracto)', cls: 'b-err' });
-    }
+  if (totInss > 0) lineas.push({ codigo: ctaPasInss, nombreCuenta: state.catalogo.find(c => c.codigo === ctaPasInss)?.nombre || ctaPasInss, detalle: `INSS Laboral + Patronal ${periodo}`, debe: 0, haber: totInss });
+  if (totIr > 0) lineas.push({ codigo: ctaPasIr, nombreCuenta: state.catalogo.find(c => c.codigo === ctaPasIr)?.nombre || ctaPasIr, detalle: `Retención IR Ley 822 ${periodo}`, debe: 0, haber: totIr });
+  if (totNeto > 0) lineas.push({ codigo: ctaPasNom, nombreCuenta: state.catalogo.find(c => c.codigo === ctaPasNom)?.nombre || ctaPasNom, detalle: `Nómina Neta por Pagar ${periodo}`, debe: 0, haber: totNeto });
+
+  const totDebe = +lineas.reduce((s, x) => s + x.debe, 0).toFixed(2);
+  const totHaber = +lineas.reduce((s, x) => s + x.haber, 0).toFixed(2);
+
+  state.comprobantes.push({
+    id: 'CD-PL-' + Date.now(),
+    numero,
+    fecha,
+    tipo: 'Planilla',
+    referencia: `PLAN-${periodo}`,
+    concepto: `Contabilización Planilla ${periodo} por Área y Tipo de Cargo`,
+    lineas,
+    totalDebe: totDebe,
+    totalHaber: totHaber,
+    usuario: currentUser
   });
 
-  document.getElementById('cb_resumen').innerHTML = `
-    <div class="kpi"><div class="title">Saldo Extracto Bancario</div><div class="val">C$ ${fmt(saldoBanco)}</div></div>
-    <div class="kpi"><div class="title">Saldo Contable Cuenta ${cuenta}</div><div class="val">C$ ${fmt(saldoLibro)}</div></div>
-    <div class="kpi"><div class="title">Diferencia Neta</div><div class="val">C$ ${fmt(saldoBanco - saldoLibro)}</div></div>
-    <div class="kpi"><div class="title">Partidas Conciliadas</div><div class="val">${conciliados}</div></div>
-  `;
-
-  const tbody = document.getElementById('tblConciliacion');
-  tbody.innerHTML = '';
-  rows.forEach(r => {
-    tbody.innerHTML += `<tr>
-      <td>${r.origen}</td><td>${r.fecha}</td><td>${r.ref}</td><td>${r.desc}</td>
-      <td class="num">${fmt(r.monto)}</td><td><span class="badge ${r.cls}">${r.estado}</span></td>
-    </tr>`;
-  });
+  alert(`Comprobante ${numero} generado con éxito en el Libro Diario.`);
+  renderAll();
 }
 
-// --- 5. DEPURACIÓN CONTABLE VS DECLARADO ---
-function addDepuracion() {
-  const contable = parseFloat(document.getElementById('dep_contable').value || 0);
-  const declarado = parseFloat(document.getElementById('dep_declarado').value || 0);
-  state.depuracionFiscal.push({
-    periodo: document.getElementById('dep_periodo').value,
-    impuesto: document.getElementById('dep_impuesto').value,
-    contable,
-    declarado,
-    diferencia: +(contable - declarado).toFixed(2),
-    causa: document.getElementById('dep_causa').value,
-    accion: document.getElementById('dep_accion').value
-  });
-  renderDepuracion();
-}
-
-function renderDepuracion() {
-  const tbody = document.getElementById('tblDepuracion');
-  tbody.innerHTML = '';
-  state.depuracionFiscal.forEach((d, idx) => {
-    const cls = Math.abs(d.diferencia) < 0.01 ? 'b-ok' : 'b-err';
-    tbody.innerHTML += `<tr>
-      <td>${d.periodo}</td><td><strong>${d.impuesto}</strong></td>
-      <td class="num">${fmt(d.contable)}</td><td class="num">${fmt(d.declarado)}</td>
-      <td class="num"><span class="badge ${cls}">${fmt(d.diferencia)}</span></td>
-      <td>${d.causa}</td><td>${d.accion}</td>
-      <td><button class="btn danger" style="padding:4px 8px" onclick="state.depuracionFiscal.splice(${idx},1);renderDepuracion()">X</button></td>
-    </tr>`;
-  });
-}
-
-// --- 6 & 7. EE.FF. VERTICAL, ANÁLISIS H/V Y RAZONES ---
-function readEEFFInputs() {
-  const g = (id) => parseFloat(document.getElementById(id).value || 0);
-  return {
-    periodoActual: {
-      efectivo: g('act_efectivo'), cuentasPorCobrar: g('act_cxc'), inventarios: g('act_inv'),
-      otrosActivosCorrientes: g('act_oac'), propiedadPlantaEquipoNeto: g('act_ppe'), otrosActivosNoCorrientes: g('act_oanc'),
-      cuentasPorPagar: g('act_cxp'), impuestosPorPagar: g('act_imp'), obligacionesLaborales: g('act_lab'),
-      otrosPasivosCorrientes: g('act_opc'), deudaLargoPlazo: g('act_dlp'), capitalSocial: g('act_cap'),
-      utilidadesAcumuladas: g('act_uac'), utilidadEjercicio: g('act_uej'),
-      ventasNetas: g('act_ventas'), costoVentas: g('act_costo'), gastosAdministracion: g('act_gadm'),
-      gastosVentas: g('act_gven'), gastosFinancieros: g('act_gfin'), irGasto: g('act_ir')
-    },
-    periodoAnterior: {
-      efectivo: g('ant_efectivo'), cuentasPorCobrar: g('ant_cxc'), inventarios: g('ant_inv'),
-      otrosActivosCorrientes: g('ant_oac'), propiedadPlantaEquipoNeto: g('ant_ppe'), otrosActivosNoCorrientes: g('ant_oanc'),
-      cuentasPorPagar: g('ant_cxp'), impuestosPorPagar: g('ant_imp'), obligacionesLaborales: g('ant_lab'),
-      otrosPasivosCorrientes: g('ant_opc'), deudaLargoPlazo: g('ant_dlp'), capitalSocial: g('ant_cap'),
-      utilidadesAcumuladas: g('ant_uac'), utilidadEjercicio: g('ant_uej'),
-      ventasNetas: g('ant_ventas'), costoVentas: g('ant_costo'), gastosAdministracion: g('ant_gadm'),
-      gastosVentas: g('ant_gven'), gastosFinancieros: g('ant_gfin'), irGasto: g('ant_ir')
-    }
+function guardarDatosEmpresa() {
+  state.empresa = {
+    nombre: document.getElementById('emp_nombre').value.trim() || 'MI EMPRESA, S.A.',
+    ruc: document.getElementById('emp_ruc').value.trim(),
+    direccion: document.getElementById('emp_dir').value.trim(),
+    moneda: document.getElementById('emp_moneda').value.trim() || 'Córdobas (C$)'
   };
+  renderEmpresa();
+  alert('Datos de empresa actualizados (recuerde Guardar en PostgreSQL).');
 }
 
-async function generarAnalisisFinanciero() {
-  const payload = readEEFFInputs();
-  state.estadosFinancieros = payload;
-  const lblAct = document.getElementById('ef_lblAct').value;
-  const lblAnt = document.getElementById('ef_lblAnt').value;
-  document.getElementById('th_bg_act').textContent = lblAct + ' (C$)';
-  document.getElementById('th_bg_ant').textContent = lblAnt + ' (C$)';
-  document.getElementById('th_er_act').textContent = lblAct + ' (C$)';
-  document.getElementById('th_er_ant').textContent = lblAnt + ' (C$)';
-
-  const res = await api('/api/estados-financieros/analisis', {
-    method: 'POST',
-    body: JSON.stringify(payload)
-  });
-  const data = await res.json();
-  if (!data.ok) return;
-
-  const cuadre = data.cuadreBalanceActual;
-  const msg = document.getElementById('cuadreMsg');
-  msg.style.color = Math.abs(cuadre) < 0.01 ? 'var(--ok)' : 'var(--err)';
-  msg.textContent = Math.abs(cuadre) < 0.01
-    ? 'Balance General Cuadrado (Activo = Pasivo + Patrimonio)'
-    : `Alerta de descuadre en Balance Actual: C$ ${fmt(cuadre)}`;
-
-  renderTablaEEFF('tblBalanceVertical', data.balanceGeneralVertical);
-  renderTablaEEFF('tblResultadosVertical', data.estadoResultadosVertical);
-  renderRazones('rz_liquidez', data.razonesFinancieras.liquidez);
-  renderRazones('rz_actividad', data.razonesFinancieras.actividad);
-  renderRazones('rz_endeudamiento', data.razonesFinancieras.endeudamiento);
-  renderRazones('rz_rentabilidad', data.razonesFinancieras.rentabilidad);
+function renderEmpresa() {
+  document.getElementById('hdrEmpresa').textContent = `${state.empresa.nombre} — ContabERP`;
+  document.getElementById('emp_nombre').value = state.empresa.nombre;
+  document.getElementById('emp_ruc').value = state.empresa.ruc;
+  document.getElementById('emp_dir').value = state.empresa.direccion;
+  document.getElementById('emp_moneda').value = state.empresa.moneda;
 }
 
-function renderTablaEEFF(tbodyId, rows) {
-  const tbody = document.getElementById(tbodyId);
-  tbody.innerHTML = '';
-  rows.forEach(r => {
-    const colorVar = r.variacionAbs >= 0 ? 'var(--ok)' : 'var(--err)';
-    tbody.innerHTML += `<tr class="${r.esSubtotal ? 'subtotal' : ''}">
-      <td>${r.seccion}</td>
-      <td>${r.rubro}</td>
-      <td class="num">${fmt(r.actual)}</td>
-      <td class="num">${r.verticalActualPct.toFixed(2)}%</td>
-      <td class="num">${fmt(r.anterior)}</td>
-      <td class="num">${r.verticalAnteriorPct.toFixed(2)}%</td>
-      <td class="num" style="color:${colorVar}">${fmt(r.variacionAbs)}</td>
-      <td class="num" style="color:${colorVar}">${r.variacionRelPct.toFixed(2)}%</td>
-    </tr>`;
-  });
+function crearUsuario() {
+  if (currentRole !== 'admin') return alert('Solo el administrador puede crear usuarios.');
+  const username = document.getElementById('usr_name').value.trim();
+  const password = document.getElementById('usr_pass').value;
+  const rol = document.getElementById('usr_rol').value;
+  if (!username || !password) return alert('Ingrese usuario y contraseña.');
+  state.usuarios.push({ username, password, rol, activo: true });
+  document.getElementById('usr_name').value = '';
+  document.getElementById('usr_pass').value = '';
+  renderUsuarios();
 }
 
-function renderRazones(containerId, items) {
-  const box = document.getElementById(containerId);
-  box.innerHTML = '';
-  items.forEach(item => {
-    const v = item.valor === null || item.valor === undefined ? 'N/D' : `${fmt(item.valor)} ${item.unidad}`;
-    box.innerHTML += `<div class="kpi">
-      <div class="title">${item.nombre}</div>
-      <div class="val">${v}</div>
-      <div class="meta"><strong>Fórmula:</strong> ${item.formula}</div>
-      <div class="meta"><strong>Referencia:</strong> ${item.referencia}</div>
-    </div>`;
-  });
+function renderUsuarios() {
+  const descRol = {
+    registrador: 'Solo registrar comprobantes, trabajadores y novedades (no borra ni formatea)',
+    contador: 'Registrar y modificar asientos/catálogo (no formatea empresa)',
+    admin: 'Control total'
+  };
+  document.getElementById('tblUsuarios').innerHTML = state.usuarios.map((u, idx) => `<tr>
+    <td><strong>${u.username}</strong></td>
+    <td>${u.rol}</td>
+    <td>${descRol[u.rol] || u.rol}</td>
+    <td><button class="btn danger sm" onclick="state.usuarios.splice(${idx},1);renderUsuarios()">Eliminar</button></td>
+  </tr>`).join('');
+}
+
+async function formatearEmpresa() {
+  if (currentRole !== 'admin') return alert('Solo el administrador puede formatear la empresa.');
+  const confirmText = prompt('ATENCIÓN: Esta acción borrará todos los comprobantes, trabajadores, novedades, conciliaciones y movimientos dejando el catálogo limpio.\n\nEscriba FORMATEAR para confirmar:');
+  if (confirmText !== 'FORMATEAR') return;
+  state.comprobantes = [];
+  state.trabajadores = [];
+  state.novedadesINSS = [];
+  state.planillaCalculada = [];
+  state.contabilizacionPlanilla = [];
+  state.extractoBancario = [];
+  state.depuracionFiscal = [];
+  state.catalogo = JSON.parse(JSON.stringify(DEFAULT_CATALOGO));
+  await saveServerState();
+  renderAll();
+  alert('Empresa formateada correctamente.');
 }
 
 function renderAll() {
+  renderEmpresa();
+  renderUsuarios();
+  renderCatalogo();
+  if (!document.getElementById('cd_lineasBody').children.length) {
+    addLineaCD();
+    addLineaCD();
+  }
+  actualizarConsecutivoCD();
+  renderComprobantes();
+  renderLibros();
+  generarEstadosFinancieros();
+  ejecutarConciliacion();
+  renderDepuracion();
   renderWorkers();
   renderNovedades();
   renderPlanilla();
-  renderDepuracion();
-  ejecutarConciliacion();
-  generarAnalisisFinanciero();
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  actualizarOpcionesPeriodoEF();
+  renderAll();
   loadServerState();
-  generarAnalisisFinanciero();
 });
 </script>
 </body>
-</html> 
+</html>
