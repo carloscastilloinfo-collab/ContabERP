@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ContaERP Cloud — AG Negocio (Nicaragua / NIIF PYMES)</title>
+  <title>ContaERP Cloud — Sistema Contable Integral (NIIF PYMES)</title>
   <style>
     :root {
       --bg-app: #f1f5f9;
@@ -36,7 +36,7 @@
       background: var(--bg-app);
       color: var(--text-main);
       line-height: 1.45;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .login-screen {
@@ -53,17 +53,11 @@
       border-radius: 14px;
       box-shadow: var(--shadow-md);
       width: 100%;
-      max-width: 410px;
-      padding: 28px 26px;
+      max-width: 420px;
+      padding: 30px 28px;
     }
 
-    .login-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
+    .login-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
     .brand-badge {
       background: var(--accent);
       color: #ffffff;
@@ -74,178 +68,99 @@
       letter-spacing: 0.4px;
     }
 
-    .login-title { font-size: 18px; font-weight: 800; color: var(--text-main); }
+    .login-title { font-size: 19px; font-weight: 800; color: var(--text-main); }
     .login-sub { font-size: 12px; color: var(--text-muted); }
 
     .pwd-wrap { position: relative; display: flex; align-items: center; }
-    .pwd-wrap input { padding-right: 40px; }
+    .pwd-wrap input { padding-right: 65px; }
     .pwd-toggle {
-      position: absolute;
-      right: 8px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 4px 6px;
+      position: absolute; right: 8px; background: none; border: none;
+      color: var(--text-muted); font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 4px 6px;
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--primary);
-      color: #ffffff;
-      padding: 0 20px;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+      position: sticky; top: 0; z-index: 30; background: var(--primary); color: #ffffff;
+      padding: 0 20px; height: 58px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
     }
 
     .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
     .brand-title { font-weight: 700; font-size: 15.5px; }
+    .topbar-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    .topbar-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .user-pill {
+      display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.14);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
     }
 
     .fx-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 12px;
+      display: flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, 0.12);
+      padding: 5px 10px; border-radius: 8px; font-size: 12px;
     }
 
     .fx-box input {
-      width: 78px;
-      padding: 3px 6px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--text-main);
-      font-weight: 700;
-      font-size: 12px;
-      text-align: right;
+      width: 76px; padding: 3px 6px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.95); color: var(--text-main); font-weight: 700; font-size: 12px; text-align: right;
     }
 
     .currency-toggle {
-      display: inline-flex;
-      background: rgba(15, 23, 42, 0.35);
-      padding: 3px;
-      border-radius: 8px;
-      gap: 2px;
+      display: inline-flex; background: rgba(15, 23, 42, 0.35); padding: 3px; border-radius: 8px; gap: 2px;
     }
 
     .currency-btn {
-      border: none;
-      background: transparent;
-      color: #e2e8f0;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 5px 11px;
-      border-radius: 6px;
-      cursor: pointer;
+      border: none; background: transparent; color: #e2e8f0; font-weight: 700;
+      font-size: 12px; padding: 5px 10px; border-radius: 6px; cursor: pointer;
     }
-
     .currency-btn.active { background: #ffffff; color: var(--primary); }
 
-    .layout {
-      display: grid;
-      grid-template-columns: 248px 1fr;
-      min-height: calc(100vh - 58px);
-    }
+    .layout { display: grid; grid-template-columns: 256px 1fr; min-height: calc(100vh - 58px); }
 
     .sidebar {
-      background: #ffffff;
-      border-right: 1px solid var(--border);
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      background: #ffffff; border-right: 1px solid var(--border); padding: 14px 10px;
+      display: flex; flex-direction: column; gap: 3px;
     }
 
     .nav-section-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--text-light);
-      padding: 10px 12px 4px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
+      color: var(--text-light); padding: 10px 12px 4px;
     }
 
     .nav-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 12px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 8px;
-      cursor: pointer;
-      text-align: left;
+      width: 100%; display: flex; align-items: center; gap: 9px; padding: 8px 12px; border: none;
+      background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 600;
+      border-radius: 8px; cursor: pointer; text-align: left;
     }
-
     .nav-btn:hover { background: var(--bg-subtle); color: var(--text-main); }
     .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
 
     .sidebar-footer {
-      margin-top: auto;
-      padding: 12px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-size: 11.5px;
-      color: var(--text-muted);
+      margin-top: auto; padding: 12px; background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius); font-size: 11.5px; color: var(--text-muted);
     }
 
-    .main { padding: 20px 24px 40px; max-width: 1440px; width: 100%; }
+    .main { padding: 20px 24px 40px; max-width: 1520px; width: 100%; overflow-x: hidden; }
 
     .page-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 16px; margin-bottom: 16px; flex-wrap: wrap;
     }
 
     .page-title { font-size: 20px; font-weight: 800; color: var(--text-main); }
-    .page-desc { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .page-desc { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .toolbar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: #ffffff; color: var(--text-main);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
     }
-
     .btn:hover { background: var(--bg-subtle); }
     .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-accent { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-    .btn-sm { padding: 5px 9px; font-size: 11.5px; }
+    .btn-danger { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
+    .btn-danger:hover { background: #fecaca; }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
 
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-success { background: var(--success-soft); color: var(--success); }
@@ -254,143 +169,98 @@
     .badge-info { background: var(--primary-soft); color: var(--primary); }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 16px;
     }
 
     .card-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      font-size: 14.5px; font-weight: 700; color: var(--text-main); margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end;
+      background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 9px;
+      padding: 12px 14px; margin-bottom: 16px;
+    }
+    .filter-bar .field { margin-bottom: 0; min-width: 145px; }
+
+    .tabs {
+      display: flex; gap: 6px; border-bottom: 2px solid var(--border); margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 9px 14px; border: none; background: transparent; color: var(--text-muted);
+      font-weight: 700; font-size: 13px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
 
     .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px; margin-bottom: 16px;
     }
-
     .kpi-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 16px; box-shadow: var(--shadow);
     }
-
-    .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; color: var(--text-light); }
-    .kpi-value { font-size: 20px; font-weight: 800; color: var(--text-main); margin: 5px 0 3px; font-variant-numeric: tabular-nums; }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-light); }
+    .kpi-value { font-size: 19px; font-weight: 800; color: var(--text-main); margin: 4px 0 3px; font-variant-numeric: tabular-nums; }
     .kpi-sub { font-size: 11.5px; color: var(--text-muted); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 16px; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    th { background: var(--bg-subtle); color: var(--text-muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+    th { background: var(--bg-subtle); color: var(--text-muted); font-weight: 700; font-size: 11px; text-transform: uppercase; white-space: nowrap; }
     tr:hover td { background: #f8fafc; }
     .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .total-row td { font-weight: 800; background: var(--bg-subtle); border-top: 2px solid var(--border); }
+    .total-row td { font-weight: 800; background: var(--bg-subtle); border-top: 2px solid #cbd5e1; border-bottom: 2px solid #cbd5e1; }
+    .section-row td { font-weight: 800; background: #eff6ff; color: var(--primary); }
 
     .progress-track { width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 5px; }
     .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; }
     .progress-fill.over { background: var(--danger); }
 
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 11px; margin-bottom: 11px; }
     .field { margin-bottom: 10px; }
     .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
     .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      font-size: 13px;
-      background: #ffffff;
-      color: var(--text-main);
+      width: 100%; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 7px;
+      font-size: 12.5px; background: #ffffff; color: var(--text-main);
     }
 
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 60;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
-
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #ffffff;
-      border-radius: 12px;
-      max-width: 860px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: var(--shadow-md);
-      padding: 20px;
+      background: #ffffff; border-radius: 12px; max-width: 920px; width: 100%;
+      max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-md); padding: 20px;
     }
-
     .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;
     }
 
-    .voucher-sheet { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; background: #ffffff; }
+    .voucher-sheet { border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px; background: #ffffff; }
     .voucher-head {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      border-bottom: 2px solid var(--primary);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px; margin-bottom: 12px; flex-wrap: wrap;
     }
-
     .voucher-sigs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 28px;
-      text-align: center;
-      font-size: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px;
+      text-align: center; font-size: 12px;
     }
-
     .sig-line { border-top: 1px solid #64748b; padding-top: 6px; font-weight: 600; }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--primary);
-      color: #ffffff;
-      padding: 11px 16px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      z-index: 80;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-      pointer-events: none;
+      position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: #ffffff;
+      padding: 11px 16px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      box-shadow: var(--shadow-md); z-index: 80; opacity: 0; transform: translateY(10px);
+      transition: all 0.2s ease; pointer-events: none;
     }
-
     .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 860px) {
@@ -402,10 +272,11 @@
     }
 
     @media print {
-      .topbar, .sidebar, .toolbar, .no-print { display: none !important; }
+      .topbar, .sidebar, .toolbar, .no-print, .filter-bar, .tabs { display: none !important; }
       .layout { display: block; }
       .main { padding: 0; max-width: 100%; }
-      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      body { background: #ffffff; }
     }
   </style>
 </head>
@@ -416,7 +287,7 @@
         <span class="brand-badge">AG ERP</span>
         <div>
           <div class="login-title">ContaERP Cloud</div>
-          <div class="login-sub">Acceso al sistema contable y administrativo</div>
+          <div class="login-sub">Sistema Contable Integral — NIIF PYMES</div>
         </div>
       </div>
 
@@ -439,6 +310,9 @@
         <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px;">
           Iniciar Sesión
         </button>
+        <div style="margin-top:12px;font-size:11.5px;color:var(--text-light);text-align:center;">
+          Usuarios demo: <strong>contador@pacifico.ni</strong> / <strong>123456</strong> o <strong>auxiliar@pacifico.ni</strong> / <strong>123456</strong>
+        </div>
       </form>
     </div>
   </div>
@@ -451,6 +325,8 @@
       </div>
 
       <div class="topbar-controls">
+        <span class="user-pill" title="Usuario autenticado en sesión">👤 <span id="topUserLabel">contador@pacifico.ni</span></span>
+
         <div class="fx-box" title="Tipo de cambio oficial del córdoba respecto al dólar">
           <span>T/C:</span>
           <input id="fxRateInput" type="number" step="0.0001" min="1" value="36.6243" />
@@ -462,31 +338,33 @@
           <button type="button" id="btnCurUSD" class="currency-btn" onclick="setCurrency('USD')">US$ (USD)</button>
         </div>
 
+        <button type="button" class="btn btn-sm" onclick="exportAllToExcel()">📊 Exportar Todo Excel</button>
         <button type="button" class="btn btn-sm" onclick="handleLogout()">Salir</button>
       </div>
     </header>
 
     <div class="layout">
       <aside class="sidebar">
-        <div class="nav-section-label">Gestión Principal</div>
+        <div class="nav-section-label">Contabilidad General</div>
         <button type="button" class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">Dashboard Gerencial</button>
-        <button type="button" class="nav-btn" data-view="coa" onclick="switchView('coa')">Catálogo NIIF</button>
-        <button type="button" class="nav-btn" data-view="journal" onclick="switchView('journal')">Libro Diario y Comprobantes</button>
-        <button type="button" class="nav-btn" data-view="invoices" onclick="switchView('invoices')">Facturación y Cartera</button>
-        <button type="button" class="nav-btn" data-view="inventory" onclick="switchView('inventory')">Inventario y Bodega</button>
-
-        <div class="nav-section-label">Nómina y Fiscal</div>
-        <button type="button" class="nav-btn" data-view="payroll" onclick="switchView('payroll')">Planilla, INSS e IR</button>
-        <button type="button" class="nav-btn" data-view="tax" onclick="switchView('tax')">Impuestos Nicaragua</button>
-        <button type="button" class="nav-btn" data-view="audit" onclick="switchView('audit')">Auditoría Declaraciones</button>
-
-        <div class="nav-section-label">Análisis y Cierre</div>
+        <button type="button" class="nav-btn" data-view="coa" onclick="switchView('coa')">Catálogo de Cuentas</button>
+        <button type="button" class="nav-btn" data-view="journal" onclick="switchView('journal')">Comprobantes y Diario</button>
         <button type="button" class="nav-btn" data-view="statements" onclick="switchView('statements')">Estados Financieros</button>
-        <button type="button" class="nav-btn" data-view="analysis" onclick="switchView('analysis')">Análisis y Razones</button>
+        <button type="button" class="nav-btn" data-view="trial" onclick="switchView('trial')">Balanza de Comprobación</button>
+
+        <div class="nav-section-label">Cartera y Operaciones</div>
+        <button type="button" class="nav-btn" data-view="ar_ap" onclick="switchView('ar_ap')">Cuentas por Cobrar y Pagar</button>
+        <button type="button" class="nav-btn" data-view="inventory" onclick="switchView('inventory')">Inventario y Bodega</button>
         <button type="button" class="nav-btn" data-view="reconcile" onclick="switchView('reconcile')">Conciliación Bancaria</button>
 
+        <div class="nav-section-label">Nómina, Fiscal y Control</div>
+        <button type="button" class="nav-btn" data-view="payroll" onclick="switchView('payroll')">Planilla, INSS e IR</button>
+        <button type="button" class="nav-btn" data-view="tax" onclick="switchView('tax')">Impuestos Nicaragua</button>
+        <button type="button" class="nav-btn" data-view="users" onclick="switchView('users')">Usuarios y Seguridad</button>
+
         <div class="sidebar-footer">
-          <strong>Sesión:</strong> <span id="activeUserLabel">contador@pacifico.ni</span><br />
+          <strong>Usuario Activo:</strong> <span id="activeUserLabel">contador@pacifico.ni</span><br />
+          <strong>Rol:</strong> <span id="activeRoleLabel">Contador General</span><br />
           <strong>Empresa:</strong> Comercial del Pacífico, S. A.<br />
           <strong>RUC:</strong> J0310000123456
         </div>
@@ -503,19 +381,40 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "contaerp_ag_negocio_session_v1";
+    const STORAGE_KEY = "contaerp_ag_negocio_v2";
+    const MONTHS = [
+      { num: "01", name: "Enero", short: "Ene" },
+      { num: "02", name: "Febrero", short: "Feb" },
+      { num: "03", name: "Marzo", short: "Mar" },
+      { num: "04", name: "Abril", short: "Abr" },
+      { num: "05", name: "Mayo", short: "May" },
+      { num: "06", name: "Junio", short: "Jun" },
+      { num: "07", name: "Julio", short: "Jul" },
+      { num: "08", name: "Agosto", short: "Ago" },
+      { num: "09", name: "Septiembre", short: "Sep" },
+      { num: "10", name: "Octubre", short: "Oct" },
+      { num: "11", name: "Noviembre", short: "Nov" },
+      { num: "12", name: "Diciembre", short: "Dic" }
+    ];
 
     const NOVELTY_CODES = {
       "0": "0 - Ordinario / Sin novedad",
       "2": "2 - Baja",
       "3": "3 - Cambio de salario",
-      "4": "4 - Incompleto / Ingreso o ausencia parcial",
+      "4": "4 - Incompleto / Parcial",
       "9": "9 - Subsidio"
     };
 
     const DEFAULT_STATE = {
       authenticated: false,
       currentUser: "contador@pacifico.ni",
+      currentRole: "Contador General",
+      serverRevision: 0,
+      users: [
+        { username: "contador@pacifico.ni", password: "123456", fullName: "Lic. Karla Mendoza", role: "Contador General", active: true },
+        { username: "auxiliar@pacifico.ni", password: "123456", fullName: "Br. Carlos Blandón", role: "Auxiliar Contable", active: true },
+        { username: "auditor@pacifico.ni", password: "123456", fullName: "Lic. Sofía Ramírez", role: "Auditor / Gerencia", active: true }
+      ],
       company: {
         name: "Comercial del Pacífico, S. A.",
         ruc: "J0310000123456",
@@ -536,6 +435,7 @@
         { code: "1104", name: "Inventario de Mercaderías", type: "Activo", subtype: "Corriente", normal: "Deudor", bank: false },
         { code: "1105", name: "IVA Crédito Fiscal (15%)", type: "Activo", subtype: "Corriente", normal: "Deudor", bank: false },
         { code: "1201", name: "Mobiliario, Equipo y Vehículos", type: "Activo", subtype: "No Corriente", normal: "Deudor", bank: false },
+        { code: "1202", name: "Depreciación Acumulada", type: "Activo", subtype: "No Corriente", normal: "Acreedor", bank: false },
         { code: "2101", name: "Proveedores / Cuentas por Pagar", type: "Pasivo", subtype: "Corriente", normal: "Acreedor", bank: false },
         { code: "2102", name: "IVA Débito Fiscal (15%)", type: "Pasivo", subtype: "Corriente", normal: "Acreedor", bank: false },
         { code: "2103", name: "Retenciones IR por Pagar (2% / 10%)", type: "Pasivo", subtype: "Corriente", normal: "Acreedor", bank: false },
@@ -543,53 +443,105 @@
         { code: "2105", name: "INSS Laboral y Patronal por Pagar", type: "Pasivo", subtype: "Corriente", normal: "Acreedor", bank: false },
         { code: "2106", name: "IR Salarial por Pagar (Ley 822)", type: "Pasivo", subtype: "Corriente", normal: "Acreedor", bank: false },
         { code: "2107", name: "Salarios Netos por Pagar", type: "Pasivo", subtype: "Corriente", normal: "Acreedor", bank: false },
+        { code: "2201", name: "Préstamos Bancarios Largo Plazo", type: "Pasivo", subtype: "No Corriente", normal: "Acreedor", bank: false },
         { code: "3101", name: "Capital Social Suscrito y Pagado", type: "Patrimonio", subtype: "Patrimonio", normal: "Acreedor", bank: false },
-        { code: "3102", name: "Utilidades Acumuladas", type: "Patrimonio", subtype: "Patrimonio", normal: "Acreedor", bank: false },
+        { code: "3102", name: "Reserva Legal", type: "Patrimonio", subtype: "Patrimonio", normal: "Acreedor", bank: false },
+        { code: "3103", name: "Utilidades Acumuladas", type: "Patrimonio", subtype: "Patrimonio", normal: "Acreedor", bank: false },
         { code: "4101", name: "Ventas Gravadas de Mercaderías", type: "Ingreso", subtype: "Operativo", normal: "Acreedor", bank: false },
         { code: "4102", name: "Ingresos por Servicios", type: "Ingreso", subtype: "Operativo", normal: "Acreedor", bank: false },
         { code: "5101", name: "Costo de Ventas", type: "Costo", subtype: "Operativo", normal: "Deudor", bank: false },
         { code: "6101", name: "Sueldos, Salarios e INSS Patronal", type: "Gasto", subtype: "Operativo", normal: "Deudor", bank: false },
         { code: "6102", name: "Servicios Básicos, Alquiler y Oficina", type: "Gasto", subtype: "Operativo", normal: "Deudor", bank: false },
-        { code: "6103", name: "Comisiones y Promoción de Ventas", type: "Gasto", subtype: "Operativo", normal: "Deudor", bank: false }
+        { code: "6103", name: "Comisiones y Promoción de Ventas", type: "Gasto", subtype: "Operativo", normal: "Deudor", bank: false },
+        { code: "6104", name: "Depreciación y Amortización", type: "Gasto", subtype: "Operativo", normal: "Deudor", bank: false }
       ],
       employees: [
         { id: "EMP-01", name: "Karla Mendoza", inssNo: "1234567-8", position: "Contador General", department: "Administración", costCenter: "Administración", baseSalary: 38000, daysWorked: 30, noveltyCode: "0", noveltyNote: "Salario ordinario completo" },
         { id: "EMP-02", name: "Carlos Blandón", inssNo: "2345678-9", position: "Ejecutivo de Ventas", department: "Ventas", costCenter: "Ventas", baseSalary: 24500, daysWorked: 30, noveltyCode: "3", noveltyNote: "Ajuste salarial por metas" },
-        { id: "EMP-03", name: "María José Gaitán", inssNo: "3456789-0", position: "Auxiliar de Bodega", department: "Operaciones / Bodega", costCenter: "Operaciones / Bodega", baseSalary: 14500, daysWorked: 20, noveltyCode: "4", noveltyNote: "Ingreso parcial / 20 días" },
-        { id: "EMP-04", name: "Denis Urbina", inssNo: "4567890-1", position: "Coordinador de Logística", department: "Operaciones / Bodega", costCenter: "Operaciones / Bodega", baseSalary: 21000, daysWorked: 15, noveltyCode: "9", noveltyNote: "Subsidio médico INSS / 15 días" }
+        { id: "EMP-03", name: "María José Gaitán", inssNo: "3456789-0", position: "Auxiliar de Bodega", department: "Operaciones / Bodega", costCenter: "Operaciones / Bodega", baseSalary: 14500, daysWorked: 20, noveltyCode: "4", noveltyNote: "Ingreso parcial / 20 días" }
       ],
       entries: [
         {
-          id: "CD-0001", date: "2026-12-01", type: "Diario", status: "Emitido", costCenter: "Administración", reference: "ACTA-01",
-          concept: "Aporte inicial de capital social en banco",
-          lines: [{ account: "1102", debit: 1850000, credit: 0 }, { account: "3101", debit: 0, credit: 1850000 }]
+          id: "CD-0001", entryNumber: 1, date: "2026-01-05", type: "Diario", status: "Emitido", costCenter: "Administración", reference: "ACTA-01",
+          concept: "Aporte inicial de capital social y reserva", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "1102", debit: 1850000, credit: 0 }, { account: "3101", debit: 0, credit: 1750000 }, { account: "3102", debit: 0, credit: 100000 }]
         },
         {
-          id: "CE-0001", date: "2026-12-02", type: "Egreso", status: "Emitido", costCenter: "Operaciones / Bodega", reference: "CK-1001",
-          concept: "Compra inicial de inventario al contado",
+          id: "CE-0001", entryNumber: 2, date: "2026-02-10", type: "Egreso", status: "Emitido", costCenter: "Administración", reference: "CK-0901",
+          concept: "Adquisición de mobiliario y equipo de oficina", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "1201", debit: 240000, credit: 0 }, { account: "1102", debit: 0, credit: 240000 }]
+        },
+        {
+          id: "CI-0001", entryNumber: 3, date: "2026-03-18", type: "Ingreso", status: "Emitido", costCenter: "Ventas", reference: "FAC-00050",
+          concept: "Ventas de mercaderías Q1 al contado", createdBy: "auxiliar@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "1102", debit: 345000, credit: 0 }, { account: "4101", debit: 0, credit: 300000 }, { account: "2102", debit: 0, credit: 45000 }]
+        },
+        {
+          id: "CD-0002", entryNumber: 4, date: "2026-03-20", type: "Diario", status: "Emitido", costCenter: "Ventas", reference: "INV-Q1",
+          concept: "Costo de ventas Q1 y gastos operativos", createdBy: "auxiliar@pacifico.ni", updatedBy: "auxiliar@pacifico.ni",
+          lines: [{ account: "5101", debit: 165000, credit: 0 }, { account: "6101", debit: 65000, credit: 0 }, { account: "1102", debit: 0, credit: 230000 }]
+        },
+        {
+          id: "CI-0002", entryNumber: 5, date: "2026-06-15", type: "Ingreso", status: "Emitido", costCenter: "Ventas", reference: "FAC-00080",
+          concept: "Facturación de servicios y equipos Q2", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "1102", debit: 437000, credit: 0 }, { account: "4101", debit: 0, credit: 320000 }, { account: "4102", debit: 0, credit: 60000 }, { account: "2102", debit: 0, credit: 57000 }]
+        },
+        {
+          id: "CE-0002", entryNumber: 6, date: "2026-06-25", type: "Egreso", status: "Emitido", costCenter: "Operaciones / Bodega", reference: "CK-0950",
+          concept: "Costo de ventas y gastos administrativos Q2", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "5101", debit: 195000, credit: 0 }, { account: "6102", debit: 42000, credit: 0 }, { account: "1102", debit: 0, credit: 237000 }]
+        },
+        {
+          id: "CI-0003", entryNumber: 7, date: "2026-09-14", type: "Ingreso", status: "Emitido", costCenter: "Ventas", reference: "FAC-00092",
+          concept: "Ventas corporativas Q3", createdBy: "auxiliar@pacifico.ni", updatedBy: "auxiliar@pacifico.ni",
+          lines: [{ account: "1102", debit: 483000, credit: 0 }, { account: "4101", debit: 0, credit: 420000 }, { account: "2102", debit: 0, credit: 63000 }]
+        },
+        {
+          id: "CE-0003", entryNumber: 8, date: "2026-09-28", type: "Egreso", status: "Emitido", costCenter: "Ventas", reference: "CK-0988",
+          concept: "Costo de ventas y comisiones Q3", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "5101", debit: 230000, credit: 0 }, { account: "6103", debit: 38000, credit: 0 }, { account: "1102", debit: 0, credit: 268000 }]
+        },
+        {
+          id: "CE-0004", entryNumber: 9, date: "2026-11-12", type: "Egreso", status: "Emitido", costCenter: "Operaciones / Bodega", reference: "CK-1001",
+          concept: "Compra de inventario de mercaderías noviembre", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
           lines: [{ account: "1104", debit: 420000, credit: 0 }, { account: "1105", debit: 63000, credit: 0 }, { account: "1102", debit: 0, credit: 483000 }]
         },
         {
-          id: "CE-0002", date: "2026-12-03", type: "Egreso", status: "Emitido", costCenter: "Administración", reference: "CK-1002",
-          concept: "Pago de planilla y alquiler oficina diciembre",
+          id: "CI-0004", entryNumber: 10, date: "2026-11-22", type: "Ingreso", status: "Emitido", costCenter: "Ventas", reference: "FAC-00099",
+          concept: "Ventas de noviembre y costo asociado", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "1102", debit: 460000, credit: 0 }, { account: "4101", debit: 0, credit: 400000 }, { account: "2102", debit: 0, credit: 60000 }]
+        },
+        {
+          id: "CD-0003", entryNumber: 11, date: "2026-11-25", type: "Diario", status: "Emitido", costCenter: "Administración", reference: "AJ-11",
+          concept: "Costo de ventas y planilla noviembre", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "5101", debit: 215000, credit: 0 }, { account: "6101", debit: 88000, credit: 0 }, { account: "1102", debit: 0, credit: 303000 }]
+        },
+        {
+          id: "CE-0005", entryNumber: 12, date: "2026-12-03", type: "Egreso", status: "Emitido", costCenter: "Administración", reference: "CK-1002",
+          concept: "Pago de planilla y alquiler oficina diciembre", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
           lines: [{ account: "6101", debit: 95000, credit: 0 }, { account: "6102", debit: 28000, credit: 0 }, { account: "1102", debit: 0, credit: 123000 }]
         },
         {
-          id: "CE-0003", date: "2026-12-04", type: "Egreso", status: "Emitido", costCenter: "Ventas", reference: "CK-1003",
-          concept: "Campaña comercial y material promocional",
-          lines: [{ account: "6103", debit: 46000, credit: 0 }, { account: "1102", debit: 0, credit: 46000 }]
+          id: "CD-0004", entryNumber: 13, date: "2026-12-05", type: "Diario", status: "Emitido", costCenter: "Ventas", reference: "FAC-00101",
+          concept: "Venta al crédito FAC-00101 Distribuidora Central", createdBy: "auxiliar@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "1103", debit: 180800, credit: 0 }, { account: "2103", debit: 3200, credit: 0 }, { account: "4101", debit: 0, credit: 160000 }, { account: "2102", debit: 0, credit: 24000 }]
+        },
+        {
+          id: "CD-0005", entryNumber: 14, date: "2026-12-06", type: "Diario", status: "Emitido", costCenter: "Operaciones / Bodega", reference: "CMP-00045",
+          concept: "Compra al crédito CMP-00045 Importadora del Norte", createdBy: "contador@pacifico.ni", updatedBy: "contador@pacifico.ni",
+          lines: [{ account: "1104", debit: 78000, credit: 0 }, { account: "1105", debit: 11700, credit: 0 }, { account: "2101", debit: 0, credit: 88140 }, { account: "2103", debit: 0, credit: 1560 }]
         }
       ],
       invoices: [
         {
           id: "FAC-00101", kind: "Venta", partner: "Distribuidora Central, S. A.", ruc: "J0310000987654",
           date: "2026-12-05", dueDate: "2026-12-20", costCenter: "Ventas", itemSku: "PROD-01",
-          qty: 25, unitPrice: 6400, subtotal: 160000, iva: 24000, irWithheld: 3200, total: 180800, status: "Pendiente"
+          qty: 25, unitPrice: 6400, subtotal: 160000, iva: 24000, irWithheld: 3200, total: 180800, paidAmount: 0, status: "Pendiente", createdBy: "auxiliar@pacifico.ni"
         },
         {
           id: "CMP-00045", kind: "Compra", partner: "Importadora del Norte", ruc: "J0310000555444",
           date: "2026-12-06", dueDate: "2026-12-18", costCenter: "Operaciones / Bodega", itemSku: "PROD-02",
-          qty: 15, unitPrice: 5200, subtotal: 78000, iva: 11700, irWithheld: 1560, total: 88140, status: "Pendiente"
+          qty: 15, unitPrice: 5200, subtotal: 78000, iva: 11700, irWithheld: 1560, total: 88140, paidAmount: 0, status: "Pendiente", createdBy: "contador@pacifico.ni"
         }
       ],
       items: [
@@ -597,15 +549,20 @@
         { sku: "PROD-02", name: "Batería Litio LiFePO4 48V 100Ah", warehouse: "Bodega Central Managua", stock: 35, avgCost: 5200, price: 7800 },
         { sku: "PROD-03", name: "Panel Solar Monocristalino 580W", warehouse: "Bodega Occidente", stock: 60, avgCost: 3500, price: 5100 }
       ],
-      declaredFilings: {
-        ivaDebitoDeclared: 24000,
-        ivaCreditoDeclared: 74700,
-        irRetDeclared: 4760,
-        imiDeclared: 1500
+      bankStatement: { statementBalance: 1690000, clearedEntryIds: ["CD-0001", "CE-0001", "CI-0001"] },
+      statementFilter: {
+        tab: "er", // er, bg, cf, eq
+        year: "2026",
+        mode: "month", // month, quarter, semester, all_months, comparative
+        month: "12",
+        quarter: "Q4",
+        semester: "S2",
+        compA: "11",
+        compB: "12",
+        showVertical: true
       },
-      priorPeriod: { income: 125000, cogs: 78000, expense: 142000, assets: 1820000, liabilities: 95000 },
-      bankStatement: { statementBalance: 1168000, clearedEntryIds: ["CD-0001", "CE-0001"] },
-      payrollPosted: false,
+      trialFilter: { from: "2026-01-01", to: "2026-12-31" },
+      journalFilter: { search: "", type: "Todos", month: "Todos" },
       activeView: "dashboard"
     };
 
@@ -615,47 +572,111 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
-        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          statementFilter: { ...DEFAULT_STATE.statementFilter, ...(parsed.statementFilter || {}) },
+          trialFilter: { ...DEFAULT_STATE.trialFilter, ...(parsed.trialFilter || {}) },
+          journalFilter: { ...DEFAULT_STATE.journalFilter, ...(parsed.journalFilter || {}) }
+        };
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
     }
 
-    function saveState() {
+    async function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (!state.authenticated) return;
+      try {
+        const res = await fetch("/api/state", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ state, expectedRevision: state.serverRevision || 0 })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.revision) state.serverRevision = data.revision;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+      } catch {
+        // Modo offline / localStorage activo
+      }
+    }
+
+    async function syncFromServer() {
+      try {
+        const res = await fetch("/api/state");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.ok && data.state) {
+          const auth = state.authenticated;
+          const user = state.currentUser;
+          const role = state.currentRole;
+          state = { ...structuredClone(DEFAULT_STATE), ...data.state, authenticated: auth, currentUser: user, currentRole: role, serverRevision: data.revision || 0 };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          render();
+        }
+      } catch {
+        // Ignorar si corre sin backend
+      }
     }
 
     function toggleLoginPassword() {
       const inp = document.getElementById("loginPassword");
       const btn = inp.nextElementSibling;
-      if (inp.type === "password") {
-        inp.type = "text";
-        btn.textContent = "Ocultar";
-      } else {
-        inp.type = "password";
-        btn.textContent = "Mostrar";
-      }
+      inp.type = inp.type === "password" ? "text" : "password";
+      btn.textContent = inp.type === "password" ? "Mostrar" : "Ocultar";
     }
 
-    function handleLogin(e) {
+    async function handleLogin(e) {
       e.preventDefault();
-      const user = document.getElementById("loginUser").value.trim();
-      const pass = document.getElementById("loginPassword").value.trim();
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPassword").value;
       const errEl = document.getElementById("loginError");
-      if (!user || pass.length < 4) {
-        errEl.textContent = "Ingrese un usuario válido y una contraseña de al menos 4 caracteres.";
+
+      // Intentar backend Flask primero
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          errEl.style.display = "none";
+          state.authenticated = true;
+          state.currentUser = data.user || username;
+          const found = (state.users || []).find((u) => u.username === state.currentUser);
+          state.currentRole = found ? found.role : (data.role || "Contador General");
+          await syncFromServer();
+          saveState();
+          syncAuthUI();
+          showToast(`Bienvenido, ${state.currentUser}`);
+          return;
+        }
+      } catch {
+        // Si no hay servidor Flask, validar contra usuarios locales
+      }
+
+      const localUser = (state.users || []).find((u) => u.active !== false && u.username === username && u.password === password);
+      if (!localUser) {
+        errEl.textContent = "Usuario o contraseña incorrectos, o usuario inactivo.";
         errEl.style.display = "block";
         return;
       }
+
       errEl.style.display = "none";
       state.authenticated = true;
-      state.currentUser = user;
+      state.currentUser = localUser.username;
+      state.currentRole = localUser.role;
       saveState();
       syncAuthUI();
-      showToast(`Bienvenido, ${user}`);
+      showToast(`Bienvenido, ${localUser.fullName || localUser.username}`);
     }
 
-    function handleLogout() {
+    async function handleLogout() {
+      try { await fetch("/api/logout", { method: "POST" }); } catch {}
       state.authenticated = false;
       saveState();
       syncAuthUI();
@@ -667,7 +688,9 @@
       if (state.authenticated) {
         loginView.style.display = "none";
         appShell.style.display = "block";
-        document.getElementById("activeUserLabel").textContent = state.currentUser || "usuario";
+        document.getElementById("activeUserLabel").textContent = state.currentUser;
+        document.getElementById("topUserLabel").textContent = state.currentUser;
+        document.getElementById("activeRoleLabel").textContent = state.currentRole || "Contador";
         render();
       } else {
         loginView.style.display = "flex";
@@ -679,7 +702,7 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2600);
+      setTimeout(() => el.classList.remove("show"), 2700);
     }
 
     function convertAmount(amountNIO) {
@@ -692,70 +715,45 @@
       return prefix + val.toLocaleString("es-NI", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
+    function fmtRaw(amountNIO) {
+      return convertAmount(Number(amountNIO) || 0).toFixed(2);
+    }
+
     function setCurrency(cur) {
       state.currency = cur;
-      document.getElementById("btnCurNIO").classList.toggle("active", cur === "NIO");
-      document.getElementById("btnCurUSD").classList.toggle("active", cur === "USD");
       saveState();
       render();
     }
 
     function switchView(view) {
       state.activeView = view;
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.view === view);
-      });
       saveState();
       render();
     }
 
     function getNextVoucherCode(type) {
       const prefix = type === "Ingreso" ? "CI" : type === "Egreso" ? "CE" : "CD";
-      const count = state.entries.filter((e) => e.id.startsWith(prefix + "-")).length + 1;
-      return `${prefix}-${String(count).padStart(4, "0")}`;
+      const nums = state.entries
+        .filter((e) => e.id.startsWith(prefix + "-"))
+        .map((e) => parseInt(e.id.split("-")[1], 10) || 0);
+      const next = (nums.length ? Math.max(...nums) : 0) + 1;
+      return `${prefix}-${String(next).padStart(4, "0")}`;
     }
 
-    function calcLey822MonthlyIR(annualTaxable) {
-      if (annualTaxable <= 100000) return 0;
-      if (annualTaxable <= 200000) return ((annualTaxable - 100000) * 0.15) / 12;
-      if (annualTaxable <= 350000) return (15000 + (annualTaxable - 200000) * 0.20) / 12;
-      if (annualTaxable <= 500000) return (45000 + (annualTaxable - 350000) * 0.25) / 12;
-      return (82500 + (annualTaxable - 500000) * 0.30) / 12;
+    function getNextEntryNumber() {
+      const nums = state.entries.map((e) => Number(e.entryNumber) || 0);
+      return (nums.length ? Math.max(...nums) : 0) + 1;
     }
 
-    function getPayrollCalculation() {
-      const rows = state.employees.map((emp) => {
-        const days = Math.max(0, Math.min(30, Number(emp.daysWorked) || 0));
-        const earnedSalary = emp.noveltyCode === "2" ? 0 : (Number(emp.baseSalary) || 0) * (days / 30);
-        const inssLaboral = earnedSalary * 0.07;
-        const inssPatronal = earnedSalary * 0.225;
-        const annualTaxable = Math.max(0, (earnedSalary - inssLaboral) * 12);
-        const irMonthly = calcLey822MonthlyIR(annualTaxable);
-        const netPay = Math.max(0, earnedSalary - inssLaboral - irMonthly);
-        return { ...emp, days, earnedSalary, inssLaboral, inssPatronal, irMonthly, netPay, totalEmployerCost: earnedSalary + inssPatronal };
-      });
-
-      const totals = rows.reduce(
-        (acc, r) => {
-          acc.earnedSalary += r.earnedSalary;
-          acc.inssLaboral += r.inssLaboral;
-          acc.inssPatronal += r.inssPatronal;
-          acc.irMonthly += r.irMonthly;
-          acc.netPay += r.netPay;
-          acc.totalEmployerCost += r.totalEmployerCost;
-          return acc;
-        },
-        { earnedSalary: 0, inssLaboral: 0, inssPatronal: 0, irMonthly: 0, netPay: 0, totalEmployerCost: 0 }
-      );
-
-      return { rows, totals };
-    }
-
-    function getAccountBalances() {
+    // Cálculo de saldos con filtro de fechas opcional
+    function getAccountBalances(filterFn = null) {
       const map = {};
-      state.accounts.forEach((a) => { map[a.code] = { ...a, debit: 0, credit: 0, balance: 0 }; });
+      state.accounts.forEach((a) => {
+        map[a.code] = { ...a, debit: 0, credit: 0, balance: 0 };
+      });
       state.entries.forEach((entry) => {
         if (entry.status === "Anulado") return;
+        if (filterFn && !filterFn(entry)) return;
         entry.lines.forEach((ln) => {
           if (!map[ln.account]) return;
           map[ln.account].debit += Number(ln.debit) || 0;
@@ -768,50 +766,148 @@
       return map;
     }
 
-    function getExpensesByCostCenter() {
-      const ccTotals = {};
-      state.costCenters.forEach((cc) => { ccTotals[cc] = 0; });
-      const expenseCodes = new Set(state.accounts.filter((a) => a.type === "Gasto" || a.type === "Costo").map((a) => a.code));
-      state.entries.forEach((entry) => {
-        if (entry.status === "Anulado") return;
-        const cc = ccTotals[entry.costCenter] !== undefined ? entry.costCenter : state.costCenters[0];
-        entry.lines.forEach((ln) => {
-          if (expenseCodes.has(ln.account)) {
-            ccTotals[cc] += (Number(ln.debit) || 0) - (Number(ln.credit) || 0);
-          }
-        });
-      });
-      return ccTotals;
-    }
+    function getPeriodSummary(filterFnIncomeStmt, filterFnBalanceSheet = null) {
+      const balsIS = getAccountBalances(filterFnIncomeStmt);
+      const balsBS = getAccountBalances(filterFnBalanceSheet || filterFnIncomeStmt);
 
-    function getFinancialSummary() {
-      const bals = getAccountBalances();
-      const sumByType = (type) => Object.values(bals).filter((a) => a.type === type).reduce((acc, item) => acc + item.balance, 0);
-      const totalIncome = sumByType("Ingreso");
-      const totalCOGS = sumByType("Costo");
-      const totalExpense = sumByType("Gasto");
+      const sumByType = (bals, type) =>
+        Object.values(bals).filter((a) => a.type === type).reduce((acc, item) => acc + item.balance, 0);
+
+      const totalIncome = sumByType(balsIS, "Ingreso");
+      const totalCOGS = sumByType(balsIS, "Costo");
+      const totalExpense = sumByType(balsIS, "Gasto");
       const grossProfit = totalIncome - totalCOGS;
       const operatingIncome = grossProfit - totalExpense;
       const estIR = operatingIncome > 0 ? operatingIncome * 0.30 : 0;
       const netIncome = operatingIncome - estIR;
-      const bankBalance = bals["1102"] ? bals["1102"].balance : 0;
-      const cxcBalance = bals["1103"] ? bals["1103"].balance : 0;
-      const cxpBalance = bals["2101"] ? bals["2101"].balance : 0;
-      const invBalance = bals["1104"] ? bals["1104"].balance : 0;
-      const totalAssets = sumByType("Activo");
-      const totalLiabilities = sumByType("Pasivo");
-      const totalEquity = sumByType("Patrimonio") + netIncome;
-      const ivaDebito = bals["2102"] ? bals["2102"].balance : 0;
-      const ivaCredito = bals["1105"] ? bals["1105"].balance : 0;
-      const retIR = bals["2103"] ? bals["2103"].balance : 0;
-      const irSalario = bals["2106"] ? bals["2106"].balance : 0;
-      const inssPorPagar = bals["2105"] ? bals["2105"].balance : 0;
-      const imi = totalIncome * 0.01;
+
+      const activoCorriente = Object.values(balsBS)
+        .filter((a) => a.type === "Activo" && a.subtype === "Corriente")
+        .reduce((s, a) => s + a.balance, 0);
+      const activoNoCorriente = Object.values(balsBS)
+        .filter((a) => a.type === "Activo" && a.subtype !== "Corriente")
+        .reduce((s, a) => s + a.balance, 0);
+      const totalAssets = activoCorriente + activoNoCorriente;
+
+      const pasivoCorriente = Object.values(balsBS)
+        .filter((a) => a.type === "Pasivo" && a.subtype === "Corriente")
+        .reduce((s, a) => s + a.balance, 0);
+      const pasivoNoCorriente = Object.values(balsBS)
+        .filter((a) => a.type === "Pasivo" && a.subtype !== "Corriente")
+        .reduce((s, a) => s + a.balance, 0);
+      const totalLiabilities = pasivoCorriente + pasivoNoCorriente;
+
+      const patrimonioBase = sumByType(balsBS, "Patrimonio");
+      const totalEquity = patrimonioBase + netIncome;
+
       return {
-        bals, totalIncome, totalCOGS, totalExpense, grossProfit, operatingIncome, estIR, netIncome,
-        bankBalance, cxcBalance, cxpBalance, invBalance, totalAssets, totalLiabilities, totalEquity,
-        ivaDebito, ivaCredito, retIR, irSalario, inssPorPagar, imi
+        balsIS, balsBS,
+        totalIncome, totalCOGS, grossProfit, totalExpense, operatingIncome, estIR, netIncome,
+        activoCorriente, activoNoCorriente, totalAssets,
+        pasivoCorriente, pasivoNoCorriente, totalLiabilities,
+        patrimonioBase, totalEquity,
+        bankBalance: balsBS["1102"] ? balsBS["1102"].balance : 0,
+        cxcBalance: balsBS["1103"] ? balsBS["1103"].balance : 0,
+        cxpBalance: balsBS["2101"] ? balsBS["2101"].balance : 0,
+        invBalance: balsBS["1104"] ? balsBS["1104"].balance : 0,
+        ivaDebito: balsIS["2102"] ? balsIS["2102"].balance : 0,
+        ivaCredito: balsIS["1105"] ? balsIS["1105"].balance : 0,
+        retIR: balsIS["2103"] ? balsIS["2103"].balance : 0,
+        irSalario: balsIS["2106"] ? balsIS["2106"].balance : 0,
+        inssPorPagar: balsIS["2105"] ? balsIS["2105"].balance : 0,
+        imi: totalIncome * 0.01
       };
+    }
+
+    // Exportar tabla HTML o libro multi-hoja a Excel (.xls)
+    function exportTableToExcel(tableId, filename) {
+      const table = document.getElementById(tableId);
+      if (!table) { showToast("No hay tabla para exportar."); return; }
+      const clone = table.cloneNode(true);
+      clone.querySelectorAll(".no-export").forEach((el) => el.remove());
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"><style>table{border-collapse:collapse;}th,td{border:1px solid #cbd5e1;padding:6px;font-family:Arial;font-size:11pt;}th{background:#0f3d68;color:#ffffff;}</style></head>
+        <body><h3>${state.company.name} (RUC: ${state.company.ruc})</h3>${clone.outerHTML}</body></html>`;
+      const blob = new Blob(["\ufeff", html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename.endsWith(".xls") ? filename : `${filename}.xls`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exportado: ${a.download}`);
+    }
+
+    function exportAllToExcel() {
+      const s = getPeriodSummary(null, null);
+      const bals = getAccountBalances();
+
+      const coaRows = state.accounts.map((a) => {
+        const b = bals[a.code] || { debit: 0, credit: 0, balance: 0 };
+        return `<tr><td>${a.code}</td><td>${a.name}</td><td>${a.type}</td><td>${a.subtype}</td><td>${fmtRaw(b.debit)}</td><td>${fmtRaw(b.credit)}</td><td>${fmtRaw(b.balance)}</td></tr>`;
+      }).join("");
+
+      const journalRows = state.entries.map((e) => {
+        const tot = e.lines.reduce((acc, l) => acc + (Number(l.debit) || 0), 0);
+        return `<tr><td>${e.id}</td><td>AS-${String(e.entryNumber || 0).padStart(4, "0")}</td><td>${e.date}</td><td>${e.type}</td><td>${e.concept}</td><td>${fmtRaw(tot)}</td><td>${e.status}</td><td>${e.createdBy || ""}</td><td>${e.updatedBy || ""}</td></tr>`;
+      }).join("");
+
+      const invRows = state.invoices.map((i) =>
+        `<tr><td>${i.id}</td><td>${i.kind}</td><td>${i.partner}</td><td>${i.date}</td><td>${i.dueDate}</td><td>${fmtRaw(i.total)}</td><td>${fmtRaw(i.paidAmount || 0)}</td><td>${fmtRaw(i.total - (i.paidAmount || 0))}</td><td>${i.status}</td></tr>`
+      ).join("");
+
+      const fullHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"><style>
+          body{font-family:Arial,sans-serif;} h2{color:#0f3d68;margin-top:20px;}
+          table{border-collapse:collapse;width:100%;margin-bottom:18px;}
+          th,td{border:1px solid #94a3b8;padding:6px;} th{background:#0f3d68;color:#fff;}
+        </style></head>
+        <body>
+          <h1>${state.company.name} — Reporte Contable Integral (${state.currency})</h1>
+          <p>RUC: ${state.company.ruc} | Exportado por: ${state.currentUser}</p>
+
+          <h2>1. Estado de Resultados Acumulado</h2>
+          <table><tr><th>Concepto</th><th>Monto</th></tr>
+            <tr><td>Ingresos Operativos</td><td>${fmtRaw(s.totalIncome)}</td></tr>
+            <tr><td>Costo de Ventas</td><td>${fmtRaw(s.totalCOGS)}</td></tr>
+            <tr><td>Utilidad Bruta</td><td>${fmtRaw(s.grossProfit)}</td></tr>
+            <tr><td>Gastos Operativos</td><td>${fmtRaw(s.totalExpense)}</td></tr>
+            <tr><td>Utilidad Operativa</td><td>${fmtRaw(s.operatingIncome)}</td></tr>
+            <tr><td>IR Estimado (30%)</td><td>${fmtRaw(s.estIR)}</td></tr>
+            <tr><td><b>Utilidad Neta</b></td><td><b>${fmtRaw(s.netIncome)}</b></td></tr>
+          </table>
+
+          <h2>2. Estado de Situación Financiera</h2>
+          <table><tr><th>Rubro</th><th>Monto</th></tr>
+            <tr><td>Activo Corriente</td><td>${fmtRaw(s.activoCorriente)}</td></tr>
+            <tr><td>Activo No Corriente</td><td>${fmtRaw(s.activoNoCorriente)}</td></tr>
+            <tr><td><b>Total Activos</b></td><td><b>${fmtRaw(s.totalAssets)}</b></td></tr>
+            <tr><td>Pasivo Corriente</td><td>${fmtRaw(s.pasivoCorriente)}</td></tr>
+            <tr><td>Pasivo No Corriente</td><td>${fmtRaw(s.pasivoNoCorriente)}</td></tr>
+            <tr><td>Patrimonio + Utilidad Neta</td><td>${fmtRaw(s.totalEquity)}</td></tr>
+            <tr><td><b>Total Pasivo y Patrimonio</b></td><td><b>${fmtRaw(s.totalLiabilities + s.totalEquity)}</b></td></tr>
+          </table>
+
+          <h2>3. Balanza de Comprobación</h2>
+          <table><tr><th>Código</th><th>Cuenta</th><th>Tipo</th><th>Subtipo</th><th>Debe</th><th>Haber</th><th>Saldo</th></tr>${coaRows}</table>
+
+          <h2>4. Libro Diario y Comprobantes</h2>
+          <table><tr><th>Comprobante</th><th>Asiento</th><th>Fecha</th><th>Tipo</th><th>Concepto</th><th>Monto</th><th>Estado</th><th>Creado Por</th><th>Modificado Por</th></tr>${journalRows}</table>
+
+          <h2>5. Cuentas por Cobrar y Cuentas por Pagar</h2>
+          <table><tr><th>Documento</th><th>Tipo</th><th>Cliente/Proveedor</th><th>Emisión</th><th>Vence</th><th>Total</th><th>Abonado</th><th>Saldo</th><th>Estado</th></tr>${invRows}</table>
+        </body></html>`;
+
+      const blob = new Blob(["\ufeff", fullHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Sistema_Contable_Completo_${state.currency}.xls`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Archivo Excel completo descargado.");
     }
 
     function render() {
@@ -823,108 +919,507 @@
       });
       const main = document.getElementById("appMain");
       const views = {
-        dashboard: renderDashboard, coa: renderCOA, journal: renderJournal, invoices: renderInvoices,
-        inventory: renderInventory, payroll: renderPayroll, tax: renderTax, audit: renderAudit,
-        statements: renderStatements, analysis: renderAnalysis, reconcile: renderReconcile
+        dashboard: renderDashboard,
+        coa: renderCOA,
+        journal: renderJournal,
+        statements: renderStatements,
+        trial: renderTrialBalance,
+        ar_ap: renderArAp,
+        inventory: renderInventory,
+        reconcile: renderReconcile,
+        payroll: renderPayroll,
+        tax: renderTax,
+        users: renderUsers
       };
       main.innerHTML = (views[state.activeView] || renderDashboard)();
     }
 
+    // ==================== DASHBOARD ====================
     function renderDashboard() {
-      const s = getFinancialSummary();
-      const ccExp = getExpensesByCostCenter();
-      const budgetRows = state.costCenters.map((cc) => {
-        const actual = ccExp[cc] || 0;
-        const budget = state.budgets[cc] || 1;
-        const pct = Math.min(140, Math.round((actual / budget) * 100));
-        return `
-          <div style="margin-bottom:12px;">
-            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;">
-              <span>${cc}</span>
-              <span>${fmt(actual)} / ${fmt(budget)} (${pct}%)</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill ${actual > budget ? "over" : ""}" style="width:${Math.min(100, pct)}%;"></div></div>
-          </div>`;
-      }).join("");
-
+      const s = getPeriodSummary(null, null);
       const pendingInvoices = state.invoices.filter((inv) => inv.status === "Pendiente");
-      const invRows = pendingInvoices.map((inv) => `
-        <tr>
-          <td><strong>${inv.id}</strong></td>
-          <td><span class="badge ${inv.kind === "Venta" ? "badge-info" : "badge-warning"}">${inv.kind}</span></td>
-          <td>${inv.partner}</td>
-          <td>${inv.dueDate}</td>
-          <td class="num"><strong>${fmt(inv.total)}</strong></td>
-        </tr>`).join("");
-
-      return `
-        <div class="page-header">
-          <div>
-            <h1 class="page-title">Dashboard Gerencial</h1>
-            <p class="page-desc">Resumen multimoneda, centros de costo y cartera vigente.</p>
-          </div>
-          <div class="toolbar">
-            <button type="button" class="btn btn-primary" onclick="openNewEntryModal()">+ Nuevo Comprobante</button>
-            <button type="button" class="btn btn-accent" onclick="openNewInvoiceModal('Venta')">+ Factura Venta</button>
-            <button type="button" class="btn" onclick="resetDemoData()">Restaurar Demo</button>
-          </div>
-        </div>
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">Ingresos Operativos</div><div class="kpi-value">${fmt(s.totalIncome)}</div><div class="kpi-sub">Utilidad Bruta: ${fmt(s.grossProfit)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Utilidad Neta Estimada</div><div class="kpi-value">${fmt(s.netIncome)}</div><div class="kpi-sub">Operativa: ${fmt(s.operatingIncome)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Disponibilidad Bancaria</div><div class="kpi-value">${fmt(s.bankBalance)}</div><div class="kpi-sub">Inventario: ${fmt(s.invBalance)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Cartera CxC / CxP</div><div class="kpi-value">${fmt(s.cxcBalance)}</div><div class="kpi-sub">Por pagar: ${fmt(s.cxpBalance)}</div></div>
-        </div>
-        <div class="grid-2">
-          <div class="card"><div class="card-title"><span>Presupuesto vs. Real por Centro de Costo</span><span class="badge badge-info">Mensual</span></div>${budgetRows}</div>
-          <div class="card">
-            <div class="card-title"><span>Documentos Pendientes (CxC / CxP)</span><button type="button" class="btn btn-sm" onclick="switchView('invoices')">Ver todo</button></div>
-            <div class="table-wrap"><table><thead><tr><th>Doc</th><th>Tipo</th><th>Tercero</th><th>Vence</th><th class="num">Saldo</th></tr></thead><tbody>${invRows || `<tr><td colspan="5" style="text-align:center;">Sin pendientes</td></tr>`}</tbody></table></div>
-          </div>
-        </div>`;
-    }
-
-    function renderCOA() {
-      const bals = getAccountBalances();
-      const rows = state.accounts.map((a) => {
-        const b = bals[a.code] || { debit: 0, credit: 0, balance: 0 };
-        return `<tr><td><strong>${a.code}</strong></td><td>${a.name}</td><td><span class="badge badge-info">${a.type}</span></td><td>${a.subtype}</td><td>${a.normal}</td><td class="num">${fmt(b.debit)}</td><td class="num">${fmt(b.credit)}</td><td class="num"><strong>${fmt(b.balance)}</strong></td></tr>`;
-      }).join("");
-      return `
-        <div class="page-header">
-          <div><h1 class="page-title">Catálogo de Cuentas NIIF para PYMES</h1><p class="page-desc">Saldos calculados en tiempo real desde comprobantes emitidos.</p></div>
-          <div class="toolbar"><button type="button" class="btn btn-primary" onclick="openNewAccountModal()">+ Nueva Cuenta</button><button type="button" class="btn" onclick="exportCOACSV()">Exportar CSV</button></div>
-        </div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>Código</th><th>Nombre</th><th>Tipo</th><th>Subtipo</th><th>Normal</th><th class="num">Debe</th><th class="num">Haber</th><th class="num">Saldo</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
-    }
-
-    function renderJournal() {
-      const accMap = Object.fromEntries(state.accounts.map((a) => [a.code, a.name]));
-      const rows = state.entries.slice().reverse().map((e) => {
-        const totalDebit = e.lines.reduce((s, l) => s + (Number(l.debit) || 0), 0);
-        const totalCredit = e.lines.reduce((s, l) => s + (Number(l.credit) || 0), 0);
-        const balanced = Math.abs(totalDebit - totalCredit) < 0.01;
-        const isVoid = e.status === "Anulado";
-        const detailHtml = e.lines.map((l) => `<div><small><strong>${l.account}</strong> ${accMap[l.account] || ""} — D: ${fmt(l.debit)} | H: ${fmt(l.credit)}</small></div>`).join("");
+      const invRows = pendingInvoices.map((inv) => {
+        const balance = inv.total - (inv.paidAmount || 0);
         return `
-          <tr style="${isVoid ? "opacity:0.6;" : ""}">
-            <td><strong>${e.id}</strong><br><small style="color:var(--text-light)">${e.reference || ""}</small></td>
+          <tr>
+            <td><strong>${inv.id}</strong></td>
+            <td><span class="badge ${inv.kind === "Venta" ? "badge-info" : "badge-warning"}">${inv.kind === "Venta" ? "CxC" : "CxP"}</span></td>
+            <td>${inv.partner}</td>
+            <td>${inv.dueDate}</td>
+            <td class="num"><strong>${fmt(balance)}</strong></td>
+          </tr>`;
+      }).join("");
+
+      const recentEntries = state.entries.slice(-5).reverse().map((e) => {
+        const tot = e.lines.reduce((acc, l) => acc + (Number(l.debit) || 0), 0);
+        return `
+          <tr>
+            <td><strong>${e.id}</strong> <small>(AS-${String(e.entryNumber || 0).padStart(4, "0")})</small></td>
             <td>${e.date}</td>
-            <td><span class="badge badge-info">${e.type}</span></td>
-            <td>${e.costCenter}</td>
-            <td><div><strong>${e.concept}</strong></div>${detailHtml}</td>
-            <td class="num"><strong>${fmt(totalDebit)}</strong></td>
-            <td>${isVoid ? `<span class="badge badge-danger">Anulado</span>` : balanced ? `<span class="badge badge-success">Emitido</span>` : `<span class="badge badge-warning">Descuadrado</span>`}</td>
-            <td><div class="toolbar"><button type="button" class="btn btn-sm" onclick="openVoucherModal('${e.id}')">Comprobante</button>${!isVoid ? `<button type="button" class="btn btn-sm" onclick="voidEntry('${e.id}')">Anular</button>` : ""}</div></td>
+            <td>${e.concept}</td>
+            <td><small>${e.createdBy || "N/D"}</small></td>
+            <td class="num"><strong>${fmt(tot)}</strong></td>
           </tr>`;
       }).join("");
 
       return `
         <div class="page-header">
-          <div><h1 class="page-title">Libro Diario y Comprobantes</h1><p class="page-desc">Comprobantes de Diario (CD), Ingreso (CI) y Egreso (CE) imprimibles.</p></div>
-          <div class="toolbar"><button type="button" class="btn btn-primary" onclick="openNewEntryModal()">+ Nuevo Comprobante</button><button type="button" class="btn" onclick="window.print()">Imprimir</button></div>
+          <div>
+            <h1 class="page-title">Dashboard Gerencial</h1>
+            <p class="page-desc">Resumen contable acumulado, cartera CxC/CxP y últimos asientos registrados.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" onclick="openEntryModal()">+ Nuevo Comprobante</button>
+            <button type="button" class="btn btn-accent" onclick="openNewInvoiceModal('Venta')">+ Factura CxC</button>
+            <button type="button" class="btn" onclick="openNewInvoiceModal('Compra')">+ Factura CxP</button>
+            <button type="button" class="btn" onclick="resetDemoData()">Restaurar Demo</button>
+          </div>
         </div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>Comprobante</th><th>Fecha</th><th>Tipo</th><th>Centro Costo</th><th>Concepto y Partida Doble</th><th class="num">Monto</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Ingresos Acumulados</div><div class="kpi-value">${fmt(s.totalIncome)}</div><div class="kpi-sub">Utilidad Bruta: ${fmt(s.grossProfit)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Utilidad Neta</div><div class="kpi-value">${fmt(s.netIncome)}</div><div class="kpi-sub">Operativa: ${fmt(s.operatingIncome)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Efectivo en Bancos</div><div class="kpi-value">${fmt(s.bankBalance)}</div><div class="kpi-sub">Activos Totales: ${fmt(s.totalAssets)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Cuentas por Cobrar</div><div class="kpi-value">${fmt(s.cxcBalance)}</div><div class="kpi-sub">Cuentas por Pagar: ${fmt(s.cxpBalance)}</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span>Últimos Comprobantes de Diario</span><button type="button" class="btn btn-sm" onclick="switchView('journal')">Ver Diario</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Comprobante</th><th>Fecha</th><th>Concepto</th><th>Usuario</th><th class="num">Monto</th></tr></thead><tbody>${recentEntries}</tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>Documentos Pendientes (CxC / CxP)</span><button type="button" class="btn btn-sm" onclick="switchView('ar_ap')">Gestionar Cartera</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Doc</th><th>Tipo</th><th>Tercero</th><th>Vence</th><th class="num">Saldo</th></tr></thead><tbody>${invRows || `<tr><td colspan="5" style="text-align:center;">Sin pendientes</td></tr>`}</tbody></table></div>
+          </div>
+        </div>`;
+    }
+
+    // ==================== CATÁLOGO DE CUENTAS (CREAR, MODIFICAR, ELIMINAR) ====================
+    function renderCOA() {
+      const bals = getAccountBalances();
+      const sorted = [...state.accounts].sort((a, b) => a.code.localeCompare(b.code));
+      const rows = sorted.map((a) => {
+        const b = bals[a.code] || { debit: 0, credit: 0, balance: 0 };
+        return `
+          <tr>
+            <td><strong>${a.code}</strong></td>
+            <td>${a.name}</td>
+            <td><span class="badge badge-info">${a.type}</span></td>
+            <td>${a.subtype}</td>
+            <td>${a.normal}</td>
+            <td class="num">${fmt(b.debit)}</td>
+            <td class="num">${fmt(b.credit)}</td>
+            <td class="num"><strong>${fmt(b.balance)}</strong></td>
+            <td class="no-export">
+              <div class="toolbar">
+                <button type="button" class="btn btn-sm" onclick="openAccountModal('${a.code}')">Modificar</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="deleteAccount('${a.code}')">Eliminar</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Catálogo de Cuentas NIIF</h1>
+            <p class="page-desc">Agregue, modifique o elimine cuentas contables y exporte el catálogo a Excel.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" onclick="openAccountModal()">+ Nueva Cuenta</button>
+            <button type="button" class="btn" onclick="exportTableToExcel('coaTable', 'Catalogo_Cuentas')">Exportar Excel</button>
+            <button type="button" class="btn" onclick="window.print()">Imprimir</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="coaTable">
+              <thead>
+                <tr><th>Código</th><th>Nombre de Cuenta</th><th>Tipo</th><th>Clasificación</th><th>Saldo Normal</th><th class="num">Debe</th><th class="num">Haber</th><th class="num">Saldo</th><th class="no-export">Acciones</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function openAccountModal(editCode = null) {
+      const acc = editCode ? state.accounts.find((a) => a.code === editCode) : null;
+      const isEdit = Boolean(acc);
+      openModal(`
+        <div class="modal-header">
+          <h3>${isEdit ? `Modificar Cuenta (${acc.code})` : "Nueva Cuenta Contable"}</h3>
+          <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveAccount(event, '${editCode || ""}')">
+          <div class="form-grid">
+            <div class="field">
+              <label>Código Contable</label>
+              <input name="code" value="${acc ? acc.code : ""}" ${isEdit ? "readonly style='background:#f1f5f9;'" : "required"} placeholder="Ej: 1106" />
+            </div>
+            <div class="field">
+              <label>Nombre de la Cuenta</label>
+              <input name="name" value="${acc ? acc.name : ""}" required placeholder="Ej: Inversiones Temporales" />
+            </div>
+            <div class="field">
+              <label>Elemento / Tipo</label>
+              <select name="type">
+                ${["Activo", "Pasivo", "Patrimonio", "Ingreso", "Costo", "Gasto"].map((t) => `<option ${acc && acc.type === t ? "selected" : ""}>${t}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Subtipo / Clasificación</label>
+              <select name="subtype">
+                ${["Corriente", "No Corriente", "Patrimonio", "Operativo", "No Operativo"].map((st) => `<option ${acc && acc.subtype === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Naturaleza (Saldo Normal)</label>
+              <select name="normal">
+                <option ${acc && acc.normal === "Deudor" ? "selected" : ""}>Deudor</option>
+                <option ${acc && acc.normal === "Acreedor" ? "selected" : ""}>Acreedor</option>
+              </select>
+            </div>
+          </div>
+          <div class="toolbar" style="justify-content:flex-end;">
+            <button type="button" class="btn" onclick="closeModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">${isEdit ? "Guardar Cambios" : "Crear Cuenta"}</button>
+          </div>
+        </form>`);
+    }
+
+    function saveAccount(e, editCode) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const code = fd.get("code").trim();
+      const name = fd.get("name").trim();
+      const type = fd.get("type");
+      const subtype = fd.get("subtype");
+      const normal = fd.get("normal");
+
+      if (editCode) {
+        const acc = state.accounts.find((a) => a.code === editCode);
+        if (acc) {
+          acc.name = name;
+          acc.type = type;
+          acc.subtype = subtype;
+          acc.normal = normal;
+        }
+        showToast(`Cuenta ${editCode} actualizada.`);
+      } else {
+        if (state.accounts.some((a) => a.code === code)) {
+          showToast("Error: Ya existe una cuenta con ese código.");
+          return;
+        }
+        state.accounts.push({ code, name, type, subtype, normal, bank: false });
+        showToast(`Cuenta ${code} creada.`);
+      }
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function deleteAccount(code) {
+      const hasMovements = state.entries.some((entry) => entry.lines.some((l) => l.account === code));
+      if (hasMovements) {
+        showToast("No se puede eliminar: la cuenta tiene movimientos en el Libro Diario.");
+        return;
+      }
+      if (!confirm(`¿Seguro que desea eliminar la cuenta ${code}?`)) return;
+      state.accounts = state.accounts.filter((a) => a.code !== code);
+      saveState();
+      showToast(`Cuenta ${code} eliminada.`);
+      render();
+    }
+
+    // ==================== COMPROBANTES DE DIARIO PRENUMERADOS Y ASIENTOS ====================
+    function renderJournal() {
+      const accMap = Object.fromEntries(state.accounts.map((a) => [a.code, a.name]));
+      const jf = state.journalFilter;
+
+      const filtered = state.entries.filter((e) => {
+        if (jf.type !== "Todos" && e.type !== jf.type) return false;
+        if (jf.month !== "Todos" && (!e.date || e.date.slice(5, 7) !== jf.month)) return false;
+        if (jf.search) {
+          const q = jf.search.toLowerCase();
+          const inText = (e.id + " " + e.concept + " " + (e.reference || "") + " " + (e.createdBy || "")).toLowerCase();
+          if (!inText.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const rows = filtered.slice().reverse().map((e) => {
+        const totalDebit = e.lines.reduce((s, l) => s + (Number(l.debit) || 0), 0);
+        const totalCredit = e.lines.reduce((s, l) => s + (Number(l.credit) || 0), 0);
+        const balanced = Math.abs(totalDebit - totalCredit) < 0.01;
+        const isVoid = e.status === "Anulado";
+        const asientoFmt = `AS-${String(e.entryNumber || 0).padStart(4, "0")}`;
+        const detailHtml = e.lines.map((l) =>
+          `<div><small><strong>${l.account}</strong> ${accMap[l.account] || ""} — Debe: ${fmt(l.debit)} | Haber: ${fmt(l.credit)}</small></div>`
+        ).join("");
+
+        return `
+          <tr style="${isVoid ? "opacity:0.58;" : ""}">
+            <td><strong>${e.id}</strong><br><span class="badge badge-info">${asientoFmt}</span></td>
+            <td>${e.date}<br><small style="color:var(--text-light)">Ref: ${e.reference || "N/A"}</small></td>
+            <td><span class="badge badge-info">${e.type}</span><br><small>${e.costCenter}</small></td>
+            <td><div><strong>${e.concept}</strong></div>${detailHtml}</td>
+            <td class="num"><strong>${fmt(totalDebit)}</strong></td>
+            <td>
+              <div style="font-size:11.5px;"><strong>Creado:</strong> ${e.createdBy || "Sistema"}</div>
+              ${e.updatedBy && e.updatedBy !== e.createdBy ? `<div style="font-size:11px;color:var(--warning);"><strong>Modif.:</strong> ${e.updatedBy}</div>` : ""}
+            </td>
+            <td>${isVoid ? `<span class="badge badge-danger">Anulado</span>` : balanced ? `<span class="badge badge-success">Emitido</span>` : `<span class="badge badge-warning">Descuadrado</span>`}</td>
+            <td class="no-export">
+              <div class="toolbar">
+                <button type="button" class="btn btn-sm btn-primary" onclick="openVoucherModal('${e.id}')">Imprimir</button>
+                <button type="button" class="btn btn-sm" onclick="openEntryModal('${e.id}')">Modificar</button>
+                ${!isVoid ? `<button type="button" class="btn btn-sm" onclick="voidEntry('${e.id}')">Anular</button>` : ""}
+                <button type="button" class="btn btn-sm btn-danger" onclick="deleteEntry('${e.id}')">Eliminar</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join("");
+
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Libro Diario y Comprobantes Prenumerados</h1>
+            <p class="page-desc">Control de comprobantes correlativos, número de asiento, partida doble multi-línea y auditoría de usuario.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" onclick="openEntryModal()">+ Nuevo Comprobante</button>
+            <button type="button" class="btn" onclick="exportTableToExcel('journalTable', 'Libro_Diario')">Exportar Excel</button>
+            <button type="button" class="btn" onclick="window.print()">Imprimir Todo</button>
+          </div>
+        </div>
+
+        <div class="filter-bar no-print">
+          <div class="field" style="flex:1;min-width:200px;">
+            <label>Buscar Comprobante / Concepto / Usuario</label>
+            <input type="text" value="${jf.search}" oninput="state.journalFilter.search=this.value;render();" placeholder="Ej: CD-0001, venta, contador..." />
+          </div>
+          <div class="field">
+            <label>Tipo Comprobante</label>
+            <select onchange="state.journalFilter.type=this.value;render();">
+              ${["Todos", "Diario", "Ingreso", "Egreso"].map((t) => `<option ${jf.type === t ? "selected" : ""}>${t}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label>Mes</label>
+            <select onchange="state.journalFilter.month=this.value;render();">
+              <option value="Todos">Todos los meses</option>
+              ${MONTHS.map((m) => `<option value="${m.num}" ${jf.month === m.num ? "selected" : ""}>${m.name}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table id="journalTable">
+              <thead>
+                <tr><th>Comprobante / Asiento</th><th>Fecha</th><th>Tipo / C.C.</th><th>Concepto y Partida Doble</th><th class="num">Monto</th><th>Usuario</th><th>Estado</th><th class="no-export">Acciones</th></tr>
+              </thead>
+              <tbody>${rows || `<tr><td colspan="8" style="text-align:center;">No hay comprobantes que coincidan con el filtro.</td></tr>`}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    let modalEntryLines = [];
+
+    function openEntryModal(editId = null) {
+      const entry = editId ? state.entries.find((e) => e.id === editId) : null;
+      const isEdit = Boolean(entry);
+      const nextCode = isEdit ? entry.id : getNextVoucherCode("Diario");
+      const nextAsiento = isEdit ? entry.entryNumber : getNextEntryNumber();
+
+      modalEntryLines = isEdit
+        ? structuredClone(entry.lines)
+        : [{ account: "1102", debit: 0, credit: 0 }, { account: "4101", debit: 0, credit: 0 }];
+
+      const ccOpts = state.costCenters.map((c) => `<option ${entry && entry.costCenter === c ? "selected" : ""}>${c}</option>`).join("");
+
+      openModal(`
+        <div class="modal-header">
+          <h3>${isEdit ? `Modificar Comprobante ${entry.id} (Asiento #${nextAsiento})` : `Nuevo Comprobante Prenumerado (${nextCode})`}</h3>
+          <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveEntry(event, '${editId || ""}')">
+          <div class="form-grid">
+            <div class="field">
+              <label>N° Comprobante Prenumerado</label>
+              <input id="entryVoucherId" name="id" value="${nextCode}" readonly style="background:#f1f5f9;font-weight:700;" />
+            </div>
+            <div class="field">
+              <label>N° de Asiento</label>
+              <input name="entryNumber" type="number" value="${nextAsiento}" readonly style="background:#f1f5f9;font-weight:700;" />
+            </div>
+            <div class="field">
+              <label>Tipo</label>
+              <select name="type" ${isEdit ? "disabled" : ""} onchange="if(!'${editId || ""}') document.getElementById('entryVoucherId').value = getNextVoucherCode(this.value)">
+                ${["Diario", "Ingreso", "Egreso"].map((t) => `<option ${entry && entry.type === t ? "selected" : ""}>${t}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Fecha</label>
+              <input type="date" name="date" value="${entry ? entry.date : "2026-12-16"}" required />
+            </div>
+            <div class="field">
+              <label>Centro de Costo</label>
+              <select name="costCenter">${ccOpts}</select>
+            </div>
+            <div class="field">
+              <label>Referencia / Documento</label>
+              <input name="reference" value="${entry ? (entry.reference || "") : ""}" placeholder="Ej: FAC-00105 / CK-1020" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Concepto / Descripción del Asiento</label>
+            <input name="concept" value="${entry ? entry.concept : ""}" required placeholder="Detalle de la operación contable" />
+          </div>
+
+          <div style="margin:12px 0 8px;display:flex;justify-content:space-between;align-items:center;">
+            <strong>Líneas del Asiento (Partida Doble en C$)</strong>
+            <button type="button" class="btn btn-sm btn-accent" onclick="addEntryLineRow()">+ Agregar Línea</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Cuenta Contable</th><th class="num">Débito (C$)</th><th class="num">Crédito (C$)</th><th></th></tr></thead>
+              <tbody id="entryLinesBody"></tbody>
+              <tfoot>
+                <tr class="total-row">
+                  <td>TOTALES Y CUADRE</td>
+                  <td class="num" id="sumDebitCell">C$ 0.00</td>
+                  <td class="num" id="sumCreditCell">C$ 0.00</td>
+                  <td id="balanceStatusCell"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div style="margin-top:10px;font-size:12px;color:var(--text-muted);">
+            Usuario que registra/modifica: <strong>${state.currentUser}</strong>
+          </div>
+
+          <div class="toolbar" style="justify-content:flex-end;margin-top:14px;">
+            <button type="button" class="btn" onclick="closeModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">${isEdit ? "Actualizar Comprobante" : "Emitir Comprobante"}</button>
+          </div>
+        </form>`);
+
+      renderModalEntryLines();
+    }
+
+    function renderModalEntryLines() {
+      const tbody = document.getElementById("entryLinesBody");
+      if (!tbody) return;
+      const sortedAccs = [...state.accounts].sort((a, b) => a.code.localeCompare(b.code));
+
+      tbody.innerHTML = modalEntryLines.map((ln, idx) => {
+        const opts = sortedAccs.map((a) => `<option value="${a.code}" ${ln.account === a.code ? "selected" : ""}>${a.code} - ${a.name}</option>`).join("");
+        return `
+          <tr>
+            <td><select onchange="modalEntryLines[${idx}].account=this.value">${opts}</select></td>
+            <td class="num"><input type="number" step="0.01" min="0" value="${ln.debit || ""}" oninput="modalEntryLines[${idx}].debit=parseFloat(this.value)||0;updateEntryTotals();" style="width:125px;text-align:right;" /></td>
+            <td class="num"><input type="number" step="0.01" min="0" value="${ln.credit || ""}" oninput="modalEntryLines[${idx}].credit=parseFloat(this.value)||0;updateEntryTotals();" style="width:125px;text-align:right;" /></td>
+            <td>${modalEntryLines.length > 2 ? `<button type="button" class="btn btn-sm btn-danger" onclick="removeEntryLineRow(${idx})">✕</button>` : ""}</td>
+          </tr>`;
+      }).join("");
+      updateEntryTotals();
+    }
+
+    function addEntryLineRow() {
+      modalEntryLines.push({ account: state.accounts[0]?.code || "1101", debit: 0, credit: 0 });
+      renderModalEntryLines();
+    }
+
+    function removeEntryLineRow(idx) {
+      modalEntryLines.splice(idx, 1);
+      renderModalEntryLines();
+    }
+
+    function updateEntryTotals() {
+      const sumD = modalEntryLines.reduce((s, l) => s + (Number(l.debit) || 0), 0);
+      const sumC = modalEntryLines.reduce((s, l) => s + (Number(l.credit) || 0), 0);
+      const dEl = document.getElementById("sumDebitCell");
+      const cEl = document.getElementById("sumCreditCell");
+      const stEl = document.getElementById("balanceStatusCell");
+      if (!dEl) return;
+      dEl.textContent = "C$ " + sumD.toLocaleString("es-NI", { minimumFractionDigits: 2 });
+      cEl.textContent = "C$ " + sumC.toLocaleString("es-NI", { minimumFractionDigits: 2 });
+      const diff = Math.abs(sumD - sumC);
+      stEl.innerHTML = sumD > 0 && diff < 0.01
+        ? `<span class="badge badge-success">Cuadrado</span>`
+        : `<span class="badge badge-danger">Dif: C$ ${diff.toFixed(2)}</span>`;
+    }
+
+    function saveEntry(e, editId) {
+      e.preventDefault();
+      const validLines = modalEntryLines.filter((l) => (Number(l.debit) || 0) > 0 || (Number(l.credit) || 0) > 0);
+      if (validLines.length < 2) {
+        showToast("Debe ingresar al menos 2 líneas con montos.");
+        return;
+      }
+      const sumD = validLines.reduce((s, l) => s + (Number(l.debit) || 0), 0);
+      const sumC = validLines.reduce((s, l) => s + (Number(l.credit) || 0), 0);
+      if (Math.abs(sumD - sumC) >= 0.01) {
+        showToast("El asiento no cumple partida doble (Debe ≠ Haber).");
+        return;
+      }
+
+      const fd = new FormData(e.target);
+      if (editId) {
+        const existing = state.entries.find((x) => x.id === editId);
+        if (existing) {
+          existing.date = fd.get("date");
+          existing.costCenter = fd.get("costCenter");
+          existing.reference = (fd.get("reference") || "").trim();
+          existing.concept = fd.get("concept").trim();
+          existing.lines = validLines;
+          existing.updatedBy = state.currentUser;
+        }
+        showToast(`Comprobante ${editId} modificado por ${state.currentUser}.`);
+      } else {
+        const type = fd.get("type") || "Diario";
+        const voucherId = getNextVoucherCode(type);
+        const entryNum = getNextEntryNumber();
+        state.entries.push({
+          id: voucherId,
+          entryNumber: entryNum,
+          date: fd.get("date"),
+          type,
+          status: "Emitido",
+          costCenter: fd.get("costCenter"),
+          reference: (fd.get("reference") || "").trim(),
+          concept: fd.get("concept").trim(),
+          createdBy: state.currentUser,
+          updatedBy: state.currentUser,
+          lines: validLines
+        });
+        showToast(`Comprobante ${voucherId} (Asiento #${entryNum}) emitido.`);
+      }
+
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function voidEntry(entryId) {
+      const entry = state.entries.find((e) => e.id === entryId);
+      if (!entry) return;
+      entry.status = "Anulado";
+      entry.updatedBy = state.currentUser;
+      saveState();
+      showToast(`Comprobante ${entryId} anulado.`);
+      render();
+    }
+
+    function deleteEntry(entryId) {
+      if (!confirm(`¿Está seguro de eliminar permanentemente el comprobante ${entryId}?`)) return;
+      state.entries = state.entries.filter((e) => e.id !== entryId);
+      saveState();
+      showToast(`Comprobante ${entryId} eliminado.`);
+      render();
     }
 
     function openVoucherModal(entryId) {
@@ -933,509 +1428,765 @@
       const accMap = Object.fromEntries(state.accounts.map((a) => [a.code, a.name]));
       const totalDebit = entry.lines.reduce((s, l) => s + (Number(l.debit) || 0), 0);
       const totalCredit = entry.lines.reduce((s, l) => s + (Number(l.credit) || 0), 0);
-      const lineRows = entry.lines.map((l) => `<tr><td><strong>${l.account}</strong></td><td>${accMap[l.account] || "Cuenta"}</td><td class="num">${fmt(l.debit)}</td><td class="num">${fmt(l.credit)}</td></tr>`).join("");
-      openModal(`
-        <div class="modal-header no-print"><h3>Comprobante Contable — ${entry.id}</h3><div class="toolbar"><button type="button" class="btn btn-sm btn-primary" onclick="window.print()">Imprimir</button><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div></div>
-        <div class="voucher-sheet">
-          <div class="voucher-head">
-            <div><div style="font-size:16px;font-weight:800;color:var(--primary);">${state.company.name}</div><div style="font-size:12px;">RUC: ${state.company.ruc} · ${state.company.address}</div></div>
-            <div style="text-align:right;"><div style="font-size:15px;font-weight:800;">COMPROBANTE DE ${entry.type.toUpperCase()}</div><div style="font-size:12px;">N°: <strong>${entry.id}</strong> · Ref: ${entry.reference || "N/A"} · Fecha: ${entry.date}</div></div>
-          </div>
-          <div style="margin-bottom:12px;font-size:13px;"><strong>Concepto:</strong> ${entry.concept}</div>
-          <table><thead><tr><th>Código</th><th>Cuenta</th><th class="num">Débito</th><th class="num">Crédito</th></tr></thead><tbody>${lineRows}<tr class="total-row"><td colspan="2">TOTALES</td><td class="num">${fmt(totalDebit)}</td><td class="num">${fmt(totalCredit)}</td></tr></tbody></table>
-          <div class="voucher-sigs"><div class="sig-line">Elaborado por</div><div class="sig-line">Revisado por</div><div class="sig-line">Autorizado por</div></div>
-        </div>`);
-    }
-
-    function voidEntry(entryId) {
-      const entry = state.entries.find((e) => e.id === entryId);
-      if (!entry) return;
-      entry.status = "Anulado";
-      saveState();
-      showToast(`Comprobante ${entryId} anulado.`);
-      render();
-    }
-
-    function renderInvoices() {
-      const rows = state.invoices.slice().reverse().map((inv) => {
-        const actionBtn = inv.status === "Pendiente"
-          ? `<button type="button" class="btn btn-sm btn-accent" onclick="settleInvoice('${inv.id}')">${inv.kind === "Venta" ? "Cobrar" : "Pagar"}</button>`
-          : `<span class="badge badge-success">Cancelada</span>`;
-        return `
-          <tr>
-            <td><strong>${inv.id}</strong><br><small style="color:var(--text-light)">${inv.partner}</small></td>
-            <td><span class="badge ${inv.kind === "Venta" ? "badge-info" : "badge-warning"}">${inv.kind}</span></td>
-            <td>${inv.date}<br><small style="color:var(--text-light)">Vence: ${inv.dueDate}</small></td>
-            <td>${inv.costCenter}</td>
-            <td class="num">${fmt(inv.subtotal)}</td>
-            <td class="num">${fmt(inv.iva)}</td>
-            <td class="num">${fmt(inv.irWithheld)}</td>
-            <td class="num"><strong>${fmt(inv.total)}</strong></td>
-            <td><div class="toolbar">${actionBtn}<button type="button" class="btn btn-sm" onclick="openWithholdingModal('${inv.id}')">Retención</button></div></td>
-          </tr>`;
-      }).join("");
-      return `
-        <div class="page-header">
-          <div><h1 class="page-title">Facturación, Cartera y Retenciones</h1><p class="page-desc">IVA 15%, retención IR 2%, comprobantes de retención y contabilización CxC/CxP.</p></div>
-          <div class="toolbar"><button type="button" class="btn btn-primary" onclick="openNewInvoiceModal('Venta')">+ Factura Venta</button><button type="button" class="btn" onclick="openNewInvoiceModal('Compra')">+ Factura Compra</button></div>
-        </div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>Doc / Tercero</th><th>Tipo</th><th>Fechas</th><th>C.C.</th><th class="num">Subtotal</th><th class="num">IVA 15%</th><th class="num">Ret. IR</th><th class="num">Neto</th><th>Acciones</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
-    }
-
-    function openWithholdingModal(invId) {
-      const inv = state.invoices.find((i) => i.id === invId);
-      if (!inv) return;
-      openModal(`
-        <div class="modal-header no-print"><h3>Comprobante de Retención — ${inv.id}</h3><div class="toolbar"><button type="button" class="btn btn-sm btn-primary" onclick="window.print()">Imprimir</button><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div></div>
-        <div class="voucher-sheet">
-          <div class="voucher-head">
-            <div><div style="font-size:16px;font-weight:800;color:var(--primary);">${state.company.name}</div><div style="font-size:12px;">RUC: ${state.company.ruc}</div></div>
-            <div style="text-align:right;"><div style="font-size:15px;font-weight:800;">COMPROBANTE DE RETENCIÓN</div><div style="font-size:12px;">Doc: <strong>${inv.id}</strong> · Fecha: ${inv.date}</div></div>
-          </div>
-          <div style="margin-bottom:12px;font-size:13px;"><strong>Sujeto:</strong> ${inv.partner} · <strong>RUC:</strong> ${inv.ruc || "N/D"}</div>
-          <table><thead><tr><th>Concepto</th><th>Tasa</th><th class="num">Base</th><th class="num">Retenido</th></tr></thead><tbody><tr><td>Retención IR</td><td>2.00%</td><td class="num">${fmt(inv.subtotal)}</td><td class="num"><strong>${fmt(inv.irWithheld)}</strong></td></tr></tbody></table>
-          <div class="voucher-sigs"><div class="sig-line">Agente Retenedor</div><div class="sig-line">Contabilidad</div><div class="sig-line">Recibido Conforme</div></div>
-        </div>`);
-    }
-
-    function renderInventory() {
-      const rows = state.items.map((it) => `<tr><td><strong>${it.sku}</strong></td><td>${it.name}</td><td>${it.warehouse}</td><td class="num"><strong>${it.stock}</strong></td><td class="num">${fmt(it.avgCost)}</td><td class="num">${fmt(it.price)}</td><td class="num"><strong>${fmt(it.stock * it.avgCost)}</strong></td></tr>`).join("");
-      return `
-        <div class="page-header">
-          <div><h1 class="page-title">Inventario y Bodegas</h1><p class="page-desc">Existencias, costo promedio ponderado y valorización.</p></div>
-          <div class="toolbar"><button type="button" class="btn btn-primary" onclick="openNewItemModal()">+ Nuevo Producto</button></div>
-        </div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>SKU</th><th>Producto</th><th>Bodega</th><th class="num">Stock</th><th class="num">Costo Prom.</th><th class="num">Precio</th><th class="num">Valor Total</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
-    }
-
-    function renderPayroll() {
-      const { rows, totals } = getPayrollCalculation();
-      const tableRows = rows.map((r) => `
+      const lineRows = entry.lines.map((l) => `
         <tr>
-          <td><strong>${r.id}</strong><br><small style="color:var(--text-light)">INSS: ${r.inssNo}</small></td>
-          <td><strong>${r.name}</strong><br><small style="color:var(--text-light)">${r.position} · ${r.department}</small></td>
-          <td><span class="badge ${r.noveltyCode === "0" ? "badge-info" : "badge-warning"}">${NOVELTY_CODES[r.noveltyCode]}</span><div><small style="color:var(--text-light)">${r.days} días · ${r.noveltyNote || ""}</small></div></td>
-          <td class="num">${fmt(r.earnedSalary)}</td>
-          <td class="num">${fmt(r.inssLaboral)}</td>
-          <td class="num">${fmt(r.inssPatronal)}</td>
-          <td class="num">${fmt(r.irMonthly)}</td>
-          <td class="num"><strong>${fmt(r.netPay)}</strong></td>
-          <td><div class="toolbar"><button type="button" class="btn btn-sm" onclick="openEditEmployeeModal('${r.id}')">Novedad</button><button type="button" class="btn btn-sm" onclick="openPayslipModal('${r.id}')">Colilla</button></div></td>
+          <td><strong>${l.account}</strong></td>
+          <td>${accMap[l.account] || "Cuenta"}</td>
+          <td class="num">${fmt(l.debit)}</td>
+          <td class="num">${fmt(l.credit)}</td>
         </tr>`).join("");
 
-      return `
-        <div class="page-header">
-          <div><h1 class="page-title">Planilla, Novedades INSS e IR (Ley 822)</h1><p class="page-desc">Novedades (2 baja, 3 cambio salario, 4 incompleto, 9 subsidio) e IR salarial por cargo y área.</p></div>
-          <div class="toolbar"><button type="button" class="btn" onclick="openNewEmployeeModal()">+ Trabajador</button><button type="button" class="btn btn-primary" onclick="postPayrollToJournal()">Contabilizar Planilla</button></div>
-        </div>
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">Salario Devengado</div><div class="kpi-value">${fmt(totals.earnedSalary)}</div><div class="kpi-sub">Neto: ${fmt(totals.netPay)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">INSS Laboral (7%)</div><div class="kpi-value">${fmt(totals.inssLaboral)}</div><div class="kpi-sub">Patronal (22.5%): ${fmt(totals.inssPatronal)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">IR Salarial Ley 822</div><div class="kpi-value">${fmt(totals.irMonthly)}</div><div class="kpi-sub">Retención mensual</div></div>
-          <div class="kpi-card"><div class="kpi-label">Costo Empleador</div><div class="kpi-value">${fmt(totals.totalEmployerCost)}</div><div class="kpi-sub">Devengado + INSS Patronal</div></div>
-        </div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>Código</th><th>Trabajador / Cargo / Área</th><th>Novedad INSS</th><th class="num">Devengado</th><th class="num">INSS Lab.</th><th class="num">INSS Pat.</th><th class="num">IR Ley 822</th><th class="num">Neto</th><th>Acciones</th></tr></thead><tbody>${tableRows}<tr class="total-row"><td colspan="3">TOTALES</td><td class="num">${fmt(totals.earnedSalary)}</td><td class="num">${fmt(totals.inssLaboral)}</td><td class="num">${fmt(totals.inssPatronal)}</td><td class="num">${fmt(totals.irMonthly)}</td><td class="num">${fmt(totals.netPay)}</td><td></td></tr></tbody></table></div></div>`;
-    }
-
-    function openPayslipModal(empId) {
-      const { rows } = getPayrollCalculation();
-      const r = rows.find((x) => x.id === empId);
-      if (!r) return;
       openModal(`
-        <div class="modal-header no-print"><h3>Colilla de Pago — ${r.name}</h3><div class="toolbar"><button type="button" class="btn btn-sm btn-primary" onclick="window.print()">Imprimir</button><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div></div>
+        <div class="modal-header no-print">
+          <h3>Vista de Impresión — ${entry.id}</h3>
+          <div class="toolbar">
+            <button type="button" class="btn btn-sm btn-primary" onclick="window.print()">🖨️ Imprimir Comprobante</button>
+            <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+          </div>
+        </div>
         <div class="voucher-sheet">
-          <div class="voucher-head"><div><div style="font-size:15px;font-weight:800;color:var(--primary);">${state.company.name}</div><div style="font-size:12px;">RUC: ${state.company.ruc}</div></div><div style="text-align:right;"><div style="font-size:14px;font-weight:800;">COLILLA SALARIAL</div><div style="font-size:12px;">INSS: ${r.inssNo} · Días: ${r.days}/30</div></div></div>
-          <div style="margin-bottom:12px;font-size:13px;"><strong>Cargo:</strong> ${r.position} · <strong>Área:</strong> ${r.department} · <strong>Novedad:</strong> ${NOVELTY_CODES[r.noveltyCode]}</div>
-          <table><tbody>
-            <tr><td>Salario Devengado</td><td class="num">${fmt(r.earnedSalary)}</td></tr>
-            <tr><td>(-) INSS Laboral 7%</td><td class="num">(${fmt(r.inssLaboral)})</td></tr>
-            <tr><td>(-) IR Salarial Ley 822</td><td class="num">(${fmt(r.irMonthly)})</td></tr>
-            <tr class="total-row"><td>NETO A PAGAR</td><td class="num">${fmt(r.netPay)}</td></tr>
-          </tbody></table>
+          <div class="voucher-head">
+            <div>
+              <div style="font-size:16px;font-weight:800;color:var(--primary);">${state.company.name}</div>
+              <div style="font-size:12px;">RUC: ${state.company.ruc} · ${state.company.address}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:15px;font-weight:800;">COMPROBANTE DE ${entry.type.toUpperCase()}</div>
+              <div style="font-size:12px;">N° Prenumerado: <strong>${entry.id}</strong> | Asiento: <strong>AS-${String(entry.entryNumber || 0).padStart(4, "0")}</strong></div>
+              <div style="font-size:12px;">Fecha: ${entry.date} | Ref: ${entry.reference || "N/A"} | Estado: ${entry.status}</div>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;font-size:13px;">
+            <strong>Concepto:</strong> ${entry.concept}<br>
+            <span style="font-size:11.5px;color:var(--text-muted);">Centro de Costo: ${entry.costCenter} · Elaborado por: <strong>${entry.createdBy || "Sistema"}</strong> ${entry.updatedBy && entry.updatedBy !== entry.createdBy ? `· Última mod.: <strong>${entry.updatedBy}</strong>` : ""}</span>
+          </div>
+          <table>
+            <thead><tr><th>Código</th><th>Nombre de Cuenta</th><th class="num">Débito</th><th class="num">Crédito</th></tr></thead>
+            <tbody>
+              ${lineRows}
+              <tr class="total-row"><td colspan="2">TOTALES (${state.currency})</td><td class="num">${fmt(totalDebit)}</td><td class="num">${fmt(totalCredit)}</td></tr>
+            </tbody>
+          </table>
+          <div class="voucher-sigs">
+            <div class="sig-line">Elaborado por<br><small>${entry.createdBy || ""}</small></div>
+            <div class="sig-line">Revisado por<br><small>Contabilidad</small></div>
+            <div class="sig-line">Autorizado por<br><small>Gerencia</small></div>
+          </div>
         </div>`);
     }
 
-    function openNewEmployeeModal() {
-      const ccOpts = state.costCenters.map((c) => `<option>${c}</option>`).join("");
-      const novOpts = Object.entries(NOVELTY_CODES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
-      openModal(`
-        <div class="modal-header"><h3>Nuevo Trabajador</h3><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div>
-        <form onsubmit="saveNewEmployee(event)">
-          <div class="form-grid">
-            <div class="field"><label>Nombre</label><input name="name" required /></div>
-            <div class="field"><label>N° INSS</label><input name="inssNo" required /></div>
-            <div class="field"><label>Cargo</label><input name="position" required /></div>
-            <div class="field"><label>Área / C.C.</label><select name="department">${ccOpts}</select></div>
-            <div class="field"><label>Salario Básico (C$)</label><input type="number" step="0.01" min="0" value="22000" name="baseSalary" required /></div>
-            <div class="field"><label>Días Laborados</label><input type="number" min="0" max="30" value="30" name="daysWorked" required /></div>
-            <div class="field"><label>Novedad INSS</label><select name="noveltyCode">${novOpts}</select></div>
-            <div class="field"><label>Nota</label><input name="noveltyNote" /></div>
-          </div>
-          <div class="toolbar" style="justify-content:flex-end;"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>
-        </form>`);
-    }
-
-    function saveNewEmployee(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const dept = fd.get("department");
-      state.employees.push({
-        id: `EMP-${String(state.employees.length + 1).padStart(2, "0")}`,
-        name: fd.get("name").trim(),
-        inssNo: fd.get("inssNo").trim(),
-        position: fd.get("position").trim(),
-        department: dept,
-        costCenter: dept,
-        baseSalary: Number(fd.get("baseSalary")),
-        daysWorked: Number(fd.get("daysWorked")),
-        noveltyCode: fd.get("noveltyCode"),
-        noveltyNote: (fd.get("noveltyNote") || "").trim()
-      });
+    // ==================== ESTADOS FINANCIEROS COMPLETOS ====================
+    function setStmtFilter(key, val) {
+      state.statementFilter[key] = val;
       saveState();
-      closeModal();
-      showToast("Trabajador agregado.");
       render();
     }
 
-    function openEditEmployeeModal(empId) {
-      const emp = state.employees.find((x) => x.id === empId);
-      if (!emp) return;
-      const novOpts = Object.entries(NOVELTY_CODES).map(([k, v]) => `<option value="${k}" ${emp.noveltyCode === k ? "selected" : ""}>${v}</option>`).join("");
-      openModal(`
-        <div class="modal-header"><h3>Novedad — ${emp.name}</h3><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div>
-        <form onsubmit="saveEmployeeNovelty(event, '${emp.id}')">
-          <div class="form-grid">
-            <div class="field"><label>Cargo</label><input name="position" value="${emp.position}" required /></div>
-            <div class="field"><label>Salario Básico (C$)</label><input type="number" step="0.01" min="0" name="baseSalary" value="${emp.baseSalary}" required /></div>
-            <div class="field"><label>Días</label><input type="number" min="0" max="30" name="daysWorked" value="${emp.daysWorked}" required /></div>
-            <div class="field"><label>Novedad INSS</label><select name="noveltyCode">${novOpts}</select></div>
-          </div>
-          <div class="field"><label>Nota</label><input name="noveltyNote" value="${emp.noveltyNote || ""}" /></div>
-          <div class="toolbar" style="justify-content:flex-end;"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>
-        </form>`);
+    function getQuarterMonths(q) {
+      if (q === "Q1") return ["01", "02", "03"];
+      if (q === "Q2") return ["04", "05", "06"];
+      if (q === "Q3") return ["07", "08", "09"];
+      return ["10", "11", "12"];
     }
 
-    function saveEmployeeNovelty(e, empId) {
-      e.preventDefault();
-      const emp = state.employees.find((x) => x.id === empId);
-      if (!emp) return;
-      const fd = new FormData(e.target);
-      emp.position = fd.get("position").trim();
-      emp.baseSalary = Number(fd.get("baseSalary"));
-      emp.daysWorked = Number(fd.get("daysWorked"));
-      emp.noveltyCode = fd.get("noveltyCode");
-      emp.noveltyNote = (fd.get("noveltyNote") || "").trim();
-      saveState();
-      closeModal();
-      showToast("Novedad actualizada.");
-      render();
-    }
-
-    function postPayrollToJournal() {
-      const { totals } = getPayrollCalculation();
-      if (totals.earnedSalary <= 0) { showToast("Sin salarios devengados."); return; }
-      const voucherId = getNextVoucherCode("Diario");
-      const totalExpense = totals.earnedSalary + totals.inssPatronal;
-      const totalPayables = totals.inssLaboral + totals.inssPatronal + totals.irMonthly + totals.netPay;
-      const diff = totalExpense - totalPayables;
-      const lines = [
-        { account: "6101", debit: totalExpense, credit: 0 },
-        { account: "2105", debit: 0, credit: totals.inssLaboral + totals.inssPatronal },
-        { account: "2106", debit: 0, credit: totals.irMonthly },
-        { account: "2107", debit: 0, credit: totals.netPay }
-      ];
-      if (Math.abs(diff) > 0.005) {
-        lines.push({ account: "2107", debit: diff > 0 ? 0 : Math.abs(diff), credit: diff > 0 ? diff : 0 });
-      }
-      state.entries.push({
-        id: voucherId, date: "2026-12-09", type: "Diario", status: "Emitido", costCenter: "Administración",
-        reference: "PLN-2026-12", concept: "Contabilización de planilla, INSS e IR Ley 822", lines
-      });
-      state.payrollPosted = true;
-      saveState();
-      showToast(`Planilla contabilizada en ${voucherId}.`);
-      render();
-    }
-
-    function renderTax() {
-      const s = getFinancialSummary();
-      const netIVA = s.ivaDebito - s.ivaCredito;
-      return `
-        <div class="page-header"><div><h1 class="page-title">Impuestos Nicaragua</h1><p class="page-desc">IVA 15%, retenciones IR, IR salarial Ley 822 e IMI municipal 1%.</p></div></div>
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">IVA Débito (15%)</div><div class="kpi-value">${fmt(s.ivaDebito)}</div><div class="kpi-sub">Crédito: ${fmt(s.ivaCredito)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">IVA Neto</div><div class="kpi-value">${fmt(Math.max(0, netIVA))}</div><div class="kpi-sub">${netIVA >= 0 ? "A pagar" : "A favor"}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Retenciones IR + Ley 822</div><div class="kpi-value">${fmt(s.retIR + s.irSalario)}</div><div class="kpi-sub">Fuente: ${fmt(s.retIR)} · Salarial: ${fmt(s.irSalario)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">IMI Municipal (1%)</div><div class="kpi-value">${fmt(s.imi)}</div><div class="kpi-sub">INSS: ${fmt(s.inssPorPagar)}</div></div>
-        </div>`;
-    }
-
-    function renderAudit() {
-      const s = getFinancialSummary();
-      const d = state.declaredFilings;
-      const rows = [
-        ["IVA Débito Fiscal", s.ivaDebito, d.ivaDebitoDeclared],
-        ["IVA Crédito Fiscal", s.ivaCredito, d.ivaCreditoDeclared],
-        ["Retenciones IR", s.retIR, d.irRetDeclared],
-        ["IMI Municipal 1%", s.imi, d.imiDeclared]
-      ].map(([rubro, accVal, decVal]) => {
-        const diff = accVal - decVal;
-        return `<tr><td><strong>${rubro}</strong></td><td class="num">${fmt(accVal)}</td><td class="num">${fmt(decVal)}</td><td class="num"><strong>${fmt(diff)}</strong></td><td>${Math.abs(diff) < 0.01 ? `<span class="badge badge-success">Cuadrado</span>` : `<span class="badge badge-danger">Diferencia</span>`}</td></tr>`;
-      }).join("");
-      return `
-        <div class="page-header">
-          <div><h1 class="page-title">Auditoría vs. Declaraciones</h1><p class="page-desc">Comparación entre libro mayor y montos declarados.</p></div>
-          <div class="toolbar"><button type="button" class="btn btn-primary" onclick="openEditDeclarationsModal()">Editar Declaraciones</button></div>
-        </div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>Rubro</th><th class="num">Contabilidad</th><th class="num">Declarado</th><th class="num">Diferencia</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
-    }
-
-    function openEditDeclarationsModal() {
-      const d = state.declaredFilings;
-      openModal(`
-        <div class="modal-header"><h3>Declaraciones (C$)</h3><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div>
-        <form onsubmit="saveDeclarations(event)">
-          <div class="form-grid">
-            <div class="field"><label>IVA Débito</label><input type="number" step="0.01" name="ivaDebitoDeclared" value="${d.ivaDebitoDeclared}" required /></div>
-            <div class="field"><label>IVA Crédito</label><input type="number" step="0.01" name="ivaCreditoDeclared" value="${d.ivaCreditoDeclared}" required /></div>
-            <div class="field"><label>Ret. IR</label><input type="number" step="0.01" name="irRetDeclared" value="${d.irRetDeclared}" required /></div>
-            <div class="field"><label>IMI</label><input type="number" step="0.01" name="imiDeclared" value="${d.imiDeclared}" required /></div>
-          </div>
-          <div class="toolbar" style="justify-content:flex-end;"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>
-        </form>`);
-    }
-
-    function saveDeclarations(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      state.declaredFilings = {
-        ivaDebitoDeclared: Number(fd.get("ivaDebitoDeclared")),
-        ivaCreditoDeclared: Number(fd.get("ivaCreditoDeclared")),
-        irRetDeclared: Number(fd.get("irRetDeclared")),
-        imiDeclared: Number(fd.get("imiDeclared"))
-      };
-      saveState();
-      closeModal();
-      showToast("Declaraciones guardadas.");
-      render();
+    function getSemesterMonths(sem) {
+      return sem === "S1" ? ["01", "02", "03", "04", "05", "06"] : ["07", "08", "09", "10", "11", "12"];
     }
 
     function renderStatements() {
-      const s = getFinancialSummary();
+      const f = state.statementFilter;
+
+      const tabsHtml = `
+        <div class="tabs no-print">
+          <button type="button" class="tab-btn ${f.tab === "er" ? "active" : ""}" onclick="setStmtFilter('tab','er')">1. Estado de Resultados</button>
+          <button type="button" class="tab-btn ${f.tab === "bg" ? "active" : ""}" onclick="setStmtFilter('tab','bg')">2. Estado de Situación Financiera</button>
+          <button type="button" class="tab-btn ${f.tab === "cf" ? "active" : ""}" onclick="setStmtFilter('tab','cf')">3. Flujo de Efectivo</button>
+          <button type="button" class="tab-btn ${f.tab === "eq" ? "active" : ""}" onclick="setStmtFilter('tab','eq')">4. Cambios en el Patrimonio</button>
+        </div>`;
+
+      const showPeriodSelectors = f.tab === "er" || f.tab === "bg";
+
+      const filterBarHtml = showPeriodSelectors ? `
+        <div class="filter-bar no-print">
+          <div class="field">
+            <label>Año Fiscal</label>
+            <select onchange="setStmtFilter('year', this.value)">
+              ${["2025", "2026", "2027"].map((y) => `<option ${f.year === y ? "selected" : ""}>${y}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label>Modalidad de Período</label>
+            <select onchange="setStmtFilter('mode', this.value)">
+              <option value="month" ${f.mode === "month" ? "selected" : ""}>Por Mes Individual</option>
+              <option value="quarter" ${f.mode === "quarter" ? "selected" : ""}>Por Trimestre</option>
+              <option value="semester" ${f.mode === "semester" ? "selected" : ""}>Por Semestre</option>
+              <option value="all_months" ${f.mode === "all_months" ? "selected" : ""}>Todos los Meses (Ene - Dic)</option>
+              <option value="comparative" ${f.mode === "comparative" ? "selected" : ""}>Comparativo (Horizontal + Vertical)</option>
+            </select>
+          </div>
+          ${f.mode === "month" ? `
+            <div class="field">
+              <label>Seleccionar Mes</label>
+              <select onchange="setStmtFilter('month', this.value)">
+                ${MONTHS.map((m) => `<option value="${m.num}" ${f.month === m.num ? "selected" : ""}>${m.name}</option>`).join("")}
+              </select>
+            </div>` : ""}
+          ${f.mode === "quarter" ? `
+            <div class="field">
+              <label>Trimestre</label>
+              <select onchange="setStmtFilter('quarter', this.value)">
+                <option value="Q1" ${f.quarter === "Q1" ? "selected" : ""}>1er Trimestre (Ene - Mar)</option>
+                <option value="Q2" ${f.quarter === "Q2" ? "selected" : ""}>2do Trimestre (Abr - Jun)</option>
+                <option value="Q3" ${f.quarter === "Q3" ? "selected" : ""}>3er Trimestre (Jul - Sep)</option>
+                <option value="Q4" ${f.quarter === "Q4" ? "selected" : ""}>4to Trimestre (Oct - Dic)</option>
+              </select>
+            </div>` : ""}
+          ${f.mode === "semester" ? `
+            <div class="field">
+              <label>Semestre</label>
+              <select onchange="setStmtFilter('semester', this.value)">
+                <option value="S1" ${f.semester === "S1" ? "selected" : ""}>1er Semestre (Ene - Jun)</option>
+                <option value="S2" ${f.semester === "S2" ? "selected" : ""}>2do Semestre (Jul - Dic)</option>
+              </select>
+            </div>` : ""}
+          ${f.mode === "comparative" ? `
+            <div class="field">
+              <label>Período Base (Mes A)</label>
+              <select onchange="setStmtFilter('compA', this.value)">
+                ${MONTHS.map((m) => `<option value="${m.num}" ${f.compA === m.num ? "selected" : ""}>${m.name}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Período Actual (Mes B)</label>
+              <select onchange="setStmtFilter('compB', this.value)">
+                ${MONTHS.map((m) => `<option value="${m.num}" ${f.compB === m.num ? "selected" : ""}>${m.name}</option>`).join("")}
+              </select>
+            </div>` : ""}
+          ${f.mode !== "all_months" && f.mode !== "comparative" ? `
+            <div class="field">
+              <label>Análisis Vertical</label>
+              <select onchange="setStmtFilter('showVertical', this.value === 'true')">
+                <option value="true" ${f.showVertical ? "selected" : ""}>Mostrar % Vertical</option>
+                <option value="false" ${!f.showVertical ? "selected" : ""}>Ocultar % Vertical</option>
+              </select>
+            </div>` : ""}
+        </div>` : "";
+
+      let bodyContent = "";
+      if (f.tab === "er") bodyContent = buildIncomeStatementHTML(f);
+      else if (f.tab === "bg") bodyContent = buildBalanceSheetHTML(f);
+      else if (f.tab === "cf") bodyContent = buildCashFlowHTML(f);
+      else bodyContent = buildEquityStatementHTML(f);
+
       return `
-        <div class="page-header"><div><h1 class="page-title">Estados Financieros (NIIF PYMES)</h1><p class="page-desc">Estado de Resultados y Balance General.</p></div><div class="toolbar"><button type="button" class="btn" onclick="window.print()">Imprimir</button></div></div>
-        <div class="grid-2">
-          <div class="card"><div class="card-title">Estado de Resultados</div><table><tbody>
-            <tr><td>Ingresos Operativos</td><td class="num">${fmt(s.totalIncome)}</td></tr>
-            <tr><td>Costo de Ventas</td><td class="num">(${fmt(s.totalCOGS)})</td></tr>
-            <tr class="total-row"><td>Utilidad Bruta</td><td class="num">${fmt(s.grossProfit)}</td></tr>
-            <tr><td>Gastos de Operación</td><td class="num">(${fmt(s.totalExpense)})</td></tr>
-            <tr class="total-row"><td>Utilidad Operativa</td><td class="num">${fmt(s.operatingIncome)}</td></tr>
-            <tr><td>IR Estimado (30%)</td><td class="num">(${fmt(s.estIR)})</td></tr>
-            <tr class="total-row"><td>Utilidad Neta</td><td class="num">${fmt(s.netIncome)}</td></tr>
-          </tbody></table></div>
-          <div class="card"><div class="card-title">Balance General</div><table><tbody>
-            <tr><td><strong>Total Activos</strong></td><td class="num"><strong>${fmt(s.totalAssets)}</strong></td></tr>
-            <tr><td>Total Pasivos</td><td class="num">${fmt(s.totalLiabilities)}</td></tr>
-            <tr><td>Patrimonio + Utilidad Neta</td><td class="num">${fmt(s.totalEquity)}</td></tr>
-            <tr class="total-row"><td>Total Pasivo + Patrimonio</td><td class="num">${fmt(s.totalLiabilities + s.totalEquity)}</td></tr>
-          </tbody></table></div>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Estados Financieros NIIF PYMES</h1>
+            <p class="page-desc">Estado de Resultados, Situación Financiera, Flujo de Efectivo y Cambios en el Patrimonio con análisis horizontal y vertical.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" onclick="exportTableToExcel('stmtMainTable', 'Estado_Financiero_${f.tab.toUpperCase()}')">Exportar Excel</button>
+            <button type="button" class="btn" onclick="window.print()">Imprimir</button>
+          </div>
+        </div>
+        ${tabsHtml}
+        ${filterBarHtml}
+        ${bodyContent}`;
+    }
+
+    function getFilterForMode(f) {
+      const y = f.year;
+      if (f.mode === "month") {
+        return {
+          label: `${MONTHS.find((m) => m.num === f.month)?.name} ${y}`,
+          isFn: (e) => e.date && e.date.startsWith(`${y}-${f.month}`),
+          bsFn: (e) => e.date && e.date <= `${y}-${f.month}-31`
+        };
+      }
+      if (f.mode === "quarter") {
+        const ms = getQuarterMonths(f.quarter);
+        const lastM = ms[ms.length - 1];
+        return {
+          label: `${f.quarter} ${y} (${ms.join(", ")})`,
+          isFn: (e) => e.date && e.date.startsWith(y) && ms.includes(e.date.slice(5, 7)),
+          bsFn: (e) => e.date && e.date <= `${y}-${lastM}-31`
+        };
+      }
+      const ms = getSemesterMonths(f.semester);
+      const lastM = ms[ms.length - 1];
+      return {
+        label: `${f.semester} ${y} (${f.semester === "S1" ? "Ene-Jun" : "Jul-Dic"})`,
+        isFn: (e) => e.date && e.date.startsWith(y) && ms.includes(e.date.slice(5, 7)),
+        bsFn: (e) => e.date && e.date <= `${y}-${lastM}-31`
+      };
+    }
+
+    function buildIncomeStatementHTML(f) {
+      const y = f.year;
+
+      // MODO: TODOS LOS MESES
+      if (f.mode === "all_months") {
+        const monthly = MONTHS.map((m) => getPeriodSummary((e) => e.date && e.date.startsWith(`${y}-${m.num}`), null));
+        const annual = getPeriodSummary((e) => e.date && e.date.startsWith(y), null);
+        const rowsSpec = [
+          { label: "Ingresos Operativos", key: "totalIncome", bold: true },
+          { label: "(-) Costo de Ventas", key: "totalCOGS", bold: false },
+          { label: "UTILIDAD BRUTA", key: "grossProfit", total: true },
+          { label: "(-) Gastos Operativos", key: "totalExpense", bold: false },
+          { label: "UTILIDAD OPERATIVA", key: "operatingIncome", total: true },
+          { label: "(-) IR Estimado (30%)", key: "estIR", bold: false },
+          { label: "UTILIDAD NETA DEL PERÍODO", key: "netIncome", total: true }
+        ];
+
+        const headCols = MONTHS.map((m) => `<th class="num">${m.short}</th>`).join("") + `<th class="num">Total ${y}</th>`;
+        const bodyRows = rowsSpec.map((r) => {
+          const cells = monthly.map((ms) => `<td class="num">${fmt(ms[r.key])}</td>`).join("");
+          return `<tr class="${r.total ? "total-row" : ""}"><td>${r.bold || r.total ? `<strong>${r.label}</strong>` : r.label}</td>${cells}<td class="num"><strong>${fmt(annual[r.key])}</strong></td></tr>`;
+        }).join("");
+
+        return `
+          <div class="card">
+            <div class="card-title">Estado de Resultados Mensualizado — Año ${y} (${state.currency})</div>
+            <div class="table-wrap"><table id="stmtMainTable"><thead><tr><th>Concepto</th>${headCols}</tr></thead><tbody>${bodyRows}</tbody></table></div>
+          </div>`;
+      }
+
+      // MODO: COMPARATIVO CON ANÁLISIS HORIZONTAL Y VERTICAL
+      if (f.mode === "comparative") {
+        const mA = MONTHS.find((m) => m.num === f.compA);
+        const mB = MONTHS.find((m) => m.num === f.compB);
+        const sA = getPeriodSummary((e) => e.date && e.date.startsWith(`${y}-${f.compA}`), null);
+        const sB = getPeriodSummary((e) => e.date && e.date.startsWith(`${y}-${f.compB}`), null);
+
+        const rowsSpec = [
+          { label: "Ingresos Operativos", key: "totalIncome", bold: true },
+          { label: "(-) Costo de Ventas", key: "totalCOGS" },
+          { label: "UTILIDAD BRUTA", key: "grossProfit", total: true },
+          { label: "(-) Gastos de Operación", key: "totalExpense" },
+          { label: "UTILIDAD OPERATIVA", key: "operatingIncome", total: true },
+          { label: "(-) IR Estimado (30%)", key: "estIR" },
+          { label: "UTILIDAD NETA", key: "netIncome", total: true }
+        ];
+
+        const bodyRows = rowsSpec.map((r) => {
+          const valA = sA[r.key];
+          const valB = sB[r.key];
+          const varAbs = valB - valA;
+          const varPct = valA !== 0 ? ((varAbs / Math.abs(valA)) * 100).toFixed(1) + "%" : (valB !== 0 ? "100.0%" : "0.0%");
+          const vertA = sA.totalIncome !== 0 ? ((valA / sA.totalIncome) * 100).toFixed(1) + "%" : "0.0%";
+          const vertB = sB.totalIncome !== 0 ? ((valB / sB.totalIncome) * 100).toFixed(1) + "%" : "0.0%";
+          return `
+            <tr class="${r.total ? "total-row" : ""}">
+              <td>${r.bold || r.total ? `<strong>${r.label}</strong>` : r.label}</td>
+              <td class="num">${fmt(valA)}</td>
+              <td class="num" style="color:var(--text-muted);">${vertA}</td>
+              <td class="num">${fmt(valB)}</td>
+              <td class="num" style="color:var(--text-muted);">${vertB}</td>
+              <td class="num" style="color:${varAbs >= 0 ? "var(--success)" : "var(--danger)"};">${fmt(varAbs)}</td>
+              <td class="num"><strong>${varPct}</strong></td>
+            </tr>`;
+        }).join("");
+
+        return `
+          <div class="card">
+            <div class="card-title">Estado de Resultados Comparativo: ${mA.name} vs ${mB.name} ${y} (Análisis Horizontal y Vertical)</div>
+            <div class="table-wrap">
+              <table id="stmtMainTable">
+                <thead>
+                  <tr>
+                    <th>Concepto</th>
+                    <th class="num">${mA.name} ${y}</th>
+                    <th class="num">% Vert. ${mA.short}</th>
+                    <th class="num">${mB.name} ${y}</th>
+                    <th class="num">% Vert. ${mB.short}</th>
+                    <th class="num">Var. Horizontal (${state.currency})</th>
+                    <th class="num">Var. Horiz. (%)</th>
+                  </tr>
+                </thead>
+                <tbody>${bodyRows}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      // MODO: MES, TRIMESTRE O SEMESTRE
+      const { label, isFn } = getFilterForMode(f);
+      const s = getPeriodSummary(isFn, null);
+      const base = s.totalIncome || 1;
+      const pct = (v) => s.totalIncome !== 0 ? ((v / base) * 100).toFixed(1) + "%" : "0.0%";
+
+      const incomeAccounts = Object.values(s.balsIS).filter((a) => a.type === "Ingreso" && a.balance !== 0);
+      const expenseAccounts = Object.values(s.balsIS).filter((a) => a.type === "Gasto" && a.balance !== 0);
+
+      return `
+        <div class="card">
+          <div class="card-title">Estado de Resultados — ${label} (${state.currency})</div>
+          <div class="table-wrap">
+            <table id="stmtMainTable">
+              <thead>
+                <tr><th>Concepto / Cuenta</th><th class="num">Monto</th>${f.showVertical ? `<th class="num">% Vertical (s/ Ventas)</th>` : ""}</tr>
+              </thead>
+              <tbody>
+                <tr class="section-row"><td colspan="${f.showVertical ? 3 : 2}">INGRESOS OPERATIVOS</td></tr>
+                ${incomeAccounts.map((a) => `<tr><td style="padding-left:20px;">${a.code} - ${a.name}</td><td class="num">${fmt(a.balance)}</td>${f.showVertical ? `<td class="num">${pct(a.balance)}</td>` : ""}</tr>`).join("")}
+                <tr class="total-row"><td>Total Ingresos Operativos</td><td class="num">${fmt(s.totalIncome)}</td>${f.showVertical ? `<td class="num">100.0%</td>` : ""}</tr>
+
+                <tr><td>(-) Costo de Ventas (5101)</td><td class="num">(${fmt(s.totalCOGS)})</td>${f.showVertical ? `<td class="num">${pct(s.totalCOGS)}</td>` : ""}</tr>
+                <tr class="total-row"><td>UTILIDAD BRUTA</td><td class="num">${fmt(s.grossProfit)}</td>${f.showVertical ? `<td class="num">${pct(s.grossProfit)}</td>` : ""}</tr>
+
+                <tr class="section-row"><td colspan="${f.showVertical ? 3 : 2}">GASTOS OPERATIVOS</td></tr>
+                ${expenseAccounts.map((a) => `<tr><td style="padding-left:20px;">${a.code} - ${a.name}</td><td class="num">${fmt(a.balance)}</td>${f.showVertical ? `<td class="num">${pct(a.balance)}</td>` : ""}</tr>`).join("")}
+                <tr class="total-row"><td>Total Gastos Operativos</td><td class="num">(${fmt(s.totalExpense)})</td>${f.showVertical ? `<td class="num">${pct(s.totalExpense)}</td>` : ""}</tr>
+
+                <tr class="total-row"><td>UTILIDAD OPERATIVA</td><td class="num">${fmt(s.operatingIncome)}</td>${f.showVertical ? `<td class="num">${pct(s.operatingIncome)}</td>` : ""}</tr>
+                <tr><td>(-) Impuesto sobre la Renta Estimado (30%)</td><td class="num">(${fmt(s.estIR)})</td>${f.showVertical ? `<td class="num">${pct(s.estIR)}</td>` : ""}</tr>
+                <tr class="total-row"><td>UTILIDAD NETA DEL PERÍODO</td><td class="num">${fmt(s.netIncome)}</td>${f.showVertical ? `<td class="num">${pct(s.netIncome)}</td>` : ""}</tr>
+              </tbody>
+            </table>
+          </div>
         </div>`;
     }
 
-    function renderAnalysis() {
-      const s = getFinancialSummary();
-      const p = state.priorPeriod;
-      const horizRows = [
-        ["Ingresos Operativos", s.totalIncome, p.income],
-        ["Costo de Ventas", s.totalCOGS, p.cogs],
-        ["Gastos de Operación", s.totalExpense, p.expense],
-        ["Total Activos", s.totalAssets, p.assets]
-      ].map(([label, curr, prev]) => {
-        const diff = curr - prev;
-        const pct = prev !== 0 ? ((diff / Math.abs(prev)) * 100).toFixed(1) : "0.0";
-        return `<tr><td><strong>${label}</strong></td><td class="num">${fmt(prev)}</td><td class="num">${fmt(curr)}</td><td class="num">${fmt(diff)}</td><td class="num"><strong>${pct}%</strong></td></tr>`;
+    function buildBalanceSheetHTML(f) {
+      const y = f.year;
+
+      // MODO: TODOS LOS MESES
+      if (f.mode === "all_months") {
+        const monthly = MONTHS.map((m) =>
+          getPeriodSummary((e) => e.date && e.date <= `${y}-${m.num}-31`, (e) => e.date && e.date <= `${y}-${m.num}-31`)
+        );
+        const rowsSpec = [
+          { label: "Activo Corriente", key: "activoCorriente" },
+          { label: "Activo No Corriente", key: "activoNoCorriente" },
+          { label: "TOTAL ACTIVOS", key: "totalAssets", total: true },
+          { label: "Pasivo Corriente", key: "pasivoCorriente" },
+          { label: "Pasivo No Corriente", key: "pasivoNoCorriente" },
+          { label: "TOTAL PASIVOS", key: "totalLiabilities", total: true },
+          { label: "Patrimonio + Utilidad Acum.", key: "totalEquity" },
+          { label: "TOTAL PASIVO + PATRIMONIO", fn: (s) => s.totalLiabilities + s.totalEquity, total: true }
+        ];
+
+        const headCols = MONTHS.map((m) => `<th class="num">Al cierre ${m.short}</th>`).join("");
+        const bodyRows = rowsSpec.map((r) => {
+          const cells = monthly.map((ms) => `<td class="num">${fmt(r.fn ? r.fn(ms) : ms[r.key])}</td>`).join("");
+          return `<tr class="${r.total ? "total-row" : ""}"><td>${r.total ? `<strong>${r.label}</strong>` : r.label}</td>${cells}</tr>`;
+        }).join("");
+
+        return `
+          <div class="card">
+            <div class="card-title">Estado de Situación Financiera Mensualizado — Año ${y} (${state.currency})</div>
+            <div class="table-wrap"><table id="stmtMainTable"><thead><tr><th>Rubro</th>${headCols}</tr></thead><tbody>${bodyRows}</tbody></table></div>
+          </div>`;
+      }
+
+      // MODO: COMPARATIVO CON ANÁLISIS HORIZONTAL Y VERTICAL
+      if (f.mode === "comparative") {
+        const mA = MONTHS.find((m) => m.num === f.compA);
+        const mB = MONTHS.find((m) => m.num === f.compB);
+        const sA = getPeriodSummary((e) => e.date && e.date <= `${y}-${f.compA}-31`, (e) => e.date && e.date <= `${y}-${f.compA}-31`);
+        const sB = getPeriodSummary((e) => e.date && e.date <= `${y}-${f.compB}-31`, (e) => e.date && e.date <= `${y}-${f.compB}-31`);
+
+        const rowsSpec = [
+          { label: "Efectivo y Bancos (1101-1102)", fn: (s) => (s.balsBS["1101"]?.balance || 0) + (s.balsBS["1102"]?.balance || 0) },
+          { label: "Cuentas por Cobrar (1103)", key: "cxcBalance" },
+          { label: "Inventarios (1104)", key: "invBalance" },
+          { label: "Activo Corriente Total", key: "activoCorriente", bold: true },
+          { label: "Activo No Corriente Total", key: "activoNoCorriente" },
+          { label: "TOTAL ACTIVOS", key: "totalAssets", total: true },
+          { label: "Cuentas por Pagar (2101)", key: "cxpBalance" },
+          { label: "Pasivo Corriente Total", key: "pasivoCorriente", bold: true },
+          { label: "Pasivo No Corriente Total", key: "pasivoNoCorriente" },
+          { label: "TOTAL PASIVOS", key: "totalLiabilities", total: true },
+          { label: "Patrimonio Neto Total", key: "totalEquity", bold: true },
+          { label: "TOTAL PASIVO Y PATRIMONIO", fn: (s) => s.totalLiabilities + s.totalEquity, total: true }
+        ];
+
+        const bodyRows = rowsSpec.map((r) => {
+          const valA = r.fn ? r.fn(sA) : sA[r.key];
+          const valB = r.fn ? r.fn(sB) : sB[r.key];
+          const varAbs = valB - valA;
+          const varPct = valA !== 0 ? ((varAbs / Math.abs(valA)) * 100).toFixed(1) + "%" : (valB !== 0 ? "100.0%" : "0.0%");
+          const vertA = sA.totalAssets !== 0 ? ((valA / sA.totalAssets) * 100).toFixed(1) + "%" : "0.0%";
+          const vertB = sB.totalAssets !== 0 ? ((valB / sB.totalAssets) * 100).toFixed(1) + "%" : "0.0%";
+          return `
+            <tr class="${r.total ? "total-row" : ""}">
+              <td>${r.bold || r.total ? `<strong>${r.label}</strong>` : r.label}</td>
+              <td class="num">${fmt(valA)}</td>
+              <td class="num" style="color:var(--text-muted);">${vertA}</td>
+              <td class="num">${fmt(valB)}</td>
+              <td class="num" style="color:var(--text-muted);">${vertB}</td>
+              <td class="num" style="color:${varAbs >= 0 ? "var(--success)" : "var(--danger)"};">${fmt(varAbs)}</td>
+              <td class="num"><strong>${varPct}</strong></td>
+            </tr>`;
+        }).join("");
+
+        return `
+          <div class="card">
+            <div class="card-title">Estado de Situación Financiera Comparativo: ${mA.name} vs ${mB.name} ${y} (Análisis Horizontal y Vertical)</div>
+            <div class="table-wrap">
+              <table id="stmtMainTable">
+                <thead>
+                  <tr>
+                    <th>Cuenta / Rubro</th>
+                    <th class="num">${mA.name} ${y}</th>
+                    <th class="num">% Vert. ${mA.short}</th>
+                    <th class="num">${mB.name} ${y}</th>
+                    <th class="num">% Vert. ${mB.short}</th>
+                    <th class="num">Var. Horizontal (${state.currency})</th>
+                    <th class="num">Var. Horiz. (%)</th>
+                  </tr>
+                </thead>
+                <tbody>${bodyRows}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      // MODO: MES, TRIMESTRE O SEMESTRE
+      const { label, bsFn } = getFilterForMode(f);
+      const s = getPeriodSummary(bsFn, bsFn);
+      const base = s.totalAssets || 1;
+      const pct = (v) => s.totalAssets !== 0 ? ((v / base) * 100).toFixed(1) + "%" : "0.0%";
+
+      const renderAccRows = (type, subtype) =>
+        Object.values(s.balsBS)
+          .filter((a) => a.type === type && a.subtype === subtype && a.balance !== 0)
+          .map((a) => `<tr><td style="padding-left:20px;">${a.code} - ${a.name}</td><td class="num">${fmt(a.balance)}</td>${f.showVertical ? `<td class="num">${pct(a.balance)}</td>` : ""}</tr>`)
+          .join("");
+
+      const colspan = f.showVertical ? 3 : 2;
+      return `
+        <div class="card">
+          <div class="card-title">Estado de Situación Financiera — Al cierre de ${label} (${state.currency})</div>
+          <div class="table-wrap">
+            <table id="stmtMainTable">
+              <thead><tr><th>Cuenta / Rubro</th><th class="num">Saldo</th>${f.showVertical ? `<th class="num">% Vertical (s/ Activo)</th>` : ""}</tr></thead>
+              <tbody>
+                <tr class="section-row"><td colspan="${colspan}">ACTIVOS</td></tr>
+                <tr><td colspan="${colspan}"><strong>Activo Corriente</strong></td></tr>
+                ${renderAccRows("Activo", "Corriente")}
+                <tr><td><strong>Subtotal Activo Corriente</strong></td><td class="num"><strong>${fmt(s.activoCorriente)}</strong></td>${f.showVertical ? `<td class="num"><strong>${pct(s.activoCorriente)}</strong></td>` : ""}</tr>
+                <tr><td colspan="${colspan}"><strong>Activo No Corriente</strong></td></tr>
+                ${renderAccRows("Activo", "No Corriente")}
+                <tr><td><strong>Subtotal Activo No Corriente</strong></td><td class="num"><strong>${fmt(s.activoNoCorriente)}</strong></td>${f.showVertical ? `<td class="num"><strong>${pct(s.activoNoCorriente)}</strong></td>` : ""}</tr>
+                <tr class="total-row"><td>TOTAL ACTIVOS</td><td class="num">${fmt(s.totalAssets)}</td>${f.showVertical ? `<td class="num">100.0%</td>` : ""}</tr>
+
+                <tr class="section-row"><td colspan="${colspan}">PASIVOS</td></tr>
+                ${renderAccRows("Pasivo", "Corriente")}
+                ${renderAccRows("Pasivo", "No Corriente")}
+                <tr class="total-row"><td>TOTAL PASIVOS</td><td class="num">${fmt(s.totalLiabilities)}</td>${f.showVertical ? `<td class="num">${pct(s.totalLiabilities)}</td>` : ""}</tr>
+
+                <tr class="section-row"><td colspan="${colspan}">PATRIMONIO</td></tr>
+                ${renderAccRows("Patrimonio", "Patrimonio")}
+                <tr><td style="padding-left:20px;">Utilidad Neta del Período</td><td class="num">${fmt(s.netIncome)}</td>${f.showVertical ? `<td class="num">${pct(s.netIncome)}</td>` : ""}</tr>
+                <tr class="total-row"><td>TOTAL PATRIMONIO</td><td class="num">${fmt(s.totalEquity)}</td>${f.showVertical ? `<td class="num">${pct(s.totalEquity)}</td>` : ""}</tr>
+
+                <tr class="total-row"><td>TOTAL PASIVO Y PATRIMONIO</td><td class="num">${fmt(s.totalLiabilities + s.totalEquity)}</td>${f.showVertical ? `<td class="num">${pct(s.totalLiabilities + s.totalEquity)}</td>` : ""}</tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function buildCashFlowHTML(f) {
+      const y = f.year;
+      const s = getPeriodSummary((e) => e.date && e.date.startsWith(y), (e) => e.date && e.date.startsWith(y));
+      const dep = s.balsIS["6104"] ? s.balsIS["6104"].balance : 0;
+      const varCxC = -s.cxcBalance;
+      const varInv = -s.invBalance;
+      const varCxP = s.cxpBalance + s.ivaDebito - s.ivaCredito + s.retIR + s.inssPorPagar;
+      const flujoOperacion = s.netIncome + dep + varCxC + varInv + varCxP;
+
+      const capex = -(s.balsBS["1201"] ? s.balsBS["1201"].balance : 0);
+      const flujoInversion = capex;
+
+      const aporteCapital = s.patrimonioBase;
+      const prestamos = s.pasivoNoCorriente;
+      const flujoFinanciamiento = aporteCapital + prestamos;
+
+      const flujoNeto = flujoOperacion + flujoInversion + flujoFinanciamiento;
+
+      return `
+        <div class="card">
+          <div class="card-title">Estado de Flujo de Efectivo (Método Indirecto) — Año ${y} (${state.currency})</div>
+          <div class="table-wrap">
+            <table id="stmtMainTable">
+              <thead><tr><th>Actividad / Concepto</th><th class="num">Monto</th></tr></thead>
+              <tbody>
+                <tr class="section-row"><td colspan="2">FLUJOS DE EFECTIVO POR ACTIVIDADES DE OPERACIÓN</td></tr>
+                <tr><td>Utilidad Neta del Período</td><td class="num">${fmt(s.netIncome)}</td></tr>
+                <tr><td>(+) Depreciación y Amortización</td><td class="num">${fmt(dep)}</td></tr>
+                <tr><td>Variación en Cuentas por Cobrar</td><td class="num">${fmt(varCxC)}</td></tr>
+                <tr><td>Variación en Inventarios</td><td class="num">${fmt(varInv)}</td></tr>
+                <tr><td>Variación en Proveedores y Pasivos Operativos</td><td class="num">${fmt(varCxP)}</td></tr>
+                <tr class="total-row"><td>Efectivo Neto Proveniente de Actividades de Operación</td><td class="num">${fmt(flujoOperacion)}</td></tr>
+
+                <tr class="section-row"><td colspan="2">FLUJOS DE EFECTIVO POR ACTIVIDADES DE INVERSIÓN</td></tr>
+                <tr><td>Adquisición de Mobiliario, Equipo y Activos Fijos</td><td class="num">${fmt(capex)}</td></tr>
+                <tr class="total-row"><td>Efectivo Neto Usado en Actividades de Inversión</td><td class="num">${fmt(flujoInversion)}</td></tr>
+
+                <tr class="section-row"><td colspan="2">FLUJOS DE EFECTIVO POR ACTIVIDADES DE FINANCIAMIENTO</td></tr>
+                <tr><td>Aportes de Capital Social y Reservas</td><td class="num">${fmt(aporteCapital)}</td></tr>
+                <tr><td>Obtención / Pago de Préstamos a Largo Plazo</td><td class="num">${fmt(prestamos)}</td></tr>
+                <tr class="total-row"><td>Efectivo Neto Proveniente de Actividades de Financiamiento</td><td class="num">${fmt(flujoFinanciamiento)}</td></tr>
+
+                <tr class="total-row"><td>AUMENTO NETO EN EFECTIVO Y EQUIVALENTES</td><td class="num">${fmt(flujoNeto)}</td></tr>
+                <tr><td><strong>Saldo Final en Caja y Bancos según Libro Mayor</strong></td><td class="num"><strong>${fmt(s.bankBalance + (s.balsBS["1101"]?.balance || 0))}</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function buildEquityStatementHTML(f) {
+      const y = f.year;
+      const s = getPeriodSummary((e) => e.date && e.date.startsWith(y), (e) => e.date && e.date.startsWith(y));
+      const capital = s.balsBS["3101"] ? s.balsBS["3101"].balance : 0;
+      const reserva = s.balsBS["3102"] ? s.balsBS["3102"].balance : 0;
+      const utilAcum = s.balsBS["3103"] ? s.balsBS["3103"].balance : 0;
+      const utilPeriodo = s.netIncome;
+
+      return `
+        <div class="card">
+          <div class="card-title">Estado de Cambios en el Patrimonio — Año ${y} (${state.currency})</div>
+          <div class="table-wrap">
+            <table id="stmtMainTable">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th class="num">Capital Social (3101)</th>
+                  <th class="num">Reserva Legal (3102)</th>
+                  <th class="num">Utilidades Acum. (3103)</th>
+                  <th class="num">Resultado del Período</th>
+                  <th class="num">Total Patrimonio</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Saldo Inicial al 01/01/${y}</td>
+                  <td class="num">${fmt(0)}</td>
+                  <td class="num">${fmt(0)}</td>
+                  <td class="num">${fmt(utilAcum)}</td>
+                  <td class="num">${fmt(0)}</td>
+                  <td class="num">${fmt(utilAcum)}</td>
+                </tr>
+                <tr>
+                  <td>Aportes de Capital y Constitución de Reserva</td>
+                  <td class="num">${fmt(capital)}</td>
+                  <td class="num">${fmt(reserva)}</td>
+                  <td class="num">${fmt(0)}</td>
+                  <td class="num">${fmt(0)}</td>
+                  <td class="num">${fmt(capital + reserva)}</td>
+                </tr>
+                <tr>
+                  <td>Utilidad Neta del Ejercicio ${y}</td>
+                  <td class="num">${fmt(0)}</td>
+                  <td class="num">${fmt(0)}</td>
+                  <td class="num">${fmt(0)}</td>
+                  <td class="num">${fmt(utilPeriodo)}</td>
+                  <td class="num">${fmt(utilPeriodo)}</td>
+                </tr>
+                <tr class="total-row">
+                  <td>SALDO FINAL AL 31/12/${y}</td>
+                  <td class="num">${fmt(capital)}</td>
+                  <td class="num">${fmt(reserva)}</td>
+                  <td class="num">${fmt(utilAcum)}</td>
+                  <td class="num">${fmt(utilPeriodo)}</td>
+                  <td class="num">${fmt(capital + reserva + utilAcum + utilPeriodo)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    // ==================== BALANZA DE COMPROBACIÓN ====================
+    function renderTrialBalance() {
+      const tf = state.trialFilter;
+      const balsInit = getAccountBalances((e) => e.date && e.date < tf.from);
+      const balsMov = getAccountBalances((e) => e.date && e.date >= tf.from && e.date <= tf.to);
+
+      let totInitD = 0, totInitC = 0, totMovD = 0, totMovC = 0, totFinD = 0, totFinC = 0;
+
+      const rows = [...state.accounts].sort((a, b) => a.code.localeCompare(b.code)).map((acc) => {
+        const bi = balsInit[acc.code] || { balance: 0 };
+        const bm = balsMov[acc.code] || { debit: 0, credit: 0 };
+
+        const initD = acc.normal === "Deudor" && bi.balance > 0 ? bi.balance : (acc.normal === "Acreedor" && bi.balance < 0 ? Math.abs(bi.balance) : 0);
+        const initC = acc.normal === "Acreedor" && bi.balance > 0 ? bi.balance : (acc.normal === "Deudor" && bi.balance < 0 ? Math.abs(bi.balance) : 0);
+
+        const netFinal = (initD - initC) + (bm.debit - bm.credit);
+        const finD = netFinal > 0 ? netFinal : 0;
+        const finC = netFinal < 0 ? Math.abs(netFinal) : 0;
+
+        totInitD += initD; totInitC += initC;
+        totMovD += bm.debit; totMovC += bm.credit;
+        totFinD += finD; totFinC += finC;
+
+        return `
+          <tr>
+            <td><strong>${acc.code}</strong></td>
+            <td>${acc.name}</td>
+            <td class="num">${fmt(initD)}</td>
+            <td class="num">${fmt(initC)}</td>
+            <td class="num">${fmt(bm.debit)}</td>
+            <td class="num">${fmt(bm.credit)}</td>
+            <td class="num"><strong>${fmt(finD)}</strong></td>
+            <td class="num"><strong>${fmt(finC)}</strong></td>
+          </tr>`;
       }).join("");
 
-      const vertRows = [
-        ["Ingresos Operativos", s.totalIncome, s.totalIncome || 1, "Ventas"],
-        ["Utilidad Bruta", s.grossProfit, s.totalIncome || 1, "Ventas"],
-        ["Utilidad Neta", s.netIncome, s.totalIncome || 1, "Ventas"],
-        ["Bancos", s.bankBalance, s.totalAssets || 1, "Activos"]
-      ].map(([label, val, base, ref]) => `<tr><td><strong>${label}</strong></td><td>${ref}</td><td class="num">${fmt(val)}</td><td class="num"><strong>${((val / base) * 100).toFixed(1)}%</strong></td></tr>`).join("");
-
-      const currA = Object.values(s.bals).filter((a) => a.type === "Activo" && a.subtype === "Corriente").reduce((acc, a) => acc + a.balance, 0);
-      const currL = Object.values(s.bals).filter((a) => a.type === "Pasivo" && a.subtype === "Corriente").reduce((acc, a) => acc + a.balance, 0);
+      const squared = Math.abs(totFinD - totFinC) < 0.01;
 
       return `
-        <div class="page-header"><div><h1 class="page-title">Análisis Horizontal, Vertical y Razones</h1><p class="page-desc">Indicadores de liquidez, solvencia y rentabilidad.</p></div></div>
-        <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">Liquidez Corriente</div><div class="kpi-value">${currL > 0 ? (currA / currL).toFixed(2) + "x" : "N/D"}</div><div class="kpi-sub">Activo Corr. / Pasivo Corr.</div></div>
-          <div class="kpi-card"><div class="kpi-label">Prueba Ácida</div><div class="kpi-value">${currL > 0 ? ((currA - s.invBalance) / currL).toFixed(2) + "x" : "N/D"}</div><div class="kpi-sub">Sin inventario</div></div>
-          <div class="kpi-card"><div class="kpi-label">Endeudamiento</div><div class="kpi-value">${s.totalAssets > 0 ? ((s.totalLiabilities / s.totalAssets) * 100).toFixed(1) + "%" : "0.0%"}</div><div class="kpi-sub">Pasivo / Activo</div></div>
-          <div class="kpi-card"><div class="kpi-label">Margen Neto</div><div class="kpi-value">${s.totalIncome > 0 ? ((s.netIncome / s.totalIncome) * 100).toFixed(1) + "%" : "0.0%"}</div><div class="kpi-sub">Utilidad Neta / Ingresos</div></div>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Balanza de Comprobación</h1>
+            <p class="page-desc">Saldos iniciales, movimientos del período (Debe y Haber) y saldos finales cuadrados.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" onclick="exportTableToExcel('trialTable', 'Balanza_Comprobacion')">Exportar Excel</button>
+            <button type="button" class="btn" onclick="window.print()">Imprimir</button>
+          </div>
         </div>
-        <div class="grid-2">
-          <div class="card"><div class="card-title">Análisis Horizontal</div><div class="table-wrap"><table><thead><tr><th>Rubro</th><th class="num">Anterior</th><th class="num">Actual</th><th class="num">Var.</th><th class="num">%</th></tr></thead><tbody>${horizRows}</tbody></table></div></div>
-          <div class="card"><div class="card-title">Análisis Vertical</div><div class="table-wrap"><table><thead><tr><th>Rubro</th><th>Base</th><th class="num">Monto</th><th class="num">%</th></tr></thead><tbody>${vertRows}</tbody></table></div></div>
+
+        <div class="filter-bar no-print">
+          <div class="field"><label>Desde</label><input type="date" value="${tf.from}" onchange="state.trialFilter.from=this.value;render();" /></div>
+          <div class="field"><label>Hasta</label><input type="date" value="${tf.to}" onchange="state.trialFilter.to=this.value;render();" /></div>
+          <div style="margin-left:auto;">
+            ${squared ? `<span class="badge badge-success">✓ Balanza Cuadrada (Diferencia: C$ 0.00)</span>` : `<span class="badge badge-danger">⚠ Descuadre detectado</span>`}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap">
+            <table id="trialTable">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Cuenta Contable</th>
+                  <th class="num">Saldo Inicial Deudor</th>
+                  <th class="num">Saldo Inicial Acreedor</th>
+                  <th class="num">Movimientos Debe</th>
+                  <th class="num">Movimientos Haber</th>
+                  <th class="num">Saldo Final Deudor</th>
+                  <th class="num">Saldo Final Acreedor</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows}
+                <tr class="total-row">
+                  <td colspan="2">SUMAS IGUALES</td>
+                  <td class="num">${fmt(totInitD)}</td>
+                  <td class="num">${fmt(totInitC)}</td>
+                  <td class="num">${fmt(totMovD)}</td>
+                  <td class="num">${fmt(totMovC)}</td>
+                  <td class="num">${fmt(totFinD)}</td>
+                  <td class="num">${fmt(totFinC)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>`;
     }
 
-    function renderReconcile() {
-      const s = getFinancialSummary();
-      const bankEntries = state.entries.filter((e) => e.status !== "Anulado" && e.lines.some((l) => l.account === "1102"));
-      const clearedSet = new Set(state.bankStatement.clearedEntryIds || []);
-      let clearedNet = 0;
-      let outstandingNet = 0;
+    // ==================== CUENTAS POR COBRAR Y CUENTAS POR PAGAR ====================
+    function renderArAp() {
+      const cxcList = state.invoices.filter((i) => i.kind === "Venta");
+      const cxpList = state.invoices.filter((i) => i.kind === "Compra");
 
-      const rows = bankEntries.map((e) => {
-        const line = e.lines.find((l) => l.account === "1102");
-        const net = (Number(line.debit) || 0) - (Number(line.credit) || 0);
-        const isCleared = clearedSet.has(e.id);
-        if (isCleared) clearedNet += net;
-        else outstandingNet += net;
-        return `<tr><td><input type="checkbox" ${isCleared ? "checked" : ""} onchange="toggleClearedEntry('${e.id}')" /></td><td><strong>${e.id}</strong></td><td>${e.date}</td><td>${e.concept}</td><td class="num"><strong>${fmt(net)}</strong></td><td>${isCleared ? `<span class="badge badge-success">Conciliado</span>` : `<span class="badge badge-warning">Tránsito</span>`}</td></tr>`;
+      const totalCxC = cxcList.reduce((s, i) => s + (i.total - (i.paidAmount || 0)), 0);
+      const totalCxP = cxpList.reduce((s, i) => s + (i.total - (i.paidAmount || 0)), 0);
+
+      const renderRows = (list) => list.slice().reverse().map((inv) => {
+        const paid = inv.paidAmount || 0;
+        const balance = Math.max(0, inv.total - paid);
+        const isPending = balance > 0.01;
+        return `
+          <tr>
+            <td><strong>${inv.id}</strong><br><small style="color:var(--text-light)">Por: ${inv.createdBy || "Sistema"}</small></td>
+            <td><strong>${inv.partner}</strong><br><small>RUC: ${inv.ruc || "N/D"}</small></td>
+            <td>${inv.date}<br><small style="color:var(--text-light)">Vence: ${inv.dueDate}</small></td>
+            <td class="num">${fmt(inv.total)}</td>
+            <td class="num">${fmt(paid)}</td>
+            <td class="num"><strong>${fmt(balance)}</strong></td>
+            <td>${isPending ? `<span class="badge badge-warning">Pendiente</span>` : `<span class="badge badge-success">Cancelada</span>`}</td>
+            <td class="no-export">
+              <div class="toolbar">
+                ${isPending ? `<button type="button" class="btn btn-sm btn-accent" onclick="openPaymentModal('${inv.id}')">${inv.kind === "Venta" ? "Registrar Cobro" : "Registrar Pago"}</button>` : ""}
+                <button type="button" class="btn btn-sm btn-danger" onclick="deleteInvoice('${inv.id}')">Eliminar</button>
+              </div>
+            </td>
+          </tr>`;
       }).join("");
 
       return `
         <div class="page-header">
-          <div><h1 class="page-title">Conciliación Bancaria</h1><p class="page-desc">Cotejo de cuenta bancaria 1102 vs. estado de cuenta.</p></div>
-          <div class="toolbar"><button type="button" class="btn btn-primary" onclick="openBankStatementModal()">Actualizar Saldo Banco</button></div>
+          <div>
+            <h1 class="page-title">Cuentas por Cobrar (CxC) y Cuentas por Pagar (CxP)</h1>
+            <p class="page-desc">Gestión de clientes, proveedores, abonos parciales/totales y contabilización automática.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" onclick="openNewInvoiceModal('Venta')">+ Nueva CxC (Venta)</button>
+            <button type="button" class="btn btn-accent" onclick="openNewInvoiceModal('Compra')">+ Nueva CxP (Compra)</button>
+            <button type="button" class="btn" onclick="exportTableToExcel('cxcTable', 'Cuentas_Por_Cobrar')">Exportar CxC Excel</button>
+            <button type="button" class="btn" onclick="exportTableToExcel('cxpTable', 'Cuentas_Por_Pagar')">Exportar CxP Excel</button>
+            <button type="button" class="btn" onclick="window.print()">Imprimir</button>
+          </div>
         </div>
+
         <div class="kpi-grid">
-          <div class="kpi-card"><div class="kpi-label">Saldo Libros (1102)</div><div class="kpi-value">${fmt(s.bankBalance)}</div><div class="kpi-sub">Conciliado: ${fmt(clearedNet)} | Tránsito: ${fmt(outstandingNet)}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Saldo Estado de Cuenta</div><div class="kpi-value">${fmt(state.bankStatement.statementBalance)}</div><div class="kpi-sub">Diferencia: ${fmt(state.bankStatement.statementBalance - s.bankBalance)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Cuentas por Cobrar</div><div class="kpi-value">${fmt(totalCxC)}</div><div class="kpi-sub">${cxcList.filter((i) => i.status === "Pendiente").length} facturas pendientes</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total Cuentas por Pagar</div><div class="kpi-value">${fmt(totalCxP)}</div><div class="kpi-sub">${cxpList.filter((i) => i.status === "Pendiente").length} facturas pendientes</div></div>
+          <div class="kpi-card"><div class="kpi-label">Posición Neta de Cartera</div><div class="kpi-value">${fmt(totalCxC - totalCxP)}</div><div class="kpi-sub">CxC menos CxP</div></div>
         </div>
-        <div class="card"><div class="table-wrap"><table><thead><tr><th>OK</th><th>Comprobante</th><th>Fecha</th><th>Concepto</th><th class="num">Neto</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
-    }
 
-    function openBankStatementModal() {
-      openModal(`
-        <div class="modal-header"><h3>Saldo Banco (C$)</h3><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div>
-        <form onsubmit="saveBankStatement(event)">
-          <div class="field"><label>Saldo Estado de Cuenta (C$)</label><input type="number" step="0.01" name="statementBalance" value="${state.bankStatement.statementBalance}" required /></div>
-          <div class="toolbar" style="justify-content:flex-end;"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>
-        </form>`);
-    }
-
-    function saveBankStatement(e) {
-      e.preventDefault();
-      state.bankStatement.statementBalance = Number(new FormData(e.target).get("statementBalance"));
-      saveState();
-      closeModal();
-      showToast("Saldo bancario actualizado.");
-      render();
-    }
-
-    function toggleClearedEntry(id) {
-      const set = new Set(state.bankStatement.clearedEntryIds || []);
-      if (set.has(id)) set.delete(id);
-      else set.add(id);
-      state.bankStatement.clearedEntryIds = Array.from(set);
-      saveState();
-      render();
-    }
-
-    function openModal(html) {
-      document.getElementById("modalBox").innerHTML = html;
-      document.getElementById("modalBackdrop").classList.add("open");
-    }
-
-    function closeModal() {
-      document.getElementById("modalBackdrop").classList.remove("open");
-    }
-
-    function closeModalOnBackdrop(e) {
-      if (e.target.id === "modalBackdrop") closeModal();
-    }
-
-    function openNewAccountModal() {
-      openModal(`
-        <div class="modal-header"><h3>Nueva Cuenta Contable</h3><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div>
-        <form onsubmit="saveNewAccount(event)">
-          <div class="form-grid">
-            <div class="field"><label>Código</label><input name="code" required /></div>
-            <div class="field"><label>Nombre</label><input name="name" required /></div>
-            <div class="field"><label>Tipo</label><select name="type"><option>Activo</option><option>Pasivo</option><option>Patrimonio</option><option>Ingreso</option><option>Costo</option><option>Gasto</option></select></div>
-            <div class="field"><label>Normal</label><select name="normal"><option>Deudor</option><option>Acreedor</option></select></div>
+        <div class="card">
+          <div class="card-title">Cuentas por Cobrar (Clientes)</div>
+          <div class="table-wrap">
+            <table id="cxcTable">
+              <thead><tr><th>Documento</th><th>Cliente</th><th>Emisión / Vence</th><th class="num">Total Factura</th><th class="num">Cobrado</th><th class="num">Saldo Pendiente</th><th>Estado</th><th class="no-export">Acciones</th></tr></thead>
+              <tbody>${renderRows(cxcList) || `<tr><td colspan="8" style="text-align:center;">Sin registros de CxC</td></tr>`}</tbody>
+            </table>
           </div>
-          <div class="toolbar" style="justify-content:flex-end;"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>
-        </form>`);
-    }
+        </div>
 
-    function saveNewAccount(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const code = fd.get("code").trim();
-      if (state.accounts.some((a) => a.code === code)) { showToast("Código duplicado."); return; }
-      state.accounts.push({ code, name: fd.get("name").trim(), type: fd.get("type"), subtype: "Operativo", normal: fd.get("normal"), bank: false });
-      saveState();
-      closeModal();
-      showToast("Cuenta agregada.");
-      render();
-    }
-
-    function openNewEntryModal() {
-      const opts = state.accounts.map((a) => `<option value="${a.code}">${a.code} - ${a.name}</option>`).join("");
-      const ccOpts = state.costCenters.map((c) => `<option>${c}</option>`).join("");
-      openModal(`
-        <div class="modal-header"><h3>Nuevo Comprobante</h3><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div>
-        <form onsubmit="saveNewEntry(event)">
-          <div class="form-grid">
-            <div class="field"><label>Fecha</label><input type="date" name="date" value="2026-12-09" required /></div>
-            <div class="field"><label>Tipo</label><select name="type"><option>Diario</option><option>Ingreso</option><option>Egreso</option></select></div>
-            <div class="field"><label>Centro de Costo</label><select name="costCenter">${ccOpts}</select></div>
-            <div class="field"><label>Referencia</label><input name="reference" /></div>
+        <div class="card">
+          <div class="card-title">Cuentas por Pagar (Proveedores)</div>
+          <div class="table-wrap">
+            <table id="cxpTable">
+              <thead><tr><th>Documento</th><th>Proveedor</th><th>Emisión / Vence</th><th class="num">Total Factura</th><th class="num">Pagado</th><th class="num">Saldo Pendiente</th><th>Estado</th><th class="no-export">Acciones</th></tr></thead>
+              <tbody>${renderRows(cxpList) || `<tr><td colspan="8" style="text-align:center;">Sin registros de CxP</td></tr>`}</tbody>
+            </table>
           </div>
-          <div class="field"><label>Concepto</label><input name="concept" required /></div>
-          <div class="form-grid">
-            <div class="field"><label>Débito</label><select name="accDebit">${opts}</select></div>
-            <div class="field"><label>Crédito</label><select name="accCredit">${opts}</select></div>
-            <div class="field"><label>Monto (C$)</label><input type="number" step="0.01" min="0.01" name="amount" required /></div>
-          </div>
-          <div class="toolbar" style="justify-content:flex-end;"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button type="submit" class="btn btn-primary">Emitir</button></div>
-        </form>`);
-    }
-
-    function saveNewEntry(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const amount = Number(fd.get("amount"));
-      const accDebit = fd.get("accDebit");
-      const accCredit = fd.get("accCredit");
-      const type = fd.get("type");
-      if (accDebit === accCredit) { showToast("Seleccione cuentas distintas."); return; }
-      const voucherId = getNextVoucherCode(type);
-      state.entries.push({
-        id: voucherId, date: fd.get("date"), type, status: "Emitido", costCenter: fd.get("costCenter"),
-        reference: (fd.get("reference") || "").trim(), concept: fd.get("concept").trim(),
-        lines: [{ account: accDebit, debit: amount, credit: 0 }, { account: accCredit, debit: 0, credit: amount }]
-      });
-      saveState();
-      closeModal();
-      showToast(`Comprobante ${voucherId} emitido.`);
-      render();
+        </div>`;
     }
 
     function openNewInvoiceModal(kind) {
       const itemOpts = state.items.map((i) => `<option value="${i.sku}">${i.sku} - ${i.name} (Stock: ${i.stock})</option>`).join("");
       const ccOpts = state.costCenters.map((c) => `<option>${c}</option>`).join("");
       openModal(`
-        <div class="modal-header"><h3>Nueva Factura de ${kind}</h3><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div>
+        <div class="modal-header">
+          <h3>Nueva Factura — ${kind === "Venta" ? "Cuenta por Cobrar (Cliente)" : "Cuenta por Pagar (Proveedor)"}</h3>
+          <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+        </div>
         <form onsubmit="saveNewInvoice(event, '${kind}')">
           <div class="form-grid">
             <div class="field"><label>${kind === "Venta" ? "Cliente" : "Proveedor"}</label><input name="partner" required /></div>
             <div class="field"><label>RUC</label><input name="ruc" /></div>
-            <div class="field"><label>Emisión</label><input type="date" name="date" value="2026-12-09" required /></div>
-            <div class="field"><label>Vencimiento</label><input type="date" name="dueDate" value="2026-12-24" required /></div>
-            <div class="field"><label>C.C.</label><select name="costCenter">${ccOpts}</select></div>
+            <div class="field"><label>Fecha Emisión</label><input type="date" name="date" value="2026-12-16" required /></div>
+            <div class="field"><label>Fecha Vencimiento</label><input type="date" name="dueDate" value="2026-12-30" required /></div>
+            <div class="field"><label>Centro de Costo</label><select name="costCenter">${ccOpts}</select></div>
           </div>
           <div class="form-grid">
             <div class="field"><label>Producto</label><select name="sku">${itemOpts}</select></div>
             <div class="field"><label>Cantidad</label><input type="number" min="1" value="5" name="qty" required /></div>
-            <div class="field"><label>Precio / Costo (C$)</label><input type="number" step="0.01" min="1" value="5000" name="unitPrice" required /></div>
+            <div class="field"><label>Precio / Costo Unitario (C$)</label><input type="number" step="0.01" min="1" value="5000" name="unitPrice" required /></div>
           </div>
-          <div class="toolbar" style="justify-content:flex-end;"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button type="submit" class="btn btn-primary">Emitir</button></div>
+          <div class="toolbar" style="justify-content:flex-end;">
+            <button type="button" class="btn" onclick="closeModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Registrar y Contabilizar</button>
+          </div>
         </form>`);
     }
 
@@ -1454,7 +2205,7 @@
       const date = fd.get("date");
       const docNum = `${kind === "Venta" ? "FAC" : "CMP"}-${String(state.invoices.length + 102).padStart(5, "0")}`;
 
-      if (kind === "Venta" && item && item.stock < qty) { showToast("Stock insuficiente."); return; }
+      if (kind === "Venta" && item && item.stock < qty) { showToast("Stock insuficiente en bodega."); return; }
       if (item) {
         item.stock += kind === "Venta" ? -qty : qty;
         if (kind === "Compra") item.avgCost = unitPrice;
@@ -1464,14 +2215,14 @@
       state.invoices.push({
         id: docNum, kind, partner: fd.get("partner").trim(), ruc: (fd.get("ruc") || "").trim(),
         date, dueDate: fd.get("dueDate"), costCenter: cc, itemSku: sku, qty, unitPrice,
-        subtotal, iva, irWithheld, total, status: "Pendiente"
+        subtotal, iva, irWithheld, total, paidAmount: 0, status: "Pendiente", createdBy: state.currentUser
       });
 
       if (kind === "Venta") {
         const cogs = item ? item.avgCost * qty : subtotal * 0.65;
         state.entries.push({
-          id: mainVoucherId, date, type: "Diario", status: "Emitido", costCenter: cc, reference: docNum,
-          concept: `Venta ${docNum} a ${fd.get("partner").trim()}`,
+          id: mainVoucherId, entryNumber: getNextEntryNumber(), date, type: "Diario", status: "Emitido", costCenter: cc, reference: docNum,
+          concept: `Venta al crédito ${docNum} a ${fd.get("partner").trim()}`, createdBy: state.currentUser, updatedBy: state.currentUser,
           lines: [
             { account: "1103", debit: total, credit: 0 },
             { account: "2103", debit: irWithheld, credit: 0 },
@@ -1480,14 +2231,14 @@
           ]
         });
         state.entries.push({
-          id: getNextVoucherCode("Diario"), date, type: "Diario", status: "Emitido", costCenter: cc, reference: docNum,
-          concept: `Costo de ventas ${docNum}`,
+          id: getNextVoucherCode("Diario"), entryNumber: getNextEntryNumber(), date, type: "Diario", status: "Emitido", costCenter: cc, reference: docNum,
+          concept: `Costo de ventas ${docNum}`, createdBy: state.currentUser, updatedBy: state.currentUser,
           lines: [{ account: "5101", debit: cogs, credit: 0 }, { account: "1104", debit: 0, credit: cogs }]
         });
       } else {
         state.entries.push({
-          id: mainVoucherId, date, type: "Diario", status: "Emitido", costCenter: cc, reference: docNum,
-          concept: `Compra ${docNum} a ${fd.get("partner").trim()}`,
+          id: mainVoucherId, entryNumber: getNextEntryNumber(), date, type: "Diario", status: "Emitido", costCenter: cc, reference: docNum,
+          concept: `Compra al crédito ${docNum} a ${fd.get("partner").trim()}`, createdBy: state.currentUser, updatedBy: state.currentUser,
           lines: [
             { account: "1104", debit: subtotal, credit: 0 },
             { account: "1105", debit: iva, credit: 0 },
@@ -1499,33 +2250,191 @@
 
       saveState();
       closeModal();
-      showToast(`${docNum} emitido en ${mainVoucherId}.`);
+      showToast(`${docNum} registrada y contabilizada en ${mainVoucherId}.`);
       render();
     }
 
-    function settleInvoice(id) {
-      const inv = state.invoices.find((i) => i.id === id);
-      if (!inv || inv.status !== "Pendiente") return;
-      inv.status = "Pagada";
+    function openPaymentModal(invId) {
+      const inv = state.invoices.find((i) => i.id === invId);
+      if (!inv) return;
+      const balance = inv.total - (inv.paidAmount || 0);
+      const isSale = inv.kind === "Venta";
+      openModal(`
+        <div class="modal-header">
+          <h3>${isSale ? "Registrar Cobro de Cliente" : "Registrar Pago a Proveedor"} — ${inv.id}</h3>
+          <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="processInvoicePayment(event, '${inv.id}')">
+          <div class="form-grid">
+            <div class="field"><label>Tercero</label><input value="${inv.partner}" readonly style="background:#f1f5f9;" /></div>
+            <div class="field"><label>Saldo Pendiente (C$)</label><input value="${balance.toFixed(2)}" readonly style="background:#f1f5f9;font-weight:700;" /></div>
+            <div class="field"><label>Monto a ${isSale ? "Cobrar" : "Pagar"} (C$)</label><input type="number" step="0.01" min="0.01" max="${balance.toFixed(2)}" value="${balance.toFixed(2)}" name="amount" required /></div>
+            <div class="field"><label>Fecha Operación</label><input type="date" name="date" value="2026-12-16" required /></div>
+          </div>
+          <div class="toolbar" style="justify-content:flex-end;">
+            <button type="button" class="btn" onclick="closeModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Confirmar y Generar Comprobante</button>
+          </div>
+        </form>`);
+    }
+
+    function processInvoicePayment(e, invId) {
+      e.preventDefault();
+      const inv = state.invoices.find((i) => i.id === invId);
+      if (!inv) return;
+      const fd = new FormData(e.target);
+      const amount = Number(fd.get("amount"));
+      const date = fd.get("date");
+
+      inv.paidAmount = (inv.paidAmount || 0) + amount;
+      if (inv.total - inv.paidAmount <= 0.01) {
+        inv.paidAmount = inv.total;
+        inv.status = "Pagada";
+      }
+
       if (inv.kind === "Venta") {
         const vId = getNextVoucherCode("Ingreso");
         state.entries.push({
-          id: vId, date: "2026-12-09", type: "Ingreso", status: "Emitido", costCenter: inv.costCenter, reference: inv.id,
-          concept: `Cobro ${inv.id} (${inv.partner})`,
-          lines: [{ account: "1102", debit: inv.total, credit: 0 }, { account: "1103", debit: 0, credit: inv.total }]
+          id: vId, entryNumber: getNextEntryNumber(), date, type: "Ingreso", status: "Emitido", costCenter: inv.costCenter, reference: inv.id,
+          concept: `Cobro ${inv.id} (${inv.partner})`, createdBy: state.currentUser, updatedBy: state.currentUser,
+          lines: [{ account: "1102", debit: amount, credit: 0 }, { account: "1103", debit: 0, credit: amount }]
         });
-        showToast(`Cobro en ${vId}.`);
+        showToast(`Cobro contabilizado en ${vId}.`);
       } else {
         const vId = getNextVoucherCode("Egreso");
         state.entries.push({
-          id: vId, date: "2026-12-09", type: "Egreso", status: "Emitido", costCenter: inv.costCenter, reference: inv.id,
-          concept: `Pago ${inv.id} (${inv.partner})`,
-          lines: [{ account: "2101", debit: inv.total, credit: 0 }, { account: "1102", debit: 0, credit: inv.total }]
+          id: vId, entryNumber: getNextEntryNumber(), date, type: "Egreso", status: "Emitido", costCenter: inv.costCenter, reference: inv.id,
+          concept: `Pago ${inv.id} (${inv.partner})`, createdBy: state.currentUser, updatedBy: state.currentUser,
+          lines: [{ account: "2101", debit: amount, credit: 0 }, { account: "1102", debit: 0, credit: amount }]
         });
-        showToast(`Pago en ${vId}.`);
+        showToast(`Pago contabilizado en ${vId}.`);
+      }
+
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function deleteInvoice(id) {
+      if (!confirm(`¿Eliminar el documento ${id}?`)) return;
+      state.invoices = state.invoices.filter((i) => i.id !== id);
+      saveState();
+      showToast(`Documento ${id} eliminado.`);
+      render();
+    }
+
+    // ==================== USUARIOS Y SEGURIDAD ====================
+    function renderUsers() {
+      const rows = (state.users || []).map((u, idx) => `
+        <tr>
+          <td><strong>${u.username}</strong></td>
+          <td>${u.fullName || ""}</td>
+          <td><span class="badge badge-info">${u.role}</span></td>
+          <td>${u.active !== false ? `<span class="badge badge-success">Activo</span>` : `<span class="badge badge-danger">Inactivo</span>`}</td>
+          <td class="no-export">
+            <div class="toolbar">
+              <button type="button" class="btn btn-sm" onclick="openUserModal(${idx})">Modificar</button>
+              ${u.username !== state.currentUser ? `<button type="button" class="btn btn-sm btn-danger" onclick="deleteUser(${idx})">Eliminar</button>` : ""}
+            </div>
+          </td>
+        </tr>`).join("");
+
+      return `
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Gestión de Usuarios y Contraseñas</h1>
+            <p class="page-desc">Configure los usuarios que tienen acceso al sistema contable. Cada comprobante registra quién lo creó y modificó.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-primary" onclick="openUserModal()">+ Nuevo Usuario</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Usuario (Login)</th><th>Nombre Completo</th><th>Rol / Cargo</th><th>Estado</th><th>Acciones</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function openUserModal(idx = null) {
+      const u = idx !== null ? state.users[idx] : null;
+      openModal(`
+        <div class="modal-header">
+          <h3>${u ? `Modificar Usuario: ${u.username}` : "Nuevo Usuario del Sistema"}</h3>
+          <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <form onsubmit="saveUser(event, ${idx === null ? "null" : idx})">
+          <div class="form-grid">
+            <div class="field"><label>Usuario / Correo</label><input name="username" value="${u ? u.username : ""}" required /></div>
+            <div class="field"><label>Contraseña</label><input name="password" type="text" value="${u ? u.password : ""}" required minlength="4" /></div>
+            <div class="field"><label>Nombre Completo</label><input name="fullName" value="${u ? u.fullName : ""}" required /></div>
+            <div class="field">
+              <label>Rol</label>
+              <select name="role">
+                ${["Contador General", "Auxiliar Contable", "Auditor / Gerencia"].map((r) => `<option ${u && u.role === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label>Estado</label>
+              <select name="active">
+                <option value="true" ${!u || u.active !== false ? "selected" : ""}>Activo</option>
+                <option value="false" ${u && u.active === false ? "selected" : ""}>Inactivo</option>
+              </select>
+            </div>
+          </div>
+          <div class="toolbar" style="justify-content:flex-end;">
+            <button type="button" class="btn" onclick="closeModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Guardar Usuario</button>
+          </div>
+        </form>`);
+    }
+
+    function saveUser(e, idx) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const userObj = {
+        username: fd.get("username").trim(),
+        password: fd.get("password").trim(),
+        fullName: fd.get("fullName").trim(),
+        role: fd.get("role"),
+        active: fd.get("active") === "true"
+      };
+      if (idx !== null) {
+        state.users[idx] = userObj;
+        showToast("Usuario actualizado.");
+      } else {
+        if (state.users.some((x) => x.username === userObj.username)) {
+          showToast("Ese usuario ya existe.");
+          return;
+        }
+        state.users.push(userObj);
+        showToast("Usuario creado.");
       }
       saveState();
+      closeModal();
       render();
+    }
+
+    function deleteUser(idx) {
+      if (!confirm("¿Eliminar este usuario?")) return;
+      state.users.splice(idx, 1);
+      saveState();
+      showToast("Usuario eliminado.");
+      render();
+    }
+
+    // ==================== INVENTARIO, CONCILIACIÓN, PLANILLA E IMPUESTOS ====================
+    function renderInventory() {
+      const rows = state.items.map((it) => `<tr><td><strong>${it.sku}</strong></td><td>${it.name}</td><td>${it.warehouse}</td><td class="num"><strong>${it.stock}</strong></td><td class="num">${fmt(it.avgCost)}</td><td class="num">${fmt(it.price)}</td><td class="num"><strong>${fmt(it.stock * it.avgCost)}</strong></td></tr>`).join("");
+      return `
+        <div class="page-header">
+          <div><h1 class="page-title">Inventario y Bodegas</h1><p class="page-desc">Existencias, costo promedio ponderado y valorización.</p></div>
+          <div class="toolbar"><button type="button" class="btn btn-primary" onclick="openNewItemModal()">+ Nuevo Producto</button><button type="button" class="btn" onclick="exportTableToExcel('invTable','Inventario')">Exportar Excel</button></div>
+        </div>
+        <div class="card"><div class="table-wrap"><table id="invTable"><thead><tr><th>SKU</th><th>Producto</th><th>Bodega</th><th class="num">Stock</th><th class="num">Costo Prom.</th><th class="num">Precio</th><th class="num">Valor Total</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
     }
 
     function openNewItemModal() {
@@ -1551,37 +2460,114 @@
         sku: fd.get("sku").trim(), name: fd.get("name").trim(), warehouse: fd.get("warehouse").trim(),
         stock: Number(fd.get("stock")), avgCost: Number(fd.get("avgCost")), price: Number(fd.get("price"))
       });
-      saveState();
-      closeModal();
-      showToast("Producto agregado.");
-      render();
+      saveState(); closeModal(); showToast("Producto agregado."); render();
     }
 
-    function exportCOACSV() {
-      const bals = getAccountBalances();
-      const lines = ["Codigo,Cuenta,Tipo,Saldo_Normal,Saldo_NIO"];
-      state.accounts.forEach((a) => {
-        const b = bals[a.code] ? bals[a.code].balance : 0;
-        lines.push(`"${a.code}","${a.name}","${a.type}","${a.normal}",${b.toFixed(2)}`);
-      });
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "catalogo_cuentas_niif.csv";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("CSV exportado.");
+    function renderReconcile() {
+      const s = getPeriodSummary(null, null);
+      const bankEntries = state.entries.filter((e) => e.status !== "Anulado" && e.lines.some((l) => l.account === "1102"));
+      const clearedSet = new Set(state.bankStatement.clearedEntryIds || []);
+      let clearedNet = 0, outstandingNet = 0;
+
+      const rows = bankEntries.map((e) => {
+        const line = e.lines.find((l) => l.account === "1102");
+        const net = (Number(line.debit) || 0) - (Number(line.credit) || 0);
+        const isCleared = clearedSet.has(e.id);
+        if (isCleared) clearedNet += net; else outstandingNet += net;
+        return `<tr><td><input type="checkbox" ${isCleared ? "checked" : ""} onchange="toggleClearedEntry('${e.id}')" /></td><td><strong>${e.id}</strong></td><td>${e.date}</td><td>${e.concept}</td><td class="num"><strong>${fmt(net)}</strong></td><td>${isCleared ? `<span class="badge badge-success">Conciliado</span>` : `<span class="badge badge-warning">Tránsito</span>`}</td></tr>`;
+      }).join("");
+
+      return `
+        <div class="page-header">
+          <div><h1 class="page-title">Conciliación Bancaria</h1><p class="page-desc">Cotejo de cuenta bancaria 1102 vs. estado de cuenta.</p></div>
+          <div class="toolbar"><button type="button" class="btn btn-primary" onclick="openBankStatementModal()">Actualizar Saldo Banco</button><button type="button" class="btn" onclick="exportTableToExcel('recTable','Conciliacion_Bancaria')">Exportar Excel</button></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Saldo Libros (1102)</div><div class="kpi-value">${fmt(s.bankBalance)}</div><div class="kpi-sub">Conciliado: ${fmt(clearedNet)} | Tránsito: ${fmt(outstandingNet)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Saldo Estado de Cuenta</div><div class="kpi-value">${fmt(state.bankStatement.statementBalance)}</div><div class="kpi-sub">Diferencia: ${fmt(state.bankStatement.statementBalance - s.bankBalance)}</div></div>
+        </div>
+        <div class="card"><div class="table-wrap"><table id="recTable"><thead><tr><th>OK</th><th>Comprobante</th><th>Fecha</th><th>Concepto</th><th class="num">Neto</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
     }
+
+    function openBankStatementModal() {
+      openModal(`
+        <div class="modal-header"><h3>Saldo Estado de Cuenta (C$)</h3><button type="button" class="btn btn-sm" onclick="closeModal()">✕</button></div>
+        <form onsubmit="saveBankStatement(event)">
+          <div class="field"><label>Saldo según Banco (C$)</label><input type="number" step="0.01" name="statementBalance" value="${state.bankStatement.statementBalance}" required /></div>
+          <div class="toolbar" style="justify-content:flex-end;"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div>
+        </form>`);
+    }
+
+    function saveBankStatement(e) {
+      e.preventDefault();
+      state.bankStatement.statementBalance = Number(new FormData(e.target).get("statementBalance"));
+      saveState(); closeModal(); showToast("Saldo bancario actualizado."); render();
+    }
+
+    function toggleClearedEntry(id) {
+      const set = new Set(state.bankStatement.clearedEntryIds || []);
+      if (set.has(id)) set.delete(id); else set.add(id);
+      state.bankStatement.clearedEntryIds = Array.from(set);
+      saveState(); render();
+    }
+
+    function calcLey822MonthlyIR(annualTaxable) {
+      if (annualTaxable <= 100000) return 0;
+      if (annualTaxable <= 200000) return ((annualTaxable - 100000) * 0.15) / 12;
+      if (annualTaxable <= 350000) return (15000 + (annualTaxable - 200000) * 0.20) / 12;
+      if (annualTaxable <= 500000) return (45000 + (annualTaxable - 350000) * 0.25) / 12;
+      return (82500 + (annualTaxable - 500000) * 0.30) / 12;
+    }
+
+    function renderPayroll() {
+      const rows = state.employees.map((emp) => {
+        const days = Math.max(0, Math.min(30, Number(emp.daysWorked) || 0));
+        const earned = emp.noveltyCode === "2" ? 0 : (Number(emp.baseSalary) || 0) * (days / 30);
+        const inssLab = earned * 0.07;
+        const inssPat = earned * 0.225;
+        const ir = calcLey822MonthlyIR(Math.max(0, (earned - inssLab) * 12));
+        const net = Math.max(0, earned - inssLab - ir);
+        return `<tr><td><strong>${emp.id}</strong><br><small>${emp.inssNo}</small></td><td><strong>${emp.name}</strong><br><small>${emp.position}</small></td><td><span class="badge badge-info">${NOVELTY_CODES[emp.noveltyCode]}</span></td><td class="num">${fmt(earned)}</td><td class="num">${fmt(inssLab)}</td><td class="num">${fmt(inssPat)}</td><td class="num">${fmt(ir)}</td><td class="num"><strong>${fmt(net)}</strong></td></tr>`;
+      }).join("");
+
+      return `
+        <div class="page-header">
+          <div><h1 class="page-title">Planilla, INSS e IR (Ley 822)</h1><p class="page-desc">Cálculo laboral, patronal e IR salarial Nicaragua.</p></div>
+          <div class="toolbar"><button type="button" class="btn" onclick="exportTableToExcel('payTable','Planilla_INSS_IR')">Exportar Excel</button><button type="button" class="btn" onclick="window.print()">Imprimir</button></div>
+        </div>
+        <div class="card"><div class="table-wrap"><table id="payTable"><thead><tr><th>Código</th><th>Trabajador</th><th>Novedad</th><th class="num">Devengado</th><th class="num">INSS Lab (7%)</th><th class="num">INSS Pat (22.5%)</th><th class="num">IR Ley 822</th><th class="num">Neto</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    }
+
+    function renderTax() {
+      const s = getPeriodSummary(null, null);
+      const netIVA = s.ivaDebito - s.ivaCredito;
+      return `
+        <div class="page-header"><div><h1 class="page-title">Impuestos Nicaragua (DGI / Alcaldía)</h1><p class="page-desc">IVA 15%, Retenciones IR, IR Salarial e IMI 1%.</p></div></div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">IVA Débito (15%)</div><div class="kpi-value">${fmt(s.ivaDebito)}</div><div class="kpi-sub">Crédito: ${fmt(s.ivaCredito)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">IVA Neto</div><div class="kpi-value">${fmt(Math.max(0, netIVA))}</div><div class="kpi-sub">${netIVA >= 0 ? "A pagar" : "Saldo a favor"}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Retenciones IR</div><div class="kpi-value">${fmt(s.retIR + s.irSalario)}</div><div class="kpi-sub">Fuente: ${fmt(s.retIR)} · Salarial: ${fmt(s.irSalario)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">IMI Municipal (1%)</div><div class="kpi-value">${fmt(s.imi)}</div><div class="kpi-sub">INSS por pagar: ${fmt(s.inssPorPagar)}</div></div>
+        </div>`;
+    }
+
+    function openModal(html) {
+      document.getElementById("modalBox").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+    function closeModalOnBackdrop(e) { if (e.target.id === "modalBackdrop") closeModal(); }
 
     function resetDemoData() {
       const keepAuth = state.authenticated;
       const keepUser = state.currentUser;
+      const keepRole = state.currentRole;
       state = structuredClone(DEFAULT_STATE);
       state.authenticated = keepAuth;
       state.currentUser = keepUser;
+      state.currentRole = keepRole;
       saveState();
-      showToast("Datos restaurados.");
+      showToast("Datos de demostración restaurados.");
       render();
     }
 
