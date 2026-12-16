@@ -19,11 +19,12 @@ app.config.update(
 )
 
 DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
-ADMIN_USER = os.environ.get('ADMIN_USER', 'admin')
-ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')
+ADMIN_USER = os.environ.get('ADMIN_USER', 'contador@pacifico.ni')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '123456')
 _DB_INITIALIZED = False
 
 INSS_NOVEDAD_CODES = {
+    '0': 'Ordinario / Sin novedad',
     '1': 'Ingreso / Normal',
     '2': 'Baja',
     '3': 'Cambio de salario',
@@ -88,15 +89,18 @@ def calcular_ir_anual_ley_822(renta_neta_anual: float) -> float:
     return 0.0
 
 
-def calcular_linea_planilla(worker: dict, nov: dict | None = None, inss_laboral_pct: float = 7.0, inss_patronal_pct: float = 21.5) -> dict:
+def calcular_linea_planilla(worker: dict, nov: dict | None = None, inss_laboral_pct: float = 7.0, inss_patronal_pct: float = 22.5) -> dict:
     nov = nov or {}
-    codigo = str(nov.get('codigo') or worker.get('codigoNovedad') or '1').strip()
-    salario_base = float(nov.get('nuevoSalario') if codigo == '3' and nov.get('nuevoSalario') is not None else worker.get('salarioMensual') or 0)
-    dias_trabajados = float(nov.get('dias') if codigo in ('2', '4', '9') and nov.get('dias') is not None else 30)
+    codigo = str(nov.get('codigo') or worker.get('noveltyCode') or worker.get('codigoNovedad') or '0').strip()
+    salario_base = float(nov.get('nuevoSalario') if codigo == '3' and nov.get('nuevoSalario') is not None else worker.get('baseSalary') or worker.get('salarioMensual') or 0)
+    dias_trabajados = float(nov.get('dias') if nov.get('dias') is not None else worker.get('daysWorked') or 30)
     dias_trabajados = max(0.0, min(30.0, dias_trabajados))
 
-    if codigo == '9':
-        dias_subsidio = max(0.0, min(30.0, float(nov.get('diasSubsidio') or dias_trabajados)))
+    if codigo == '2':
+        salario_devengado = 0.0
+        monto_subsidio_ref = 0.0
+    elif codigo == '9':
+        dias_subsidio = max(0.0, min(30.0, float(nov.get('diasSubsidio') or (30.0 - dias_trabajados))))
         dias_efectivos = max(0.0, 30.0 - dias_subsidio)
         salario_devengado = round((salario_base / 30.0) * dias_efectivos, 2)
         monto_subsidio_ref = round((salario_base / 30.0) * dias_subsidio * 0.60, 2)
@@ -121,24 +125,17 @@ def calcular_linea_planilla(worker: dict, nov: dict | None = None, inss_laboral_
     return {
         'workerId': worker.get('id'),
         'cedula': worker.get('cedula', ''),
-        'inssNumero': worker.get('inssNumero', ''),
-        'nombre': worker.get('nombre', ''),
-        'tipoCargo': worker.get('tipoCargo', 'Administrativo'),
-        'cargo': worker.get('cargo', 'General'),
-        'area': worker.get('area', 'Administración'),
-        'cuentaGastoSalario': worker.get('cuentaGastoSalario') or '6101-01',
-        'cuentaGastoInss': worker.get('cuentaGastoInss') or '6101-02',
+        'inssNumero': worker.get('inssNo') or worker.get('inssNumero', ''),
+        'nombre': worker.get('name') or worker.get('nombre', ''),
+        'cargo': worker.get('position') or worker.get('cargo', 'General'),
+        'area': worker.get('department') or worker.get('area', 'Administración'),
         'codigoNovedad': codigo,
         'descripcionNovedad': INSS_NOVEDAD_CODES.get(codigo, 'Otro'),
         'dias': dias_trabajados,
         'salarioBase': round(salario_base, 2),
         'salarioDevengado': salario_devengado,
-        'otrosGravables': round(otros_gravables, 2),
-        'exentos': round(exentos, 2),
-        'montoSubsidioRef': monto_subsidio_ref,
         'inssLaboral': inss_laboral,
         'inssPatronal': inss_patronal,
-        'rentaNetaAnualProyectada': renta_neta_anual_proyectada,
         'irMensual': ir_mensual,
         'netoPagar': neto_pagar,
     }
@@ -146,11 +143,16 @@ def calcular_linea_planilla(worker: dict, nov: dict | None = None, inss_laboral_
 
 @app.get('/')
 def index():
-    return send_file(BASE_DIR / 'ContabERP.html')
+    html_file = BASE_DIR / 'ContabERP.html'
+    if not html_file.exists():
+        html_file = BASE_DIR / 'ContabERP (1).html'
+    return send_file(html_file)
 
 
 @app.get('/api/health')
 def health():
+    if not DATABASE_URL:
+        return jsonify(ok=True, database=False, mode='local-fallback', authenticated=bool(session.get('contaberp_user')), user=session.get('contaberp_user'))
     try:
         with db_connect() as conn:
             conn.execute('SELECT 1')
@@ -163,29 +165,28 @@ def health():
 @app.post('/api/login')
 def login():
     body = request.get_json(silent=True) or {}
-    if not ADMIN_PASSWORD:
-        return jsonify(ok=False, error='El administrador debe configurar ADMIN_PASSWORD en el servidor.'), 503
     username = str(body.get('username') or '').strip()
     password = str(body.get('password') or '')
 
-    if username == ADMIN_USER and password == ADMIN_PASSWORD:
+    if ADMIN_PASSWORD and username == ADMIN_USER and password == ADMIN_PASSWORD:
         session.clear()
         session['contaberp_user'] = username
         session['contaberp_role'] = 'admin'
         return jsonify(ok=True, user=username, role='admin')
 
-    try:
-        with db_connect() as conn:
-            row = conn.execute('SELECT state FROM contaberp_state WHERE id=1').fetchone()
-        st = row[0] if row and isinstance(row[0], dict) else {}
-        for u in st.get('usuarios', []):
-            if u.get('activo', True) and str(u.get('username') or '').strip() == username and str(u.get('password') or '') == password:
-                session.clear()
-                session['contaberp_user'] = username
-                session['contaberp_role'] = u.get('rol', 'registrador')
-                return jsonify(ok=True, user=username, role=u.get('rol', 'registrador'))
-    except Exception:
-        app.logger.exception('Error verificando usuarios secundarios')
+    if DATABASE_URL:
+        try:
+            with db_connect() as conn:
+                row = conn.execute('SELECT state FROM contaberp_state WHERE id=1').fetchone()
+            st = row[0] if row and isinstance(row[0], dict) else {}
+            for u in st.get('users', []):
+                if u.get('active', True) and str(u.get('username') or '').strip() == username and str(u.get('password') or '') == password:
+                    session.clear()
+                    session['contaberp_user'] = username
+                    session['contaberp_role'] = u.get('role', 'contador')
+                    return jsonify(ok=True, user=username, role=u.get('role', 'contador'))
+        except Exception:
+            app.logger.exception('Error verificando usuarios en base de datos')
 
     return jsonify(ok=False, error='Usuario o contraseña incorrectos.'), 401
 
@@ -199,6 +200,8 @@ def logout():
 @app.get('/api/state')
 @login_required
 def get_state():
+    if not DATABASE_URL:
+        return jsonify(ok=True, state=None, revision=0, currentUser=session.get('contaberp_user'), currentRole=session.get('contaberp_role', 'admin'))
     try:
         with db_connect() as conn:
             row = conn.execute('SELECT state, revision FROM contaberp_state WHERE id=1').fetchone()
@@ -221,7 +224,9 @@ def save_state():
     state = body.get('state')
     if not isinstance(state, dict):
         return jsonify(ok=False, error='El estado enviado no tiene un formato válido.'), 400
-    state.pop('loggedInUser', None)
+    state.pop('authenticated', None)
+    if not DATABASE_URL:
+        return jsonify(ok=True, saved=True, revision=0)
     try:
         expected = int(body.get('expectedRevision') or 0)
         with db_connect() as conn:
@@ -235,7 +240,11 @@ def save_state():
             """, (Jsonb(state), expected)).fetchone()
             if not row:
                 current = conn.execute('SELECT revision FROM contaberp_state WHERE id=1').fetchone()
-                return jsonify(ok=False, error='Otro usuario guardó cambios primero. La pantalla se actualizará con la información central; revise su último cambio antes de volver a guardarlo.', revision=int(current[0]) if current else 0), 409
+                return jsonify(
+                    ok=False,
+                    error='Otro usuario guardó cambios primero. Se actualizará la información.',
+                    revision=int(current[0]) if current else 0
+                ), 409
         return jsonify(ok=True, saved=True, revision=int(row[0]))
     except Exception as exc:
         app.logger.exception('Could not save ERP state')
@@ -249,37 +258,10 @@ def api_calcular_planilla():
     workers = body.get('workers') or []
     novedades = body.get('novedades') or []
     inss_lab = float(body.get('inssLaboralPct') or 7.0)
-    inss_pat = float(body.get('inssPatronalPct') or 21.5)
-
-    nov_by_worker = {}
-    for n in novedades:
-        wid = str(n.get('workerId') or '')
-        if wid:
-            nov_by_worker[wid] = n
-
-    lineas = [calcular_linea_planilla(w, nov_by_worker.get(str(w.get('id') or '')), inss_lab, inss_pat) for w in workers]
-
-    contabilizacion = {}
-    for l in lineas:
-        clave = f"{l['area']} | {l['tipoCargo']} | {l['cargo']}"
-        if clave not in contabilizacion:
-            contabilizacion[clave] = {
-                'area': l['area'],
-                'tipoCargo': l['tipoCargo'],
-                'cargo': l['cargo'],
-                'cuentaGastoSalario': l['cuentaGastoSalario'],
-                'cuentaGastoInss': l['cuentaGastoInss'],
-                'salarioDevengado': 0.0,
-                'inssPatronal': 0.0,
-                'inssLaboral': 0.0,
-                'irMensual': 0.0,
-                'netoPagar': 0.0,
-            }
-        grp = contabilizacion[clave]
-        for campo in ('salarioDevengado', 'inssPatronal', 'inssLaboral', 'irMensual', 'netoPagar'):
-            grp[campo] = round(grp[campo] + l[campo], 2)
-
-    return jsonify(ok=True, lineas=lineas, contabilizacionPorCargoArea=list(contabilizacion.values()))
+    inss_pat = float(body.get('inssPatronalPct') or 22.5)
+    nov_by_worker = {str(n.get('workerId')): n for n in novedades if n.get('workerId')}
+    lineas = [calcular_linea_planilla(w, nov_by_worker.get(str(w.get('id'))), inss_lab, inss_pat) for w in workers]
+    return jsonify(ok=True, lineas=lineas)
 
 
 @app.post('/api/inss/novedades.csv')
@@ -289,21 +271,18 @@ def export_novedades_csv():
     filas = body.get('filas') or []
     output = io.StringIO()
     writer = csv.writer(output)
-    writer.writerow(['N_INSS', 'CEDULA', 'NOMBRE_TRABAJADOR', 'TIPO_CARGO', 'CARGO', 'AREA', 'CODIGO_NOVEDAD', 'DESCRIPCION_NOVEDAD', 'DIAS', 'SALARIO_BASE', 'NUEVO_SALARIO', 'OBSERVACION'])
+    writer.writerow(['N_INSS', 'NOMBRE_TRABAJADOR', 'CARGO', 'AREA', 'CODIGO_NOVEDAD', 'DESCRIPCION_NOVEDAD', 'DIAS', 'SALARIO_BASE', 'OBSERVACION'])
     for r in filas:
         writer.writerow([
-            r.get('inssNumero', ''),
-            r.get('cedula', ''),
-            r.get('nombre', ''),
-            r.get('tipoCargo', ''),
-            r.get('cargo', ''),
-            r.get('area', ''),
-            r.get('codigoNovedad', ''),
-            INSS_NOVEDAD_CODES.get(str(r.get('codigoNovedad') or ''), ''),
-            r.get('dias', ''),
-            r.get('salarioBase', ''),
-            r.get('nuevoSalario', ''),
-            r.get('observacion', ''),
+            r.get('inssNo', ''),
+            r.get('name', ''),
+            r.get('position', ''),
+            r.get('department', ''),
+            r.get('noveltyCode', ''),
+            INSS_NOVEDAD_CODES.get(str(r.get('noveltyCode') or ''), ''),
+            r.get('daysWorked', ''),
+            r.get('baseSalary', ''),
+            r.get('noveltyNote', ''),
         ])
     return Response(
         output.getvalue(),
@@ -312,9 +291,13 @@ def export_novedades_csv():
     )
 
 
-with app.app_context():
-    try:
-        init_db()
-        app.logger.info('PostgreSQL listo.')
-    except Exception:
-        app.logger.exception('PostgreSQL todavía no está disponible; se reintentará al recibir solicitudes.')
+if DATABASE_URL:
+    with app.app_context():
+        try:
+            init_db()
+            app.logger.info('PostgreSQL listo.')
+        except Exception:
+            app.logger.exception('PostgreSQL todavía no está disponible; se reintentará al recibir solicitudes.')
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=True)
